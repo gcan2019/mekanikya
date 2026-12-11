@@ -530,19 +530,42 @@ p.lead {
   }
 }
 
-/* Service details: reuse the header's responsive .wrap width, not a narrower article container. */
-.service-detail-layout {
-  max-width: none;
-  min-width: 0;
-}
+/* Service detail standard: aligned with the site header, full text above the gallery. */
+.service-detail-layout { max-width: none; min-width: 0; }
+.service-detail-wrap { padding-block: 28px 64px; }
+.service-detail-back { display: inline-flex; align-items: center; gap: 6px; color: #526977; font-size: 14px; font-weight: 600; }
+.service-detail-back:hover { color: var(--primary); }
 .service-detail-layout h1 {
-  font-size: clamp(32px, 4.2vw, 60px) !important;
+  margin: 16px 0 24px;
+  font-size: clamp(32px, 4.2vw, 52px) !important;
   line-height: 1.15 !important;
+  font-weight: 700;
   overflow-wrap: break-word;
 }
+.service-detail-copy { max-width: 108ch; color: #374151; font-size: 16px; line-height: 1.75; }
+.service-detail-copy p { margin: 0 0 12px; }
+.service-detail-notice { margin: 16px 0; color: #526977; font-size: 13.5px; line-height: 1.6; }
+.service-detail-gallery {
+  width: 100%; display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 10px; margin: 28px 0;
+}
+.service-detail-gallery-five { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.service-detail-photo { min-width: 0; min-height: 0; background: #f8fafc; overflow: hidden; aspect-ratio: 3/2; }
+.service-detail-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.service-detail-gallery-five .service-detail-photo:first-child { grid-area: 1/1/3/3; aspect-ratio: auto; }
+.service-detail-gallery-standard .service-detail-photo:only-child { grid-column: 1/-1; max-height: 560px; }
+.service-detail-actions {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 12px;
+  margin-top: 28px; padding: 22px; background: #f4f7f9;
+  border: 1px solid #dce5ec; border-left: 3px solid var(--primary);
+}
 @media (max-width: 720px) {
-  .service-detail-layout h1 {
-    font-size: clamp(28px, 7.5vw, 42px) !important;
-    letter-spacing: -1px;
-  }
+  .service-detail-wrap { padding-block: 24px 48px; }
+  .service-detail-layout h1 { font-size: clamp(28px, 7.5vw, 40px) !important; letter-spacing: -1px; }
+}
+@media (max-width: 640px) {
+  .service-detail-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .service-detail-gallery-five .service-detail-photo:first-child { grid-area: auto / span 2; aspect-ratio: 3/2; }
+  .service-detail-actions { padding: 16px; }
+  .service-detail-actions a { width: 100%; justify-content: center; text-align: center; white-space: normal; }
 }

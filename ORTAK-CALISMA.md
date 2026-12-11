@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** ChatGPT (hizmet detay standardı; inceleme dalı)
+- **Aktif ajan:** ChatGPT (ana sayfa iki faaliyet alanı; inceleme dalı)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** On aktif hizmet detayına ortak görsel standart; metinler aynen korunuyor; inceleme dalı.
-- **Son devir teslim kaydı:** 2026-12-12 — ChatGPT, hizmet detay tasarım standardı.
+- **Aktif görev:** Ana sayfada Mekanikya Makine ve Mekanikya Endüstriyel ayrımı; canlı yayın onayı bekleniyor.
+- **Son devir teslim kaydı:** 2026-12-12 — ChatGPT, ana sayfa iki faaliyet alanı.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -2269,3 +2269,10 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - Kamelya sayfasının üç fotoğraf/3B eşleştirmesi ve açıklamaları korundu; ortak başlık ve teklif alanı kullanıldı.
 - Masaüstü başlığı 52 px ile sınırlandı; mobilde 28–40 px. Site genel .wrap ölçüsü korundu.
 - GitHub inceleme dalı: chatgpt/service-design-standard. Canlı yayın yapılmadı. Derleme ve görsel QA ayrıca doğrulanacak.
+
+
+### 2026-12-12 — ChatGPT: Aşama 02, ana sayfa iki faaliyet alanı
+- Önceki hizmet detay standardı (PR #2) Cloudflare'da başarıyla yayımlandı; canlı Worker sürümü: 0d61ab7e-0446-4a30-8418-32fb1d973924.
+- Ana sayfanın girişinde eşit öncelikli Mekanikya Makine (Türkiye geneli, ürünler) ve Mekanikya Endüstriyel (Merzifon/Amasya çevresi, hizmetler) kartları oluşturuldu. Mevcut ürün konsepti ve gerçek atölye fotoğrafı açıkça ayrıldı; bozuk /hizmetler#ozel-imalat bağlantısı yerine /hizmetler kullanıldı.
+- Alt bölümlerin açıklamaları, gerçek uygulama örneği, ürün kataloğu, iletişim ve bölgesel hizmet ağı korundu. Ürün ve hizmet verileri değiştirilmedi.
+- Dosyalar: app/page.tsx, app/globals.css, ORTAK-CALISMA.md. GitHub inceleme dalı: chatgpt/home-two-business-areas. Derleme ve mobil/masaüstü görsel doğrulama gerekli. Canlıya alma yapılmadı.

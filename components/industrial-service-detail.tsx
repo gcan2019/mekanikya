@@ -16,9 +16,7 @@ export default function IndustrialServiceDetail({ service, children }: { service
     <main id="main" style={{ background: '#ffffff', minHeight: '70vh' }}>
       <style>{`
         .service-detail-wrap {
-          max-width: 1120px;
-          margin: 0 auto;
-          padding: 36px 24px 72px;
+          padding-block: 36px 72px;
         }
         .service-detail-back {
           display: inline-flex;
@@ -110,7 +108,7 @@ export default function IndustrialServiceDetail({ service, children }: { service
         }
       `}</style>
 
-      <div className="service-detail-wrap">
+      <div className="wrap service-detail-wrap service-detail-layout">
         <a href="/hizmetler" className="service-detail-back">
           <ArrowLeft size={14} /> Hizmetlerimiz
         </a>
@@ -153,7 +151,7 @@ export default function IndustrialServiceDetail({ service, children }: { service
             </div>
           </div>
         ) : (
-          <div style={{ marginBottom: '44px', maxWidth: '720px' }}>
+          <div style={{ marginBottom: '44px' }}>
             <div className="service-collage-card-wide">
               <img src={topImages[0]} alt={service.imageAlt} className="service-collage-img" />
             </div>

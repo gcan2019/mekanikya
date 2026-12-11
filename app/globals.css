@@ -569,3 +569,32 @@ p.lead {
   .service-detail-actions { padding: 16px; }
   .service-detail-actions a { width: 100%; justify-content: center; text-align: center; white-space: normal; }
 }
+
+/* Home: two equal business entrances. Preserve the site's navy/orange identity. */
+.home-business-hero { background-color: #122d40; color: #fff; padding: 36px 0 48px; }
+.home-business-intro { max-width: 1080px; margin-bottom: 28px; }
+.home-business-intro .overline { color: #f5a78c; margin-bottom: 10px; }
+.home-business-intro h1 { font-size: clamp(32px, 3.5vw, 50px) !important; line-height: 1.14 !important; margin: 0 0 12px; letter-spacing: -1.5px; }
+.home-business-intro h1 em { font-style: normal; color: #f5a78c; }
+.home-business-intro > p:last-child { margin: 0; color: #d4e1e9; font-size: 16px; line-height: 1.7; }
+.home-business-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.home-business-card { min-width: 0; background: #fff; color: #162b3b; border: 1px solid #b8c8d3; display: flex; flex-direction: column; }
+.home-business-visual { position: relative; height: 210px; background: #eaf0f4; overflow: hidden; border-bottom: 1px solid #dce5ec; }
+.home-business-visual img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.home-business-industrial .home-business-visual img { object-fit: cover; object-position: center 63%; }
+.home-business-image-note { position: absolute; right: 10px; bottom: 10px; background: #fff; color: #374151; font-size: 12px; padding: 3px 9px; }
+.home-business-body { display: flex; flex-direction: column; flex: 1; align-items: flex-start; padding: 22px 26px 26px; }
+.home-business-region { display: flex; align-items: center; gap: 7px; color: #526977; font: 600 11px/1.5 var(--font-mono); margin: 0 0 9px; }
+.home-business-region svg { flex-shrink: 0; color: var(--primary); }
+.home-business-body h2 { font-size: clamp(26px, 2.5vw, 36px) !important; line-height: 1.16 !important; letter-spacing: -1px; margin: 0 0 9px; }
+.home-business-body > p:not(.home-business-region) { margin: 0 0 20px; font-size: 15px; line-height: 1.65; color: #435968; }
+.home-business-link { margin-top: auto; display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; }
+@media (max-width: 720px) {
+  .home-business-hero { padding: 26px 0 34px; }
+  .home-business-intro { margin-bottom: 22px; }
+  .home-business-intro h1 { font-size: clamp(30px, 7.6vw, 42px) !important; letter-spacing: -1px; }
+  .home-business-grid { grid-template-columns: 1fr; gap: 16px; }
+  .home-business-visual { height: clamp(160px, 46vw, 240px); }
+  .home-business-body { padding: 18px; }
+  .home-business-link { width: 100%; white-space: normal; }
+}

@@ -81,40 +81,39 @@ export default async function Home() {
   const catalogItems = await getCatalogItems();
   return (
     <main id="main">
-      {/* 1. HERO SECTION: Mekanikya identity, CAD blueprint background, Merzifon regional focus */}
-      <section className="company-hero cad-grid">
-        <div className="wrap company-hero-grid">
-          <div className="company-hero-copy">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px', flexWrap: 'wrap' }}>
-              <span className="tech-badge tech-badge-dark">MEKANİKYA MÜHENDİSLİK</span>
-              <span style={{ fontFamily: 'monospace', fontSize: '11px', color: '#a0b3c2', letterSpacing: '1px' }}>
-                MERZİFON 100. YIL SANAYİ | OSB
-              </span>
-            </div>
-            <h1>
-              Metal şekillendirme makineleri ve <em>özel endüstriyel imalat.</em>
-            </h1>
-            <p>
-              Türkiye geneline sipariş üzerine manuel bükme makineleri ve atölye ekipmanları sunuyoruz.
-              Merzifon ve Amasya çevresinde ölçüye özel çelik merdiven ve bakım platformu projelerinizi değerlendiriyoruz.
-            </p>
-            <div className="company-hero-actions">
-              <a className="cta cta-primary" href="/urunler">
-                Makine ve Ekipmanları İnceleyin <ArrowRight size={18} />
-              </a>
-              <a href="/hizmetler#ozel-imalat" className="cta-secondary-dark">
-                Özel İmalat Hizmetlerini İnceleyin <ArrowUpRight size={16} />
-              </a>
-            </div>
+      {/* 1. Two business areas: national equipment sales and regional project services */}
+      <section className="home-business-hero cad-grid" aria-labelledby="home-business-heading">
+        <div className="wrap">
+          <div className="home-business-intro">
+            <p className="overline">MEKANİKYA · MERZİFON / AMASYA</p>
+            <h1 id="home-business-heading">Metal şekillendirme makineleri ve <em>özel endüstriyel imalat.</em></h1>
+            <p>Makine ve ekipman ihtiyaçlarınız için Türkiye geneline, ölçüye özel imalat ve montaj işleriniz için Merzifon, Amasya ve çevresine hizmet sunuyoruz.</p>
           </div>
-          <div className="company-hero-product tech-corner-frame">
-            <img src="/images/calisma-sebze-dograma/bicak-seti.jpg" alt="Mekanikya Özel İmalat ve Mühendislik" width={1200} height={900} />
-            <a href="/hizmetler">
-              <span>
-                <small>ÖZEL MÜHENDİSLİK & RESTORASYON</small>Numuneden Parça ve Bıçak Yenileme
-              </span>
-              <ArrowUpRight size={28} />
-            </a>
+          <div className="home-business-grid">
+            <article className="home-business-card home-business-machine">
+              <div className="home-business-visual">
+                <img src="/images/metal-forming/manuel-profil-ve-boru-kivirma-makinesi.jpg" alt="Manuel üç toplu profil ve boru kıvırma makinesi tasarım konsepti" width={600} height={240} />
+                <span className="home-business-image-note">Tasarım konsepti</span>
+              </div>
+              <div className="home-business-body">
+                <p className="home-business-region"><Cog size={16} aria-hidden="true" /> TÜRKİYE GENELİ · SİPARİŞE ÖZEL</p>
+                <h2>Mekanikya Makine</h2>
+                <p>Metal şekillendirme makineleri, atölye tezgâhları, kaynak ekipmanları ve fabrika içi taşıma sistemleri.</p>
+                <a className="cta home-business-link" href="/urunler">Ürünlerimizi inceleyin <ArrowRight size={19} /></a>
+              </div>
+            </article>
+            <article className="home-business-card home-business-industrial">
+              <div className="home-business-visual">
+                <img src="/images/calisma-sebze-dograma/bicak-seti.jpg" alt="Atölyede gerçekleştirilen sebze doğrama makinesi bıçak yenileme çalışması" width={600} height={240} />
+                <span className="home-business-image-note">Gerçek atölye çalışması</span>
+              </div>
+              <div className="home-business-body">
+                <p className="home-business-region"><MapPin size={16} aria-hidden="true" /> MERZİFON / AMASYA VE ÇEVRESİ</p>
+                <h2>Mekanikya Endüstriyel</h2>
+                <p>Çelik konstrüksiyon, metal doğrama, çit ve sundurma sistemleri, özel imalat, bakım-onarım ve parça üretimi.</p>
+                <a className="cta home-business-link" href="/hizmetler">Hizmetlerimizi inceleyin <ArrowRight size={19} /></a>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -123,7 +122,7 @@ export default async function Home() {
       <section className="company-products wrap" id="urunler">
         <div className="company-section-heading">
           <div>
-            <p className="overline">İMALAT VE MÜHENDİSLİK KATALOĞU</p>
+            <p className="overline">MEKANİKYA MAKİNE · ÜRÜN KATALOĞU</p>
             <h2>Ana ürün gruplarımız</h2>
             <p className="company-section-heading-note">
               İhtiyacınıza uygun ana grubu seçin; o gruba ait alt ürünleri, teknik bilgileri ve teklif formlarını inceleyin.
@@ -165,7 +164,7 @@ export default async function Home() {
       <section className="company-about" id="hizmetler" style={{ background: '#f8fafc', borderTop: '1px solid #e2e8f0' }}>
         <div className="wrap company-about-grid">
           <div>
-            <p className="overline">ÖZEL MÜHENDİSLİK & REVİZYON</p>
+            <p className="overline">MEKANİKYA ENDÜSTRİYEL · ÖZEL MÜHENDİSLİK & REVİZYON</p>
             <h2>
               Komple makineyi değiştirmeden,
               <br />

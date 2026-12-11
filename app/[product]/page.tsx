@@ -7,7 +7,8 @@ import ProductInquiry from '@/components/product-inquiry';
 import ProductImage from '@/components/product-image';
 import ProfileCartOptions from '@/components/profile-cart-options';
 import FactoryProductOptions, { hasFactoryGuide } from '@/components/factory-product-options';
-import { hasVerifiedProductImage, verifiedProductImages } from '@/lib/verified-product-images';
+import { hasVerifiedProductImage, verifiedProductGalleries, verifiedProductImages } from '@/lib/verified-product-images';
+import MetalFormingGallery from '@/components/metal-forming-gallery';
 import { getBusinessContent, getProductContent } from '@/lib/site-content';
 import { getProductPriceInfo } from '@/lib/product-pricing';
 import MetalFormingProduct from '@/components/metal-forming-product';
@@ -88,7 +89,7 @@ export default async function ProductPage({ params }: Props) {
     ? `${baseUrl}${verifiedProductImages[product.id].src.startsWith('/') ? '' : '/'}${verifiedProductImages[product.id].src}`
     : `${baseUrl}/images/${product.id}.png`;
 
-  const productSchema = {
+  const productSchema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.title,
@@ -100,7 +101,10 @@ export default async function ProductPage({ params }: Props) {
       name: business.name,
     },
     image: [productImageUrl],
-    offers: {
+  };
+
+  if (pricing.hasPrice) {
+    productSchema.offers = {
       '@type': 'Offer',
       url: `${baseUrl}/${product.id}`,
       priceCurrency: pricing.currency,
@@ -112,8 +116,8 @@ export default async function ProductPage({ params }: Props) {
         '@type': 'Organization',
         name: business.name,
       },
-    },
-  };
+    };
+  }
 
   return (
     <main id="main">
@@ -131,15 +135,21 @@ export default async function ProductPage({ params }: Props) {
 
       <section className={'wrap manufacturer-product' + ((!product.imageHidden && Boolean(product.image || hasVerifiedProductImage(product.id))) ? '' : ' manufacturer-product-no-image')}>
         <div>
-          <ProductImage id={product.id} title={product.title} image={product.image} imageHidden={product.imageHidden} priority />
-          {product.gallery && product.gallery.length > 1 && (
-            <div className="product-gallery-thumbnails" style={{ display: 'flex', gap: '8px', marginTop: '12px', flexWrap: 'wrap' }}>
-              {product.gallery.map((img, idx) => (
-                <div key={idx} style={{ border: '1px solid #d8e1e7', background: '#fff', borderRadius: '4px', padding: '3px', width: '70px', height: '55px', overflow: 'hidden' }} title={img.alt || product.title}>
-                  <img src={img.src} alt={img.alt || product.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          {!product.imageHidden && verifiedProductGalleries[product.id]?.length ? (
+            <MetalFormingGallery title={product.title} items={verifiedProductGalleries[product.id]} />
+          ) : (
+            <>
+              <ProductImage id={product.id} title={product.title} image={product.image} imageHidden={product.imageHidden} priority />
+              {product.gallery && product.gallery.length > 1 && (
+                <div className="product-gallery-thumbnails" style={{ display: 'flex', gap: '8px', marginTop: '12px', flexWrap: 'wrap' }}>
+                  {product.gallery.map((img, idx) => (
+                    <div key={idx} style={{ border: '1px solid #d8e1e7', background: '#fff', borderRadius: '4px', padding: '3px', width: '70px', height: '55px', overflow: 'hidden' }} title={img.alt || product.title}>
+                      <img src={img.src} alt={img.alt || product.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              )}
+            </>
           )}
         </div>
         <div className="manufacturer-product-copy">
@@ -151,19 +161,25 @@ export default async function ProductPage({ params }: Props) {
               <li key={detail}>{detail}</li>
             ))}
           </ul>
-          <div className="product-pricing-card" style={{ margin: '18px 0', padding: '14px 16px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '1.35rem', fontWeight: 700, color: '#0f172a' }}>{pricing.displayPrice}</span>
-              <span style={{ fontSize: '0.85rem', color: '#64748b' }}>(KDV hariç / İhtiyaca göre netleşir)</span>
+          {pricing.hasPrice && (
+            <div className="product-pricing-card" style={{ margin: '18px 0', padding: '14px 16px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>
+                <span style={{ fontSize: '1.35rem', fontWeight: 700, color: '#0f172a' }}>{pricing.displayPrice}</span>
+                <span style={{ fontSize: '0.85rem', color: '#64748b' }}>(KDV hariç / İhtiyaca göre netleşir)</span>
+              </div>
+              <div style={{ display: 'flex', gap: '14px', marginTop: '8px', fontSize: '0.85rem', color: '#166534', fontWeight: 500, flexWrap: 'wrap' }}>
+                <span>✓ {pricing.leadTime}</span>
+                <span>✓ Anlaşmalı kargo ile adrese teslim</span>
+              </div>
             </div>
-            <div style={{ display: 'flex', gap: '14px', marginTop: '8px', fontSize: '0.85rem', color: '#166534', fontWeight: 500, flexWrap: 'wrap' }}>
-              <span>✓ {pricing.leadTime}</span>
-              <span>✓ Anlaşmalı kargo ile adrese teslim</span>
-            </div>
-          </div>
+          )}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <a
-              href={`https://wa.me/${business.whatsapp}?text=${encodeURIComponent(`Merhaba Mekanikya, sitenizden "${product.title}" (${pricing.displayPrice}) hakkında doğrudan sipariş vermek / satın almak istiyorum.`)}`}
+              href={`https://wa.me/${business.whatsapp}?text=${encodeURIComponent(
+                pricing.hasPrice
+                  ? `Merhaba Mekanikya, sitenizden "${product.title}" (${pricing.displayPrice}) hakkında doğrudan sipariş vermek / satın almak istiyorum.`
+                  : `Merhaba Mekanikya, sitenizden "${product.title}" hakkında teknik bilgi ve teklif almak istiyorum.`
+              )}`}
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -195,13 +211,7 @@ export default async function ProductPage({ params }: Props) {
       </section>
 
       <nav className="product-section-nav wrap" aria-label="Ürün bölümleri">
-        {(id === 'profil-tasima-arabasi' || hasGuide) && (
-          <>
-            <a href="#modeller">Düzen seçenekleri</a>
-            <a href="#secim">Seçim rehberi</a>
-          </>
-        )}
-        <a href="#bilgiler">Ürün bilgileri</a>
+        {(id === 'profil-tasima-arabasi' || hasGuide) && <a href="#modeller">Düzen seçenekleri</a>}
         <a href="#kullanim">Kullanım alanları</a>
         <a href="#teklif">Teklif talebi</a>
       </nav>
@@ -209,78 +219,29 @@ export default async function ProductPage({ params }: Props) {
       {id === 'profil-tasima-arabasi' && (!originalProduct.options || originalProduct.options.length === 0) && <ProfileCartOptions />}
       <FactoryProductOptions id={id} customOptions={originalProduct.options} />
 
-      <section className="equipment-info wrap" id="bilgiler">
-        <div className="section-head">
-          <p className="overline">TEKNİK BİLGİLER</p>
-          <h2>
-            İhtiyacınıza göre
-            <br />
-            değerlendirelim.
-          </h2>
-          <p>Ürünün ölçüleri, yükü ve kullanım koşulları teklifin temelini oluşturur.</p>
-        </div>
-        <div className="equipment-checks">
-          {product.checks.map((check, i) => (
-            <article key={check.title}>
-              <span>0{i + 1}</span>
-              <h3>{check.title}</h3>
-              <p>{check.text}</p>
-            </article>
-          ))}
-        </div>
-        <div className="equipment-note">
-          <p>{product.note}</p>
-        </div>
-        <div className="use-cases" id="kullanim">
-          <span>İlgili kullanım alanları</span>
+      <section className="equipment-info wrap" id="kullanim">
+        <div className="use-cases">
+          <span>Kullanım alanları</span>
           {product.uses.map((use) => (
             <span key={use}>{use}</span>
           ))}
         </div>
-      </section>
-
-      {/* Services Banner */}
-      <section className="wrap" style={{ margin: '36px auto' }}>
-        <div
-          style={{
-            background: '#edf2f6',
-            border: '1px solid #d0dbe3',
-            padding: '24px 28px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '16px',
-          }}
-        >
-          <div>
-            <p className="overline" style={{ marginBottom: '4px' }}>
-              ÖZEL MÜHENDİSLİK VE REVİZYON
-            </p>
-            <h3 style={{ fontSize: '18px', margin: 0, color: '#122d40' }}>
-              Özel makine revizyonu, tersine mühendislik veya numuneden parça üretimi
-            </h3>
-            <p style={{ margin: '6px 0 0', fontSize: '14px', color: '#526977' }}>
-              Çiziminiz olmasa da numune veya parça fotoğrafıyla başlayabiliriz.
-            </p>
-          </div>
-          <a className="cta" href="/hizmetler" style={{ whiteSpace: 'nowrap' }}>
-            Hizmetlerimizi inceleyin <ArrowUpRight size={18} />
-          </a>
+        <div className="equipment-note" style={{ marginTop: '18px' }}>
+          <p>{product.note}</p>
         </div>
       </section>
 
       <section className="quote-section wrap" id="teklif">
         <div className="quote-intro">
-          <p className="overline">TEKLİF TALEBİ</p>
+          <p className="overline">ÖZEL ÖLÇÜ VE TEKLİF TALEBİ</p>
           <h2>
-            Detayları paylaşın,
+            Ölçülerinizi paylaşın,
             <br />
-            <span>birlikte ilerleyelim.</span>
+            <span>birlikte netleştirelim.</span>
           </h2>
           <p>
-            {product.title} talebiniz için bildiğiniz ölçüleri ekleyin. Teknik resim şart değil; fotoğrafınızı WhatsApp
-            üzerinden paylaşın veya numune göndermek için bizimle görüşün.
+            {product.title} talebiniz için bildiğiniz ölçüleri yazın; bilmediğiniz alanları boş bırakabilirsiniz. Mevcut
+            ekipman veya çalışma alanı fotoğrafını doğrudan WhatsApp üzerinden paylaşabilirsiniz.
           </p>
           <a
             className="contact"
@@ -295,54 +256,8 @@ export default async function ProductPage({ params }: Props) {
             </div>
             <ArrowUpRight />
           </a>
-          <p className="small-note">
-            Standart seri üretim sözü yerine ihtiyaca göre boyutlandırma, doğru malzeme seçimi ve özel proje
-            değerlendirmesi yapıyoruz.
-          </p>
         </div>
         <ProductInquiry product={product} />
-      </section>
-
-      <section className="faq wrap">
-        <p className="overline">SIK SORULANLAR</p>
-        <div>
-          <details>
-            <summary>
-              Teknik çizimim yoksa teklif alabilir miyim?<span>+</span>
-            </summary>
-            <p>
-              Evet. Çiziminiz yoksa sorun değil; mevcut parçanın veya kullanım alanının fotoğrafı, numune veya temel
-              ölçülerle başlayabiliriz. Mühendislik değerlendirmesini birlikte yaparız.
-            </p>
-          </details>
-          <details>
-            <summary>
-              Bütün ölçüleri bilmiyorsam?<span>+</span>
-            </summary>
-            <p>
-              Bilmediğiniz alanları boş bırakabilirsiniz. Mevcut ürüne veya kullanım alanına ait fotoğrafları WhatsApp
-              görüşmesine ekleyin. Numune göndermek için bizimle iletişime geçebilirsiniz.
-            </p>
-          </details>
-          <details>
-            <summary>
-              Özel ölçü isteyebilir miyim?<span>+</span>
-            </summary>
-            <p>
-              İhtiyacınız olan ölçüleri ve kullanım koşullarını belirtin. Üretim uygunluğu teknik değerlendirmeden sonra
-              netleşir.
-            </p>
-          </details>
-          <details>
-            <summary>
-              Görseldeki ürünün özellikleri kesin mi?<span>+</span>
-            </summary>
-            <p>
-              Görseller temsilidir. Ölçü, malzeme, bağlantılar ve diğer teknik özellikler talebinize göre ayrıca
-              netleştirilir.
-            </p>
-          </details>
-        </div>
       </section>
     </main>
   );

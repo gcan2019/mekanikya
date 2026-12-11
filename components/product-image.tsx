@@ -20,14 +20,16 @@ export default function ProductImage({
   const image = custom ?? (isMetalFormingProduct(id) ? metalFormingImage(id) : verifiedProductImages[id]);
   if (!image) return null;
   const isVerified = verified ?? (custom ? custom.verified === true : false);
-  const isMisumi = !custom && Boolean(verifiedProductImages[id]);
+  const isReferenceThirdParty = id === 'delikli-kaynak-pleyti';
+  const isMisumi = !custom && !isReferenceThirdParty && Boolean(verifiedProductImages[id]);
   const captionText = 'caption' in image && typeof image.caption === 'string' ? image.caption : image.alt;
   return (
     <figure className="catalog-photo">
       <img src={image.src} alt={image.alt || title} width={1200} height={900} loading={priority ? 'eager' : 'lazy'} />
       {isVerified && <figcaption className="verified-badge">✓ Atölyemizden gerçek üretim / uygulama fotoğrafı</figcaption>}
+      {!isVerified && isReferenceThirdParty && <figcaption>Örnek 2D delikli pleyt görünümü (referans)</figcaption>}
       {!isVerified && isMisumi && <figcaption>Mekanikya örnek ürün düzeni</figcaption>}
-      {!isVerified && !isMisumi && captionText && captionText !== title && <figcaption>{captionText}</figcaption>}
+      {!isVerified && !isMisumi && !isReferenceThirdParty && captionText && captionText !== title && <figcaption>{captionText}</figcaption>}
     </figure>
   );
 }

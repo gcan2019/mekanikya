@@ -1,0 +1,43 @@
+import type { Metadata } from 'next';
+import { business } from '@/lib/catalog';
+import IndustrialServiceDetail from '@/components/industrial-service-detail';
+import { getIndustrialServiceBySlug } from '@/lib/industrial-services-data';
+
+const service = getIndustrialServiceBySlug('celik-merdiven-ve-platformlar');
+
+export const metadata: Metadata = {
+  title: service.metaTitle,
+  description: service.metaDescription,
+  alternates: { canonical: business.siteUrl + service.href },
+};
+
+const photos = [
+  ['Uçak bakımında kullanılan sahanlıklı erişim platformu', 'Mobile_stairs_platform_for_airplane_maintenance.jpg', 'Huxley C SL', 'CC BY-SA 4.0', 'licenses/by-sa/4.0'],
+  ['Sabit çelik erişim merdiveni', 'Stairs-6304.jpg', 'David R. Tribble (Loadmaster)', 'CC BY-SA 3.0', 'licenses/by-sa/3.0'],
+  ['Tekerlekli bakım merdiveni', 'Mobile_safety_steps.jpg', 'Wikideas1', 'CC0 1.0', 'publicdomain/zero/1.0'],
+  ['Konveyör hattı üzerinde iki yönlü geçiş merdiveni', 'Bridge_over_the_conveyor_-_geograph.org.uk_-_1432691.jpg', 'Alan Murray-Rust', 'CC BY-SA 2.0', 'licenses/by-sa/2.0'],
+  ['Cepheye sabitlenmiş kafesli dikey merdiven', 'Fluchtleiter_(fcm).jpg', 'Frank C. Müller', 'CC BY-SA 3.0', 'licenses/by-sa/3.0'],
+];
+
+export default function CelikMerdivenVePlatformlarPage() {
+  return (
+    <IndustrialServiceDetail service={service}>
+      <style>{`
+        .service-detail-wrap img[src^="/images/celik-merdiven-platform/"] { object-fit: contain; }
+      `}</style>
+      <details style={{ marginTop: 28 }}>
+        <summary>Örnek uygulama fotoğrafları ve lisansları</summary>
+        <p>Wikimedia Commons fotoğrafları küçültülerek WebP biçimine dönüştürülmüştür.</p>
+        <ul>
+          {photos.map(([label, file, author, license, licensePath]) => (
+            <li key={file}>
+              <a href={`https://commons.wikimedia.org/wiki/File:${file}`}>{label}</a>
+              {' — '}{author}{' · '}
+              <a href={`https://creativecommons.org/${licensePath}/`}>{license}</a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </IndustrialServiceDetail>
+  );
+}

@@ -1,4 +1,5 @@
 export type ProductPriceInfo = {
+  hasPrice: boolean;
   price: number;
   currency: string;
   displayPrice: string;
@@ -7,6 +8,11 @@ export type ProductPriceInfo = {
   availabilitySchema: string;
   leadTime: string;
 };
+
+// Fiyatı kaldırılan / yalnızca özel teklifle sunulan ürünler (fallback 5000 TL uygulanmaz)
+export const NO_PRICE_PRODUCT_IDS = new Set<string>([
+  'manuel-ferforje-spiral-bukme-makinesi',
+]);
 
 // Ürün bazlı varsayılan tahmini başlangıç fiyatları (Google Shopping / Merchant ve Schema için zorunlu)
 export const DEFAULT_PRODUCT_PRICES: Record<string, number> = {
@@ -28,7 +34,11 @@ export const DEFAULT_PRODUCT_PRICES: Record<string, number> = {
   'parca-yikama-sepeti': 4800,
   'microtrac-mini-bahce-traktoru': 89000,
   'kaynak-masasi': 16500,
-  'calisma-tezgahi': 14000,
+  'delikli-kaynak-pleyti': 18500,
+  'calisma-tezgahi': 25240,
+  'tekerlekli-calisma-tezgahi': 39760,
+  'endustriyel-servis-arabasi': 9950,
+  'istiflenebilir-metal-tasima-kasasi': 21950,
   'hidrolik-atolye-presi': 24000,
   'motosiklet-lifti': 19500,
   'fidan-burgusu': 22000,
@@ -58,9 +68,28 @@ export const DEFAULT_PRODUCT_PRICES: Record<string, number> = {
   'forklift-vinc-bomu-atasmani': 26000,
   'hidrolik-pres-rulman-cektirme-seti': 8500,
   'hidrolik-pres-mil-dogrultma-v-blok': 5500,
+  // Metal Şekillendirme Makineleri (Google Shopping & Schema başlangıç baz fiyatları)
+  'manuel-silindir-sac-kivirma-makinesi': 18500,
+  'manuel-boru-ve-profil-bukme-makinesi': 16500,
+  'manuel-profil-ve-boru-kivirma-makinesi': 19500,
 };
 
 export function getProductPriceInfo(product: { id: string; price?: number; sku?: string }): ProductPriceInfo {
+  const sku = product.sku || `MEK-${product.id.toUpperCase()}`;
+
+  if (NO_PRICE_PRODUCT_IDS.has(product.id)) {
+    return {
+      hasPrice: false,
+      price: 0,
+      currency: 'TRY',
+      displayPrice: 'Özel teklif',
+      sku,
+      availability: 'in_stock',
+      availabilitySchema: 'https://schema.org/InStock',
+      leadTime: 'Sipariş üzerine üretim · Teknik inceleme sonrası teklif',
+    };
+  }
+
   const basePrice = typeof product.price === 'number' && product.price > 0
     ? product.price
     : (DEFAULT_PRODUCT_PRICES[product.id] || 5000);
@@ -72,10 +101,11 @@ export function getProductPriceInfo(product: { id: string; price?: number; sku?:
   }).format(basePrice);
 
   return {
+    hasPrice: true,
     price: basePrice,
     currency: 'TRY',
     displayPrice: `${formatted}’den başlayan fiyatlarla`,
-    sku: product.sku || `MEK-${product.id.toUpperCase()}`,
+    sku,
     availability: 'in_stock',
     availabilitySchema: 'https://schema.org/InStock',
     leadTime: 'Sipariş üzerine 3-5 iş gününde üretim',

@@ -1,0 +1,13 @@
+.back { display: inline-flex; align-items: center; gap: .5rem; color: inherit; margin-bottom: 1rem; }
+.content { padding-block: 2.5rem 4rem; }
+.content p { max-width: 78ch; line-height: 1.65; }
+.options { padding-left: 1.3rem; line-height: 1.8; }
+.gallery { margin-top: 3rem; }
+.gallery article { padding-block: 1.4rem; border-top: 1px solid #d9e0e4; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.pair figure { margin: 0; min-width: 0; }
+.pair img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #f7f8f8; }
+.pair figcaption { padding-block: .65rem; font-size: .9rem; line-height: 1.6; }
+.pair a { text-decoration: underline; }
+@media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
+

@@ -7,9 +7,9 @@ import { getCatalogItems } from '@/lib/site-content';
 import ProductCards from '@/components/product-cards';
 
 export const metadata: Metadata = {
-  title: 'İmalat ve Ürünlerimiz | Mekanikya',
+  title: 'Ürünlerimiz | Mekanikya',
   description:
-    'Hassas talaşlı imalat parçaları, transmisyon milleri, burçlar, sanayi bıçakları ve atölye ekipmanları. Fotoğraf, numune veya teknik resimle Mekanikya’dan teklif alın.',
+    'Metal şekillendirme makineleri, D28 kaynak ve çalışma tezgâhları ile atölye ve fabrika taşıma ekipmanları. İhtiyacınıza uygun Mekanikya ürün grubunu inceleyin.',
   alternates: { canonical: business.siteUrl + '/urunler' },
 };
 
@@ -20,11 +20,11 @@ export default async function Products() {
     <main id="main">
       <section className="page-banner">
         <div className="wrap">
-          <p className="overline">ANA SAYFA / İMALAT VE ÜRÜNLERİMİZ</p>
-          <h1>Ana ürün grupları ve alt ürünler</h1>
+          <p className="overline">ANA SAYFA / ÜRÜNLERİMİZ</p>
+          <h1>Ürün gruplarımız</h1>
           <p>
-            Ana ürün grubunu seçin; alt ürünlerin teknik bilgilerini, kullanım alanlarını ve ürün bazlı teklif formlarını
-            aynı katalog içinde inceleyin.
+            Metal şekillendirme makineleri, kaynak ve çalışma tezgâhları ile fabrika içi taşıma ekipmanlarımızı üç net grup
+            altında inceleyebilir; her ürün sayfasından doğrudan teknik değerlendirme ve teklif isteyebilirsiniz.
           </p>
         </div>
       </section>
@@ -44,13 +44,13 @@ export default async function Products() {
         >
           <div>
             <p className="overline" style={{ marginBottom: '4px' }}>
-              ÖZEL MÜHENDİSLİK HİZMETİ
+              FASON İMALAT VE MÜHENDİSLİK HİZMETLERİMİZ
             </p>
             <h3 style={{ fontSize: '17px', margin: 0, color: '#122d40' }}>
-              Makine revizyonu, tersine mühendislik veya numuneden parça üretimi
+              Talaşlı imalat (mil, burç, flanş), tersine mühendislik, kaynak ve bıçak / parça yenileme
             </h3>
             <p style={{ margin: '4px 0 0', fontSize: '13px', color: '#526977' }}>
-              Çiziminiz olmasa da numune veya parça fotoğrafıyla başlayabiliriz.
+              Standart ürünlerimiz dışındaki numuneden parça imalatı ve makine revizyonu işlerimizi Hizmetlerimiz sayfasında topladık.
             </p>
           </div>
           <Link className="cta" href="/hizmetler" style={{ whiteSpace: 'nowrap', fontSize: '14px', padding: '10px 18px' }}>

@@ -70,7 +70,9 @@ Her görev sonunda `ORTAK-CALISMA.md` dosyasının altındaki "Görev teslim kay
   - `git push` yapılmaz.
   - Deploy veya hosting yayını yapılmaz.
   - Canlı/production ortamına dokunulmaz.
-- Kullanıcının kararı: Yayınlama ve deploy en son yapılacaktır.
+- Kullanıcı “canlıya al” dediğinde, onaylanan değişiklikleri doğrulayıp üretim ortamına yayınlayın. Önceki yerel değişikliklerin de yayına dahil olacağı durumlarda yayın kapsamını doğrulayın.
+- Yayından sonra ilgili canlı sayfaların açıldığını ve onaylanan değişikliklerin göründüğünü kontrol edin. Güncellemeyi ve doğrulama sonucunu ortak çalışma kaydına yazın.
+- “Canlıya al” talimatı commit veya push yetkisi vermez. Bunlar için ayrı talimat gerekir.
 
 ## 9. Yerel Build ve Geliştirme Sunucuları
 - Yerel build (`vinext build`) ve dev sunucusu (`vinext dev`) gerektiğinde doğrulamak için kullanılabilir.

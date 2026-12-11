@@ -17,32 +17,32 @@ import { getCatalogItems } from '@/lib/site-content';
 import CategoryCards from '@/components/category-cards';
 
 export const metadata: Metadata = {
-  title: 'Mekanikya | Hassas Talaşlı İmalat, Tersine Mühendislik & Restorasyon (Merzifon)',
+  title: 'Mekanikya | Metal Şekillendirme Makineleri, Kaynak ve Atölye Ekipmanları',
   description:
-    'Merzifon 100. Yıl Sanayi atölyemizde; CNC torna & freze parçaları, transmisyon milleri, burçlar, sanayi bıçakları, 3D CAD modelleme ve aşınmış parça restorasyonu yapıyoruz. Fotoğraf veya numuneyle teklif alın.',
+    'Türkiye geneline metal şekillendirme makineleri ve atölye ekipmanları. Merzifon ve Amasya’da ölçüye özel çelik imalat, parça üretimi ve makine revizyonu.',
   alternates: { canonical: business.siteUrl },
 };
 
 const serviceHighlights = [
   {
     icon: Cog,
-    title: 'Talaşlı İmalat & Hassas Parçalar',
-    desc: 'Miller, şaftlar, bronz ve çelik burçlar, flanşlar ve pimler; CNC torna ve dik işlemede hassas toleranslarla üretilir.',
+    title: 'Talaşlı İmalat ve Özel Makine Parçaları',
+    desc: 'Miller, şaftlar, bronz ve çelik burçlar, flanşlar ve pimler; CNC torna ve dik işlemede numuneye veya teknik resme göre üretilir.',
   },
   {
     icon: FileCode,
-    title: 'Tersine Mühendislik & CAD Modelleme',
+    title: 'Tersine Mühendislik ve 3D CAD Çizim',
     desc: 'Teknik resminiz olmasa da kırık veya aşınmış parçadan ölçü alarak 3D CAD katı modelleme ve 2D imalat resmi çıkarıyoruz.',
   },
   {
     icon: RotateCcw,
-    title: 'Makine Restorasyonu & Parça Yenileme',
-    desc: 'Endüstriyel sebze, gıda ve kesim bıçakları başta olmak üzere bozulan ve aşınan sanayi parçalarını revize edip yenisini yapıyoruz.',
+    title: 'Makine Restorasyonu ve Bıçak Yenileme',
+    desc: 'Endüstriyel sebze, gıda ve kesim bıçakları başta olmak üzere tedariki zor sanayi parçalarını revize edip yenisini imal ediyoruz.',
   },
   {
     icon: Wrench,
-    title: 'Atölye Tezgahları & İmalat Desteği',
-    desc: 'Hassas fikstür masaları, ağır hizmet kalıpçı tezgahları, talaş arabaları ve kaynak pozisyonerleri ile atölyenizi güçlendiriyoruz.',
+    title: 'Kaynaklı Çelik İmalat ve Parça Onarımı',
+    desc: 'Gazaltı ve TIG kaynaklı özel şase ve aparat imalatı ile aşınmış mil, yatak ve gövdelerin kaynak dolgu sonrası hassas işlenmesi.',
   },
 ];
 
@@ -92,33 +92,18 @@ export default async function Home() {
               </span>
             </div>
             <h1>
-              Hassas talaşlı imalat, tersine mühendislik ve <em>makine restorasyonu.</em>
+              Metal şekillendirme makineleri ve <em>özel endüstriyel imalat.</em>
             </h1>
             <p>
-              Merzifon 100. Yıl Sanayi atölyemizde; CNC torna & freze ile özel miller, burçlar ve flanş imalatı,
-              kırık/aşınmış numuneden 3D CAD modelleme ve sanayi/gıda bıçakları restorasyonu yapıyoruz.
-              Teknik çiziminiz olmasa da numuneyle veya fotoğrafla başlayabiliriz.
+              Türkiye geneline sipariş üzerine manuel bükme makineleri ve atölye ekipmanları sunuyoruz.
+              Merzifon ve Amasya çevresinde ölçüye özel çelik merdiven ve bakım platformu projelerinizi değerlendiriyoruz.
             </p>
             <div className="company-hero-actions">
-              <a className="cta cta-primary" href="#urunler">
-                İmalat ve Ürünlerimizi İnceleyin <ArrowRight size={18} />
+              <a className="cta cta-primary" href="/urunler">
+                Makine ve Ekipmanları İnceleyin <ArrowRight size={18} />
               </a>
-              <a
-                href={
-                  'https://wa.me/' +
-                  business.whatsapp +
-                  '?text=' +
-                  encodeURIComponent('Merhaba Mekanikya, fotoğraf paylaşarak teknik değerlendirme ve teklif almak istiyorum.')
-                }
-                target="_blank"
-                rel="noopener noreferrer"
-                className="cta-whatsapp whatsapp-pulse"
-              >
-                <MessageCircle size={18} />
-                Fotoğrafla Teklif Alın <ArrowUpRight size={16} />
-              </a>
-              <a href="/hizmetler" className="cta-secondary-dark">
-                Özel Mühendislik & Restorasyon <ArrowUpRight size={16} />
+              <a href="/hizmetler#ozel-imalat" className="cta-secondary-dark">
+                Özel İmalat Hizmetlerini İnceleyin <ArrowUpRight size={16} />
               </a>
             </div>
           </div>

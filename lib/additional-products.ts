@@ -929,7 +929,7 @@ export const additionalProducts:InquiryProduct[] = [
   "note": "Open Source Ecology (OSE) lisanslı açık kaynak donanım tasarımıdır. Tüm rulman, hidrolik ve mekanik aksamları Türkiye sanayisinde standart raf ürünü olarak temin edilebilir yedek parça garantilidir.",
   "source": "https://wiki.opensourceecology.org/wiki/MicroTrac_v17.10",
   "href": "/microtrac-mini-bahce-traktoru",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "kaynak-masasi",
@@ -989,6 +989,66 @@ export const additionalProducts:InquiryProduct[] = [
   "note": "Tüm masalar gerilim giderme ve hassas CNC frezeleme işlemlerinden geçirilerek yüksek düzlemsellik garantisiyle üretilir.",
   "source": "",
   "href": "/kaynak-masasi",
+  "status": "active"
+},
+{
+  "id": "delikli-kaynak-pleyti",
+  "title": "Delikli çelik kaynak ve doğrultma pleyti (D28 / D16 — 2D)",
+  "category": "Atölye Tezgahları ve Kaynak Masaları",
+  "description": "Ayaksız ve yan eteksiz düz 2D delikli çelik çalışma ve doğrultma pleyti. Mevcut tezgâh, çelik sehpa veya kaynak eğitim atölyeleri için S355JR (ST52) sıcak haddelenmiş siyah sacdan 15–30 mm kalınlık aralığında, D28 (100×100 mm) veya D16 (50×50 mm) lazer kesim delik düzeniyle ölçüye özel hazırlanır.",
+  "details": [
+    "Ölçü ve kalınlık: 1000×2000 mm, 1200×2400 mm, 1500×3000 mm veya özel ebat; 15 mm, 20 mm, 25 mm, 30 mm S355JR sac",
+    "Delik sistemi: D28 (Ø28 mm, 100×100 mm) cıvata/F-işkence uyumlu veya D16 (Ø16 mm, 50×50 mm) seçenekleri",
+    "Lazer kesim sonrası alt/üst çapak temizliği, delik ağzı havşası, koruyucu ince yağ ve ahşap kızaklı sevkiyat"
+  ],
+  "uses": [
+    "Meslek liseleri ve kaynak eğitim atölyeleri",
+    "Mevcut çelik sehpa üzerine 2D çalışma tablası",
+    "Ağır şasi, gönyeleme ve doğrultma işleri"
+  ],
+  "checks": [
+    {
+      "title": "Pleyt ölçüsü ve sac kalınlığı",
+      "text": "İstenen en×boy ölçüsünü (örn. 1500×3000 mm) ve et kalınlığını (15 mm, 20 mm, 25 mm veya 30 mm) belirtin."
+    },
+    {
+      "title": "Delik çapı ve bağlama yöntemi",
+      "text": "Standart cıvata, klasik F-işkence ve mengene kullanımı için D28 (100×100 mm) veya ince saclarda D16 (50×50 mm) düzeninden hangisini istediğinizi paylaşın."
+    },
+    {
+      "title": "Alt destek ve sevkiyat durumu",
+      "text": "Yalnızca delikli üst pleyt gönderilir; mevcut sehpanızın destek aralığını ve teslimat adresindeki indirme (forklift/vinç) imkanını bildirin."
+    }
+  ],
+  "fields": [
+    {
+      "id": "plateDimensions",
+      "label": "İstenen pleyt ölçüsü",
+      "kind": "text",
+      "hint": "Örn: 1500 × 3000 mm veya 1000 × 2000 mm"
+    },
+    {
+      "id": "plateThickness",
+      "label": "Sac kalınlığı ve kalite",
+      "kind": "text",
+      "hint": "Örn: 15 mm / 25 mm / 30 mm S355JR"
+    },
+    {
+      "id": "holeSystem",
+      "label": "Delik sistemi ve aralığı",
+      "kind": "text",
+      "hint": "D28 (100×100 mm) veya D16 (50×50 mm)"
+    },
+    {
+      "id": "clampingUsage",
+      "label": "Kullanılacak bağlama ekipmanı",
+      "kind": "text",
+      "hint": "Standart cıvata / klasik F-işkence / mengene"
+    }
+  ],
+  "note": "2D delikli pleytler yalnız üst plaka olarak hazırlanır; lazer kesim delikler serbest toleranslı olup standart cıvata, klasik F-işkence ve mengene kullanımına uygundur. Sayfadaki görseller ürün tipini ve kesim/kalınlık detayını gösteren örnek referans fotoğraflardır.",
+  "source": "",
+  "href": "/delikli-kaynak-pleyti",
   "status": "active"
 },
 {
@@ -1103,7 +1163,7 @@ export const additionalProducts:InquiryProduct[] = [
   "note": "Yüksek kaliteli honlanmış silindir borusu ve krom kaplı sertleştirilmiş piston milleriyle uzun ömürlü sızdırmazlık sağlanır.",
   "source": "",
   "href": "/hidrolik-atolye-presi",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "fidan-burgusu",
@@ -1164,7 +1224,7 @@ export const additionalProducts:InquiryProduct[] = [
   "note": "Merzifon atölyemizde imal edilir; tüm aşınan bıçaklar civatalı olup sahada kolayca değiştirilebilir.",
   "source": "",
   "href": "/fidan-burgusu",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "dal-ogutme-makinesi",
@@ -1214,7 +1274,7 @@ export const additionalProducts:InquiryProduct[] = [
   "note": "Dalların yakılmasını önler, toprağa organik madde kazandırır ve yangın riskini ortadan kaldırır.",
   "source": "",
   "href": "/dal-ogutme-makinesi",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "motosiklet-lifti",
@@ -1264,7 +1324,7 @@ export const additionalProducts:InquiryProduct[] = [
   "note": "Rijit makas sistemi ve mekanik düşme önleyici kilitler sayesinde altında güvenle çalışabilirsiniz.",
   "source": "",
   "href": "/motosiklet-lifti",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "damperli-tasima-kasasi",
@@ -1314,7 +1374,7 @@ export const additionalProducts:InquiryProduct[] = [
   "note": "Merzifon sanayisinde üretilir; rijit taban takviyeleri sayesinde ağır yüklerde bel vermez.",
   "source": "",
   "href": "/damperli-tasima-kasasi",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "fason-talasli-imalat",
@@ -1374,7 +1434,7 @@ export const additionalProducts:InquiryProduct[] = [
   "note": "Merzifon ve çevre illerden kargo veya elden numune teslim alıyoruz. Çiziminiz olmasa da ölçülendirip üretiyoruz.",
   "source": "",
   "href": "/fason-talasli-imalat",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "fason-kaynak-isleri",
@@ -1424,7 +1484,7 @@ export const additionalProducts:InquiryProduct[] = [
   "note": "Kaynak deformasyonlarını önleyici özel fikstürler ve yüksek mukavemetli kaynak telleriyle çalışılır.",
   "source": "",
   "href": "/fason-kaynak-isleri",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "ozel-mil-ve-saftlar",
@@ -1484,7 +1544,7 @@ export const additionalProducts:InquiryProduct[] = [
   "note": "Elinizde çizim yoksa kırık veya aşınmış eski mili atölyemize ulaştırabilirsiniz; kumpas ve mikrometreyle ölçülendirip birebir yenisini üretiriz.",
   "source": "",
   "href": "/ozel-mil-ve-saftlar",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "bronz-ve-celik-burclar",
@@ -1544,7 +1604,7 @@ export const additionalProducts:InquiryProduct[] = [
   "note": "Aşınmış mil ve yuva boşluğunu gidermek için standart dışı özel toleranslı tamir burçları üretilmektedir.",
   "source": "",
   "href": "/bronz-ve-celik-burclar",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "sanayi-bicaklari",
@@ -1600,9 +1660,8 @@ export const additionalProducts:InquiryProduct[] = [
   "note": "Gerçek örneğimizi inceleyin: Sitemizdeki 'Örnek Çalışmalar' bölümünde sebze doğrama makinesi bıçak yenileme projemizi fotoğraflarıyla görebilirsiniz.",
   "source": "",
   "href": "/sanayi-bicaklari",
-  "status": "active"
-}
-,
+  "status": "inactive"
+},
 {
   "id": "d28-kilitleme-pimi",
   "href": "/d28-kilitleme-pimi",
@@ -1707,7 +1766,7 @@ export const additionalProducts:InquiryProduct[] = [
   ],
   "note": "Merzifon atölyemizde CNC dik işlemede sertifikalı C45 lamadan sıfır toleransla üretilir. Stoktan aynı gün kargolanır.",
   "source": "https://jp.misumi-ec.com/vona2/detail/223000625357/",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "sim-racing-pedal-plakasi",
@@ -1753,7 +1812,7 @@ export const additionalProducts:InquiryProduct[] = [
   ],
   "note": "CNC frezede hassas slotlarla açılır, çapakları alınır ve çizilmeye dayanıklı mat siyah kaplamayla paketlenir.",
   "source": "https://sim-lab.eu/en-tr/products/pedal-slider-baseplate",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "motosiklet-paddock-bobini",
@@ -1795,9 +1854,8 @@ export const additionalProducts:InquiryProduct[] = [
   ],
   "note": "CNC torna tezgahımızda tek operasyonda salgısız üretilir; cıvatası ve puluyla çift olarak kutulanır.",
   "source": "https://evotech-performance.com/collections/paddock-stand-bobbins",
-  "status": "active"
+  "status": "inactive"
 },
-
 {
   "id": "d28-kaynak-iskencesi",
   "href": "/d28-kaynak-iskencesi",
@@ -1842,7 +1900,7 @@ export const additionalProducts:InquiryProduct[] = [
   ],
   "note": "İthal Avrupa işkencelere kıyasla doğrudan yerli üretimle ekonomik ve dayanıklı çözüm.",
   "source": "",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "d28-v-blok-kaynak-yatagi",
@@ -1882,7 +1940,7 @@ export const additionalProducts:InquiryProduct[] = [
   ],
   "note": "Frezede tek bağlamada hassas işlenerek eksen kaçıklığı sıfıra indirilmiştir.",
   "source": "",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "boru-kurt-agzi-aparati",
@@ -1922,7 +1980,7 @@ export const additionalProducts:InquiryProduct[] = [
   ],
   "note": "Büyük tezgahlara 150 bin TL harcamadan atölyenizdeki matkapla seri boru çentikleme yapmanızı sağlar.",
   "source": "",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "manuel-boru-bukme",
@@ -1962,7 +2020,7 @@ export const additionalProducts:InquiryProduct[] = [
   ],
   "note": "Redüktör ve motor takılarak ileride motorlu sisteme çevrilebilir esnek modüler şasi.",
   "source": "",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "devirmeli-talas-arabasi-forklift",
@@ -2002,7 +2060,7 @@ export const additionalProducts:InquiryProduct[] = [
   ],
   "note": "Lazer sac büküm ve sızdırmaz gazaltı kaynakla talaşlı imalat için özel olarak üretilir.",
   "source": "",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "bant-zimpara-makinesi",
@@ -2042,7 +2100,7 @@ export const additionalProducts:InquiryProduct[] = [
   ],
   "note": "Titreşimsiz masif çelik gövde tasarımı ile uzun ömürlü atölye yardımcısı.",
   "source": "",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "cnc-taret-reduksiyon-kovani",
@@ -2082,7 +2140,7 @@ export const additionalProducts:InquiryProduct[] = [
   ],
   "note": "Hassas toleranslarda taşlanarak salgı değeri 0.01 mm altına indirilmiştir.",
   "source": "",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "konik-kilit-saft-kilitleme",
@@ -2122,7 +2180,7 @@ export const additionalProducts:InquiryProduct[] = [
   ],
   "note": "Montajı ve demontajı son derece pratiktir; millerde kama kanalı maliyetini sıfırlar.",
   "source": "",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "bk-bf-vidali-mil-yataklari",
@@ -2162,7 +2220,7 @@ export const additionalProducts:InquiryProduct[] = [
   ],
   "note": "Eksenel boşluğu sıfırlayarak CNC ve otomasyon projelerinde yüksek tekrarlanabilirlik sağlar.",
   "source": "",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "cektirmeli-tespit-pimi-din7979",
@@ -2202,7 +2260,7 @@ export const additionalProducts:InquiryProduct[] = [
   ],
   "note": "Kör delikte kalan pimi çıkartmak için kalıbı bozma derdine son veren standart çözüm.",
   "source": "",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "forklift-varil-tasima-atasmani",
@@ -2242,7 +2300,7 @@ export const additionalProducts:InquiryProduct[] = [
   ],
   "note": "Operatör forkliftten inmeden varili kavrar ve bırakır; forklift hidroliğine ekstra valf gerektirmez.",
   "source": "",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "forklift-vinc-bomu-atasmani",
@@ -2282,7 +2340,7 @@ export const additionalProducts:InquiryProduct[] = [
   ],
   "note": "Statik mukavemet hesaplarına uygun St52 çelik profil ve takviye saclarıyla imal edilir.",
   "source": "",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "hidrolik-pres-rulman-cektirme-seti",
@@ -2322,7 +2380,7 @@ export const additionalProducts:InquiryProduct[] = [
   ],
   "note": "Preste parça arama ve uydurma takoz kullanma tehlikesini ortadan kaldıran profesyonel takım.",
   "source": "",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "hidrolik-pres-mil-dogrultma-v-blok",
@@ -2362,6 +2420,6 @@ export const additionalProducts:InquiryProduct[] = [
   ],
   "note": "Millerin yüzeyini ezmeden ve çizmeden dengeli kuvvet uygulayarak hassas düzeltme sağlar.",
   "source": "",
-  "status": "active"
+  "status": "inactive"
 }
 ];

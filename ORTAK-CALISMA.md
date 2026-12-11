@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** Yok (beklemede)
+- **Aktif ajan:** Antigravity (beklemede)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** Metal Şekillendirme Makineleri ailesindeki 3 ürünün CAD referanslarına sadık Mekanikya stüdyo konsept görselleri, yapılandırma seçenekleri ve CAD kaynak bağlantıları canlıya (`https://mekanikya.com.tr`, Version ID: `6be6319a-7bf0-4bfe-a55b-75e11aac2082`) yayınlandı ve `origin/main` ile senkronize edildi.
-- **Son devir teslim kaydı:** 2026-11-25 (Antigravity)
+- **Aktif görev:** Yerel Mekanikya kaynak kodları `gcan2019/mekanikya` GitHub `main` dalıyla senkronize edildi.
+- **Son devir teslim kaydı:** 2026-12-11 — Antigravity, GitHub `main` senkronizasyonu.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -17,7 +17,7 @@
   - **OpenCode developer:** Gerektiğinde yardımcı geliştirici (`ollama/qwen2.5-coder:7b`)
 - Fiziksel çalışma alanı: `site/uygulama` (tek kopya, branch/worktree açılmaz).
 - Çalışma yöntemi: Salt-okunur yardımcı ajanlar (`researcher`, `reviewer`) ana geliştiricilerle eşzamanlı çalışabilir. Kod yazabilen ajanlar (ChatGPT, Antigravity, OpenCode developer) aynı anda veya aynı dosya üzerinde eşzamanlı çalışmaz. Göreve başlayan ajan yukarıdaki "AKTİF ÇALIŞMA DURUMU" alanını günceller.
-- Yayınlama ve Git: Kullanıcı açıkça talep etmedikçe commit, push veya deploy yapılmaz; yayınlama en son yapılacaktır.
+- Yayınlama ve Git: “Canlıya al” onaylanan değişiklikler için yayın talimatıdır. Yayından sonra canlı sayfalar doğrulanır. Commit ve push ayrı talimat gerektirir.
 
 ## İşletme ve amaç
 
@@ -69,7 +69,659 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
 
 ## Görev teslim kaydı
 
+### 2026-12-09 — Antigravity: Google Ads Verisine Göre 6 Düşük Aramalı Sayfanın Pasife Alınması (Canlıya Alındı)
+
+- **Tarih:** 2026-12-09
+- **Çalışan ajan:** Antigravity
+- **Görev:** Google Ads bölgesel arama verileri ve kullanıcı seçimi doğrultusunda 6 düşük aramalı/saha odaklı hizmeti pasife almak, `/hizmetler` vitrinini aktif 7 hizmete sadeleştirmek, `Çelik Konstrüksiyon ve Metal Doğrama` SEO başlığını güçlendirmek ve canlıya almak.
+- **Tamamlananlar:**
+  - `app/hizmetler/page.tsx`: Vitrin `showcaseOrder` listesi 7 aktif hizmete düşürüldü (`Özel Metal İmalat ve Montaj`, `Bakım Onarım`, `Çelik Konstrüksiyon ve Metal Doğrama`, `Çelik Merdiven & Platformlar`, `Tersine Mühendislik & Talaşlı İmalat`, `Endüstriyel Çalışma Tezgâhları`, `Raf & Depo Konstrüksiyonları`).
+  - 6 rota `notFound()` + `noindex, nofollow` olacak şekilde pasife alındı (veriler `lib/industrial-services-data.ts` içinde yedek olarak korundu): `metal-paletler`, `metal-kasalar-ve-sepetler`, `tasima-arabalari`, `makine-sase-ve-govdeleri`, `tesis-ici-tadilat-ve-sase`, `proje-taahhut`.
+  - `lib/industrial-services-data.ts`: `imalat-montaj` içine tesis içi metal tadilat kapsamı eklendi; `metal-dograma` SEO başlığı *Demirci, Demir Kapı, Ferforje ve Metal Doğrama* kelimeleriyle güçlendirildi.
+  - `tsc.cmd --noEmit`, `vinext build` ve `wrangler deploy` çalıştırıldı (`ofirma-site`, Version ID: `bbf98313-045c-4aea-a0b0-0202c0bc706b`).
+- **Değiştirilen dosyalar:** `app/hizmetler/page.tsx`, `lib/industrial-services-data.ts`, `app/hizmetler/metal-paletler/page.tsx`, `app/hizmetler/metal-kasalar-ve-sepetler/page.tsx`, `app/hizmetler/tasima-arabalari/page.tsx`, `app/hizmetler/makine-sase-ve-govdeleri/page.tsx`, `app/hizmetler/tesis-ici-tadilat-ve-sase/page.tsx`, `app/hizmetler/proje-taahhut/page.tsx`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:** `tsc.cmd --noEmit` (0 hata), `vinext build` (exit code 0), `wrangler deploy` (exit code 0). Canlı doğrulamada `/hizmetler` HTTP 200, 6 pasif sayfa HTTP 404 döndü.
+- **Açık kalan işler:** Google Ads verisiyle öne çıkan **Kamelya / Piknik Masası**, **Sundurma / Garaj** ve **Hayvan Yemlikleri / Sulukları** paketleri için ChatGPT çıktısı bekleniyor.
+- **Yayınlama durumu:** Yayınlandı (`Version ID: bbf98313-045c-4aea-a0b0-0202c0bc706b`)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** Pasife alınan 6 sayfanın verileri `lib/industrial-services-data.ts` içinde duruyor; ihtiyaç halinde kolayca tekrar açılabilir.
+
+### 2026-12-09 — Antigravity: 13 Hizmet Sayfasının Bölgesel SEO Başlık ve Meta Açıklamalarının Güncellenmesi (Canlıya Alındı)
+
+- **Tarih:** 2026-12-09
+- **Çalışan ajan:** Antigravity
+- **Görev:** ChatGPT'nin bölgesel arama dili analizine göre mevcut 13 `/hizmetler/*` sayfasının `metaTitle` ve `metaDescription` etiketlerini yerel arama kelimeleriyle (*Merzifon kaynakçı, demir doğrama, Amasya depo rafı, Merzifon torna* vb.) güncellemek ve canlıya almak.
+- **Tamamlananlar:**
+  - `lib/industrial-services-data.ts`: Tüm 13 hizmet/ürün grubunun `metaTitle` ve `metaDescription` alanları güncellendi (URL slug'ları ve sayfa görsel düzeni korundu; talaşlı imalat için "koordinasyonu" ifadesi korundu).
+  - `tsc.cmd --noEmit`, `vinext build` ve `wrangler deploy` çalıştırıldı (`ofirma-site`, Version ID: `b5b6467b-efd7-4ca2-85ea-ed147c9af67e`).
+  - Canlı doğrulama: `/hizmetler/imalat-montaj`, `/hizmetler/metal-dograma`, `/hizmetler/ozel-raf-ve-depo-sistemleri`, `/hizmetler/metal-paletler` HTTP 200 ve yeni `<title>` etiketleri doğrulandı.
+- **Değiştirilen dosyalar:** `lib/industrial-services-data.ts`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:** `tsc.cmd --noEmit` (0 hata), `vinext build` (exit code 0), `wrangler deploy` (exit code 0).
+- **Açık kalan işler:** ChatGPT'den onaylanacak yeni bölgesel grupların (ör. Hayvan Yemlikleri ve Sulukları) 4 maddelik site paketi bekleniyor.
+- **Yayınlama durumu:** Yayınlandı (`Version ID: b5b6467b-efd7-4ca2-85ea-ed147c9af67e`)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** Mevcut 13 sayfanın Google başlık/meta güncellemeleri canlıda. Yeni gruplar geldikçe eklenebilir.
+
+### 2026-12-09 — Antigravity: ChatGPT Değerlendirmesi Doğrultusunda Başlık Düzeltmeleri ve Makine Şase Ayrımı (Canlıya Alındı)
+
+- **Tarih:** 2026-12-09
+- **Çalışan ajan:** Antigravity
+- **Görev:** ChatGPT değerlendirmesi doğrultusunda `/hizmetler` başlıklarını netleştirmek, `Tesis Tadilatı & Makine Şaseleri` grubunu iki ayrı karta bölmek, sayfa bazlı WhatsApp mesajlarını standartlaştırmak, temsili görsel notu eklemek ve canlıya almak.
+- **Tamamlananlar:**
+  - `lib/industrial-services-data.ts`:
+    - `İmalat & Montaj` → `Özel Metal İmalat ve Montaj`
+    - `Metal Doğrama İşleri` → `Çelik Konstrüksiyon ve Metal Doğrama`
+    - `Proje & Taahhüt` → `Özel Mekanik Tasarım ve İmalat`
+    - `Tesis Tadilatı & Makine Şaseleri` → `Tesis İçi Metal Tadilat` (`/hizmetler/tesis-ici-tadilat-ve-sase`) ve `Makine Şase ve Gövdeleri` (`/hizmetler/makine-sase-ve-govdeleri`) olarak iki ayrı gruba bölündü.
+    - Tüm 13 kaydın `whatsappMessage` metni ilgili sayfa adını içerecek şekilde standartlaştırıldı.
+  - `app/hizmetler/makine-sase-ve-govdeleri/page.tsx` oluşturuldu; `app/hizmetler/page.tsx` 13 kartlı vitrin olarak güncellendi.
+  - `components/industrial-service-detail.tsx`: *"Temsili uygulama ve referans görselleri"* notu eklendi.
+  - `tsc.cmd --noEmit`, `vinext build` ve `wrangler deploy` çalıştırıldı (`ofirma-site`, Version ID: `38f40f6d-5109-4b45-b391-8c93ec989ea6`).
+- **Değiştirilen dosyalar:** `lib/industrial-services-data.ts`, `app/hizmetler/page.tsx`, `components/industrial-service-detail.tsx`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `app/hizmetler/makine-sase-ve-govdeleri/page.tsx`
+- **Doğrulama / build sonucu:** `tsc.cmd --noEmit` (0 hata), `vinext build` (exit code 0), `wrangler deploy` (exit code 0).
+- **Açık kalan işler:** ChatGPT'den gelecek sıradaki paket (**13/14. Makine Koruma Sistemleri**) bekleniyor.
+- **Yayınlama durumu:** Yayınlandı (`Version ID: 38f40f6d-5109-4b45-b391-8c93ec989ea6`)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** `/hizmetler` vitrini artık 13 gruptan oluşuyor (`Makine Şase ve Gövdeleri` ayrıldığı için). Sıradaki grup `Makine Koruma Sistemleri` eklenebilir.
+
+### 2026-12-09 — Antigravity: Hizmet Detay Sayfalarının Kolaj + Sade Metin Düzenine Geçirilmesi ve Canlıya Alma
+
+- **Tarih:** 2026-12-09
+- **Çalışan ajan:** Antigravity
+- **Görev:** Tüm `/hizmetler/*` alt sayfalarını (12 hizmet ve ürün grubu) kullanıcının paylaştığı referans görseldeki sade düzenle (üstte 3'lü fotoğraf şeridi, altta solda 2 kolaj fotoğraf + sağda açıklama metni ve `TEKLİF AL` butonu; liste kutucukları olmadan) yenilemek ve canlıya almak.
+- **Tamamlananlar:**
+  - `components/industrial-service-detail.tsx`: Üstte 3'lü fotoğraf kolajı (`1fr 1fr 2fr`), altta solda 2'li offset kolaj + sağda sade açıklama paragrafları ve `TEKLİF AL` / telefon butonları düzeni uygulandı; madde listesi ve alt hizmet kartları kaldırıldı.
+  - `lib/industrial-services-data.ts`: Tüm 12 hizmet ve ürün grubuna 5'er adet doğrulanmış görsel (`image` + 4 `galleryImages`) tanımlandı.
+  - `tsc.cmd --noEmit`, `vinext build` ve `wrangler deploy` çalıştırıldı (`ofirma-site`, Version ID: `b6cc1260-d55e-4c9a-9d61-94f4792bd1bf`).
+- **Değiştirilen dosyalar:** `components/industrial-service-detail.tsx`, `lib/industrial-services-data.ts`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:** `tsc.cmd --noEmit` (0 hata), `vinext build` (exit code 0), `wrangler deploy` (exit code 0).
+- **Açık kalan işler:** Yok
+- **Yayınlama durumu:** Yayınlandı (`Version ID: b6cc1260-d55e-4c9a-9d61-94f4792bd1bf`)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** Tüm 12 `/hizmetler/*` detay sayfası artık sade kolaj + açıklama düzenindedir.
+
+### 2026-12-09 — Antigravity: `/hizmetler` `İNCELE` Bağlantı Yönlendirme Düzeltmesi ve Canlıya Alma
+
+- **Tarih:** 2026-12-09
+- **Çalışan ajan:** Antigravity
+- **Görev:** `/hizmetler` sayfasındaki `İNCELE` kartlarına ve alt sayfa bağlantılarına tıklandığında yönlendirme yapmama sorununu çözmek, yeniden derleyip canlıya almak ve canlı tarayıcıda doğrulamak.
+- **Tamamlananlar:**
+  - `app/hizmetler/page.tsx` ve `components/industrial-service-detail.tsx` içindeki `next/link` (`<Link>`) bileşenleri, sitenin geri kalanında sorunsuz çalışan standart `<a href="...">` etiketlerine çevrildi (`cursor: pointer` eklendi).
+  - `tsc.cmd --noEmit`, `node node_modules/vinext/dist/cli.js build` ve `wrangler.cmd deploy --config dist/server/wrangler.json` çalıştırıldı (`ofirma-site`, Version ID: `3c8153cc-e6c4-4ab1-bc00-5682f6632dda`).
+  - Canlı doğrulama (`https://mekanikya.com.tr/hizmetler`): HTTP 200 + doğrudan `<a href="/hizmetler/metal-dograma">` doğrulandı; canlı tarayıcıda `Metal Doğrama İşleri` kartına tıklanarak `/hizmetler/metal-dograma` sayfasına geçiş ve `Hizmetlerimiz` geri bağlantısıyla `/hizmetler` dönüşü doğrulandı.
+- **Değiştirilen dosyalar:** `app/hizmetler/page.tsx`, `components/industrial-service-detail.tsx`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:** `tsc.cmd --noEmit` (0 hata), `vinext build` (exit code 0), `wrangler deploy` (exit code 0), canlı tarayıcı tıklama testi başarılı.
+- **Açık kalan işler:** Yok
+- **Yayınlama durumu:** Yayınlandı (`Version ID: 3c8153cc-e6c4-4ab1-bc00-5682f6632dda`)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** `vinext@1.0.0-beta.5` ortamında `next/link` istemci RSC geçişi deploy sonrasında yönlendirmeyi engelleyebildiğinden hizmet sayfalarında da standart `<a href>` kullanıldı.
+
+### 2026-12-09 — Antigravity: Canlıya Alma (`/hizmetler` 12 Kartlık Vitrin ve 8 Yeni Alt Sayfa)
+
+- **Tarih:** 2026-12-09
+- **Çalışan ajan:** Antigravity
+- **Görev:** Kullanıcı onayı (`canlıya al`) doğrultusunda yenilenen `/hizmetler` (4×3 = 12 kartlık metal doğrama + ürün grupları vitrini) ve 8 yeni alt sayfayı Cloudflare Workers üretim ortamına yayınlamak ve canlıda doğrulamak.
+- **Tamamlananlar:**
+  - `wrangler.cmd deploy --config dist/server/wrangler.json` çalıştırıldı (`ofirma-site`, Version ID: `5a73f484-4e63-43bd-b855-45555b9696c9`).
+  - Canlı doğrulama (`https://mekanikya.com.tr`): `/hizmetler`, `/hizmetler/metal-dograma`, `/hizmetler/celik-merdiven-ve-platformlar`, `/hizmetler/ozel-raf-ve-depo-sistemleri`, `/hizmetler/tesis-ici-tadilat-ve-sase`, `/hizmetler/metal-paletler`, `/hizmetler/metal-kasalar-ve-sepetler`, `/hizmetler/tasima-arabalari`, `/hizmetler/calisma-tezgahlari` sayfalarının tamamı **HTTP 200** döndü ve içerikler doğrulandı.
+- **Değiştirilen dosyalar:** `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:** `wrangler deploy` exit code 0; 9 canlı sayfanın tamamı HTTP 200.
+- **Açık kalan işler:** ChatGPT ile planlanan sıradaki ürün grupları (Makine Koruma Sistemleri, Konveyör, Bunker vb.) talep geldikçe eklenebilir.
+- **Yayınlama durumu:** Yayınlandı (`Version ID: 5a73f484-4e63-43bd-b855-45555b9696c9`)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** Yeni `/hizmetler` vitrini ve 8 yeni alt sayfa canlıda yayında. Commit ve push için ayrı kullanıcı talimatı gerekir.
+
+### 2026-12-09 — Antigravity: `/hizmetler` Altına ChatGPT Ürün Grupları (Seçenek A — 12 Kartlık Vitrin)
+
+- **Tarih:** 2026-12-09
+- **Çalışan ajan:** Antigravity
+- **Görev:** Kullanıcının Seçenek A onayıyla, ChatGPT ile belirlenen siparişe özel ürün gruplarını (`Metal Paletler`, `Metal Kasalar ve Sepetler`, `Taşıma Arabaları`, `Endüstriyel Çalışma Tezgâhları`) çoklu görsel destekli sade detay sayfalarıyla `/hizmetler` vitrinine (4×3 = 12 kart) dahil etmek.
+- **Tamamlananlar:**
+  - `components/industrial-service-detail.tsx`: `galleryImages` çoklu görsel şeridi desteği eklendi.
+  - `lib/industrial-services-data.ts`: `metal-paletler`, `metal-kasalar-ve-sepetler`, `tasima-arabalari`, `calisma-tezgahlari` kayıtları ve örnek görsel galerileri eklendi.
+  - 4 yeni rota oluşturuldu: `app/hizmetler/metal-paletler/page.tsx`, `app/hizmetler/metal-kasalar-ve-sepetler/page.tsx`, `app/hizmetler/tasima-arabalari/page.tsx`, `app/hizmetler/calisma-tezgahlari/page.tsx`.
+  - `app/hizmetler/page.tsx`: 12 kartlık (4×3) görselli `İNCELE` vitrini olarak güncellendi.
+- **Değiştirilen dosyalar:** `components/industrial-service-detail.tsx`, `lib/industrial-services-data.ts`, `app/hizmetler/page.tsx`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `app/hizmetler/metal-paletler/page.tsx`, `app/hizmetler/metal-kasalar-ve-sepetler/page.tsx`, `app/hizmetler/tasima-arabalari/page.tsx`, `app/hizmetler/calisma-tezgahlari/page.tsx`
+- **Doğrulama / build sonucu:** `tsc.cmd --noEmit` (exit code 0) ve `node node_modules/vinext/dist/cli.js build` (exit code 0).
+- **Açık kalan işler:** Kullanıcının incelemesi ve `"canlıya al"` onayı veya sonraki ürün gruplarının (Makine Koruma Sistemleri, Konveyör, Bunker vb.) eklenmesi bekleniyor.
+- **Yayınlama durumu:** Yayınlanmadı (yerelde hazır)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** ChatGPT'nin önerdiği yeni ürün grupları (ör. Makine Koruma Sistemleri, Konveyör, Bunker ve Besleme Hazneleri) geldikçe `lib/industrial-services-data.ts` + `app/hizmetler/<slug>/page.tsx` + `showcaseOrder` yapısına kolayca eklenebilir.
+
+### 2026-12-09 — Antigravity: `/hizmetler` Sayfasının Metal Doğrama & 4×2 Görselli `İNCELE` Vitrini Olarak Yenilenmesi
+
+- **Tarih:** 2026-12-09
+- **Çalışan ajan:** Antigravity
+- **Görev:** Kullanıcının talebi üzerine internetten satılan makine/ürün tarafı dışında kalan metal doğrama, çelik merdiven/platform, raf/depo konstrüksiyonu, tesis tadilatı ve endüstriyel hizmetleri öne çıkaran 4×2 görselli `İNCELE` kartları düzenini `/hizmetler` sayfasına uygulamak.
+- **Tamamlananlar:**
+  - `lib/industrial-services-data.ts`: `metal-dograma`, `celik-merdiven-ve-platformlar`, `ozel-raf-ve-depo-sistemleri`, `tesis-ici-tadilat-ve-sase` hizmet kayıtları eklendi; genel giriş metni makine satışı dışındaki atölye/saha metal doğrama ve endüstriyel hizmet kapsamını net belirtecek şekilde güncellendi.
+  - 4 yeni alt rota oluşturuldu: `app/hizmetler/metal-dograma/page.tsx`, `app/hizmetler/celik-merdiven-ve-platformlar/page.tsx`, `app/hizmetler/ozel-raf-ve-depo-sistemleri/page.tsx`, `app/hizmetler/tesis-ici-tadilat-ve-sase/page.tsx`.
+  - `app/hizmetler/page.tsx`: 4 sütunlu × 2 satırlı (8 kartlık) fotoğraf + ortalı başlık + altı çizili `İNCELE` linki düzenine dönüştürüldü (`İmalat ve Montaj`, `Bakım Onarım`, `Metal Doğrama İşleri`, `Çelik Merdiven & Platformlar`, `Proje & Taahhüt`, `Tersine Mühendislik & Talaşlı İmalat`, `Raf & Depo Konstrüksiyonları`, `Tesis Tadilatı & Makine Şaseleri`).
+- **Değiştirilen dosyalar:** `app/hizmetler/page.tsx`, `lib/industrial-services-data.ts`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `app/hizmetler/metal-dograma/page.tsx`, `app/hizmetler/celik-merdiven-ve-platformlar/page.tsx`, `app/hizmetler/ozel-raf-ve-depo-sistemleri/page.tsx`, `app/hizmetler/tesis-ici-tadilat-ve-sase/page.tsx`
+- **Doğrulama / build sonucu:** `tsc.cmd --noEmit` (exit code 0) ve `node node_modules/vinext/dist/cli.js build` (exit code 0).
+- **Açık kalan işler:** Kullanıcının görsel incelemesi ve `"canlıya al"` onayı bekleniyor.
+- **Yayınlama durumu:** Yayınlanmadı (yerelde hazır)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** `/hizmetler` artık makine e-ticaret kataloğundan ayrı olarak Mekanikya'nın metal doğrama ve endüstriyel saha/atölye hizmetlerini vitrine çıkarıyor; yeni metal doğrama saha fotoğrafları geldikçe `lib/industrial-services-data.ts` içindeki `image` alanları güncellenebilir.
+
+### 2026-12-07 — Antigravity: Canlıya Alma (`/hizmetler` Bölgesel Ürün ve İmalat Başlıkları)
+
+- **Tarih:** 2026-12-07
+- **Çalışan ajan:** Antigravity
+- **Görev:** Kullanıcı onayı (`canlıya al`) doğrultusunda `/hizmetler` bölgesel `İNCELE` ızgarasını Cloudflare Workers üretim ortamına yayınlamak ve canlıda doğrulamak.
+- **Tamamlananlar:**
+  - `wrangler deploy --config dist/server/wrangler.json` çalıştırıldı (`ofirma-site`, Version ID: `e0d82758-16cc-4464-9c8d-3b201d526141`).
+  - Canlı doğrulama (`https://mekanikya.com.tr/hizmetler`): **HTTP 200** (`76.937 B`, `Bölgesel Endüstriyel Ürün ve İmalat Başlıklarımız`, `E012` ve `Merdiven ve Yürüme Platformları` doğrulandı).
+- **Değiştirilen dosyalar:** `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:** `wrangler deploy` exit code 0; canlı sayfa HTTP 200.
+- **Açık kalan işler:** ChatGPT'den gelecek yeni bölgesel yüksek devirli CAD ürün adayları bekleniyor.
+- **Yayınlama durumu:** Yayınlandı (`Version ID: e0d82758-16cc-4464-9c8d-3b201d526141`)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** `/hizmetler` bölgesel vitrini canlıda. Yeni CAD ürünler geldikçe bu başlıklara bağlanacak.
+
+### 2026-12-07 — Antigravity: `/hizmetler` Sayfasına Bölgesel Ürün ve İmalat Başlıkları (`İNCELE` Izgarası)
+
+- **Tarih:** 2026-12-07
+- **Çalışan ajan:** Antigravity
+- **Görev:** Kullanıcının talebi üzerine `/hizmetler` sayfasını, 4 ana hizmet sayfasının yanında bölgesel hedefli ürün ve imalat gruplarını (`İNCELE` kartlarıyla) toplayan merkez vitrine dönüştürmek.
+- **Tamamlananlar:**
+  - `app/hizmetler/page.tsx` içine *"Neler Yapıyoruz? / Bölgesel Endüstriyel Ürün ve İmalat Başlıklarımız"* bölümü eklendi: `Sabit Paslanmaz Çalışma Tezgâhları (E013)`, `Tekerlekli ve Çekmeceli Çalışma Tezgâhları (E013-T)`, `İstiflenebilir Metal Taşıma Kasaları (E012)` doğrudan kendi ürün sayfalarına; `Merdiven ve Yürüme Platformları`, `Makine Şasesi ve Taşıyıcı Gövdeler`, `Boru ve Profil İstifleme Sistemleri`, `Konveyör Bakım ve Hat Revizyonu`, `Kaynak ve Özel Aparat İmalatı`, `Numuneden Mil, Burç ve Yedek Parça`, `Yerinde Keşif ve Proje Koordinasyonu` kartları ilgili hizmet sayfalarına bağlandı.
+- **Değiştirilen dosyalar:** `app/hizmetler/page.tsx`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:** `npx tsc --noEmit` (0 hata) ve `node node_modules/vinext/dist/cli.js build` (exit code 0).
+- **Açık kalan işler:** Canlıya alma (`canlıya al`) onayı veya ChatGPT'den gelecek yeni bölgesel CAD ürün adayları bekleniyor.
+- **Yayınlama durumu:** Yayınlanmadı (yerelde hazır)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** Yeni çıkan bölgesel ürünler (ör. merdivenler, taşıma/istifleme ekipmanları) bu `regionalShowcaseItems` ızgarasında ilgili grup başlığı altında toplanacak.
+
+### 2026-12-07 — Antigravity: Canlıya Alma (Endüstriyel Hizmetler `/hizmetler` ve 4 Alt Sayfa)
+
+- **Tarih:** 2026-12-07
+- **Çalışan ajan:** Antigravity
+- **Görev:** Kullanıcı onayı (`canlıya al`) doğrultusunda `/hizmetler` ve 4 sade alt sayfayı Cloudflare Workers üretim ortamına yayınlamak ve canlıda doğrulamak.
+- **Tamamlananlar:**
+  - `wrangler deploy --config dist/server/wrangler.json` çalıştırıldı (`ofirma-site`, Version ID: `3d9ee242-ede2-4180-9e61-94a8e411565d`).
+  - Canlı doğrulama (`https://mekanikya.com.tr`):
+    - `/hizmetler` → **HTTP 200** (`Endüstriyel Hizmetler | Mekanikya Merzifon`)
+    - `/hizmetler/bakim-onarim` → **HTTP 200** (`Makine Bakım ve Onarım | Mekanikya Merzifon`)
+    - `/hizmetler/imalat-montaj` → **HTTP 200** (`Çelik İmalat ve Montaj | Mekanikya Merzifon`)
+    - `/hizmetler/proje-taahhut` → **HTTP 200** (`Endüstriyel Proje ve Taahhüt | Mekanikya Merzifon`)
+    - `/hizmetler/tersine-muhendislik-ve-talasli-imalat` → **HTTP 200** (`Tersine Mühendislik ve CNC İmalat | Mekanikya`)
+- **Değiştirilen dosyalar:** `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:** `wrangler deploy` exit code 0; 5 canlı sayfanın tamamı HTTP 200.
+- **Açık kalan işler:** Sıradaki palet / palet kasası CAD ürün adayları (ChatGPT paralel çalışması) bekleniyor.
+- **Yayınlama durumu:** Yayınlandı (`Version ID: 3d9ee242-ede2-4180-9e61-94a8e411565d`)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** Endüstriyel Hizmetler yayında. Şimdi 2. adım olarak bölgesel yüksek devirli palet/kasa CAD ürünlerine geçilebilir.
+
+### 2026-12-07 — Antigravity: Endüstriyel Hizmetler (`/hizmetler`) ve 4 Sade Alt Sayfa
+
+- **Tarih:** 2026-12-07
+- **Çalışan ajan:** Antigravity
+- **Görev:** ChatGPT ile hazırlanan özgün `Mekanikya | Endüstriyel Hizmetler` içerik paketini sade kurumsal tasarımla `/hizmetler` ve 4 alt sayfaya uygulamak.
+- **Tamamlananlar:**
+  - `lib/industrial-services-data.ts` ve `components/industrial-service-detail.tsx` oluşturuldu (H1 → solda görsel + sağda açıklama → `Sunduğumuz ... Hizmetlerinden Bazıları` listesi → WhatsApp / Telefon çağrısı → diğer hizmetler şeridi).
+  - `app/hizmetler/page.tsx` 4 kartlı (2×2) sade **Endüstriyel Hizmetler** vitrinine dönüştürüldü (`Bakım & Onarım`, `İmalat & Montaj`, `Proje & Taahhüt`, `Tersine Mühendislik & Talaşlı İmalat`).
+  - 4 alt rota oluşturuldu: `app/hizmetler/bakim-onarim/page.tsx`, `app/hizmetler/imalat-montaj/page.tsx`, `app/hizmetler/proje-taahhut/page.tsx`, `app/hizmetler/tersine-muhendislik-ve-talasli-imalat/page.tsx`.
+  - Eski `/hizmetler/makine-restorasyonu` ve `/hizmetler/tersine-muhendislik-ve-teknik-cizim` rotaları kırık link olmaması için korundu.
+- **Değiştirilen dosyalar:** `app/hizmetler/page.tsx`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `lib/industrial-services-data.ts`, `components/industrial-service-detail.tsx`, `app/hizmetler/bakim-onarim/page.tsx`, `app/hizmetler/imalat-montaj/page.tsx`, `app/hizmetler/proje-taahhut/page.tsx`, `app/hizmetler/tersine-muhendislik-ve-talasli-imalat/page.tsx`
+- **Doğrulama / build sonucu:** `npx tsc --noEmit` (0 hata) ve `node node_modules/vinext/dist/cli.js build` (exit code 0).
+- **Açık kalan işler:** Canlıya alma (`canlıya al`) onayı veya sıradaki palet/kasa CAD ürün paketi bekleniyor.
+- **Yayınlama durumu:** Yayınlanmadı (yerelde hazır)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** Gerçek saha/atölye fotoğrafları geldiğinde `lib/industrial-services-data.ts` içindeki `image` yolları doğrudan güncellenebilir.
+
+### 2026-12-07 — Antigravity: Canlıya Alma (`E011` Pasife Alındı)
+
+- **Tarih:** 2026-12-07
+- **Çalışan ajan:** Antigravity
+- **Görev:** Kullanıcı onayı (`canlıya al`) doğrultusunda `E011` pasif sürümünü Cloudflare Workers üretim ortamına yayınlamak ve canlıda doğrulamak.
+- **Tamamlananlar:**
+  - `wrangler deploy --config dist/server/wrangler.json` çalıştırıldı (`ofirma-site`, Version ID: `cb4ab485-f96f-4cca-97b0-6324242c53df`).
+  - Canlı doğrulama (`https://mekanikya.com.tr`):
+    - `/urunler/endustriyel-servis-arabasi` → **HTTP 404** (pasif)
+    - `/merchant-feed.xml` → **HTTP 200** (`13.179 B`, `E011` hariç, `E012` dahil)
+    - `/urunler/istiflenebilir-metal-tasima-kasasi` → **HTTP 200** (`E011` bağlantısı yok)
+- **Değiştirilen dosyalar:** `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:** `wrangler deploy` exit code 0; canlı doğrulama geçti.
+- **Açık kalan işler:** Sıradaki ürün (`E014` vb.) paketi bekleniyor.
+- **Yayınlama durumu:** Yayınlandı (`Version ID: cb4ab485-f96f-4cca-97b0-6324242c53df`)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** Canlıda `E013`, `E013-T` ve `E012` aktif; `E011` pasif. Git commit/push için ayrıca kullanıcı talimatı gerekir.
+
+### 2026-12-07 — Antigravity: E011 Üç Raflı Servis Arabası Sitede Pasife Alındı
+
+- **Tarih:** 2026-12-07
+- **Çalışan ajan:** Antigravity
+- **Görev:** Kullanıcı talebi doğrultusunda `E011` (`Üç raflı frenli tekerlekli modüler endüstriyel servis arabası` / `/urunler/endustriyel-servis-arabasi`) ürününü sitede pasif hale getirmek.
+- **Tamamlananlar:**
+  - `app/urunler/endustriyel-servis-arabasi/page.tsx`: `notFound()` döndürecek ve `robots: { index: false, follow: false }` içerecek şekilde pasif edildi (`lib/e011-cart-data.ts` ve `public/images/e011/*` dosyaları yedek olarak korundu).
+  - `app/merchant-feed.xml/route.ts`: `e011PageInfo` Merchant feed listesinden çıkarıldı.
+  - `lib/e012-crate-data.ts`: `e012SimilarProducts` içindeki `E011` kartı kaldırıldı.
+- **Değiştirilen dosyalar:** `app/urunler/endustriyel-servis-arabasi/page.tsx`, `app/merchant-feed.xml/route.ts`, `lib/e012-crate-data.ts`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:** `npx tsc --noEmit` (0 hata) ve `node node_modules/vinext/dist/cli.js build` (exit code 0).
+- **Açık kalan işler:** Canlıda güncellemek için `"canlıya al"` onayı bekleniyor.
+- **Yayınlama durumu:** Yayınlanmadı (yerelde pasife alındı; canlıda hâlâ bir önceki sürüm aktif)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** `E011` tekrar açılmak istenirse `app/urunler/endustriyel-servis-arabasi/page.tsx` ve `merchant-feed.xml` geri bağlanabilir; veri ve görseller diskte duruyor.
+
+### 2026-12-07 — Antigravity: Canlıya Alma (`E012` ve `merchant-feed.xml` Güncellemesi)
+
+- **Tarih:** 2026-12-07
+- **Çalışan ajan:** Antigravity
+- **Görev:** Kullanıcı onayı (`canlıya al`) doğrultusunda `E012` (`/urunler/istiflenebilir-metal-tasima-kasasi`) ve güncel `merchant-feed.xml` çıktısını Cloudflare Workers üretim ortamına yayınlamak ve canlı doğrulamak.
+- **Tamamlananlar:**
+  - İlk canlı kontrolde `e012-urun.png` 404 döndüğü tespit edilerek beyaz zeminli `public/images/e012/e012-urun.jpg` (`10.250 B`) oluşturuldu ve `app/merchant-feed.xml/route.ts` içinde `E011`/`E012` kategorisi `Material Handling` olarak düzeltildi.
+  - `vinext build` + `wrangler deploy --config dist/server/wrangler.json` çalıştırıldı (`ofirma-site`, Version ID: `d8e92720-6d45-4b12-9ea4-8a71f0bfe64e`).
+  - Canlı doğrulama (`https://mekanikya.com.tr`):
+    - `/urunler/istiflenebilir-metal-tasima-kasasi` → HTTP 200 (`e012-urun.jpg` referansı doğrulandı)
+    - `/merchant-feed.xml` → HTTP 200 (`14.026 B`, `MEKANIKYA-E012` ve `Material Handling` doğrulandı)
+    - `/images/e012/e012-urun.jpg`, `/images/e012/e012-istif.png`, `/images/e012/e012-siyah-sac.jpg` → HTTP 200
+- **Değiştirilen dosyalar:** `lib/e012-crate-data.ts`, `lib/verified-product-images.ts`, `app/merchant-feed.xml/route.ts`, `public/images/e012/e012-urun.jpg`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `public/images/e012/e012-urun.jpg` (`e012-urun.png` yerine)
+- **Doğrulama / build sonucu:** `vinext build` ve `wrangler deploy` exit code 0; tüm canlı URL ve görseller HTTP 200.
+- **Açık kalan işler:** Sıradaki ürün (`E014` vb.) paketi bekleniyor.
+- **Yayınlama durumu:** Yayınlandı (`Version ID: d8e92720-6d45-4b12-9ea4-8a71f0bfe64e`)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** `E013`, `E013-T`, `E011` ve `E012` canlıda aktif. Git commit/push için ayrıca kullanıcı talimatı gerekir.
+
+### 2026-12-07 — Antigravity: E012 İstiflenebilir Endüstriyel Metal Taşıma Kasası
+
+- **Tarih:** 2026-12-07
+- **Çalışan ajan:** Antigravity
+- **Görev:** `MEKANIKYA_E012_MARKASIZ_KATALOG_PAKETI_LINKLI_REV02.zip` paketinden 4. ürün olan **E012 (`İstiflenebilir endüstriyel metal taşıma kasası`)** sayfasını (`/urunler/istiflenebilir-metal-tasima-kasasi`), markasız teknik verilerle, haftalık USD/TRY fiyatlama serisi (`E012-01` .. `E012-04`, `E012-ÖZEL`), `Proje Notu 1–3`, `01–05` parça listesi ve Merchant feed kaydıyla hazırlamak.
+- **Tamamlananlar:**
+  - `MEKANIKYA_E012_MARKASIZ_KATALOG_PAKETI_LINKLI_REV02.zip` arşivi `cad/MEKANIKYA_E012_REV02/` altına açıldı (`E012_orijinal_referans.STEP`, `5/5` katı gövde, `657` yüzey, `69,284 kg` teorik kütle, `927,1 × 800,1 × 749,3 mm`).
+  - `public/images/e012/` içine filigransız, görsel olarak doğrulanmış 3 fotoğraf indirildi (`e012-urun.png`, `e012-istif.png`, `e012-siyah-sac.jpg`; filigranlı görsel elendi).
+  - `lib/misumi-fx-pricing.ts` içine `USD` haftalık kur desteği ve `istiflenebilir-metal-tasima-kasasi` 4 kademeli fiyat takvimi (`501,16 / 577,17 / 655,05 / 717,19 USD`) eklendi.
+  - `lib/e012-crate-data.ts` ve `app/urunler/istiflenebilir-metal-tasima-kasasi/page.tsx` oluşturuldu; `lib/product-pricing.ts`, `lib/verified-product-images.ts` ve `app/merchant-feed.xml/route.ts` güncellendi.
+- **Değiştirilen dosyalar:** `lib/misumi-fx-pricing.ts`, `lib/product-pricing.ts`, `lib/verified-product-images.ts`, `app/merchant-feed.xml/route.ts`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `lib/e012-crate-data.ts`, `app/urunler/istiflenebilir-metal-tasima-kasasi/page.tsx`, `public/images/e012/*`, `cad/MEKANIKYA_E012_REV02/*`
+- **Doğrulama / build sonucu:** `npx tsc --noEmit` (0 hata) ve `node node_modules/vinext/dist/cli.js build` (exit code 0).
+- **Açık kalan işler:** Canlıya alma (`canlıya al`) onayı veya sıradaki ürün paketi bekleniyor.
+- **Yayınlama durumu:** Yayınlanmadı (`E012` yerelde hazır; önceki 3 ürün canlıda)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** `E012` yerelde derlendi ve doğrulandı; canlıya almak için kullanıcı onayı gerekir.
+
+### 2026-12-07 — Antigravity: Canlıya Alma (`E013`, `E013-T`, `E011` ve `merchant-feed.xml`)
+
+- **Tarih:** 2026-12-07
+- **Çalışan ajan:** Antigravity
+- **Görev:** Kullanıcı onayı (`canlıya al`) doğrultusunda mevcut yerel build'i Cloudflare Workers üretim ortamına yayınlamak ve canlı sayfaları doğrulamak.
+- **Tamamlananlar:**
+  - `wrangler deploy --config dist/server/wrangler.json` çalıştırıldı (`ofirma-site`, 20 yeni/güncel statik varlık yüklendi, Version ID: `7fe3eefe-741f-48f4-b758-47ac0b81e4b3`, `https://ofirma-site.ofirma.workers.dev`).
+  - Canlı doğrulama yapıldı (`https://mekanikya.com.tr`):
+    - `/urunler/calisma-tezgahi` → HTTP 200 (`25.240 TL` içerik doğrulandı)
+    - `/urunler/tekerlekli-calisma-tezgahi` → HTTP 200 (`39.760 TL` içerik doğrulandı)
+    - `/urunler/endustriyel-servis-arabasi` → HTTP 200 (`9.950 TL` içerik doğrulandı)
+    - `/merchant-feed.xml` → HTTP 200 (`endustriyel-servis-arabasi` dahil doğrulandı)
+    - `/images/e011/e011-urun.jpg`, `/images/e011/e011-02-sac.avif`, `/images/e013/e013-tekerlekli-3684.jpg`, `/images/e013/e013-05-pabuc-amgood.webp` → HTTP 200
+- **Değiştirilen dosyalar:** `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:** `wrangler deploy` exit code 0; tüm canlı sayfalar ve varlıklar HTTP 200.
+- **Açık kalan işler:** Sıradaki ürün (`E014` veya `E012`) paketi bekleniyor.
+- **Yayınlama durumu:** Yayınlandı (`Version ID: 7fe3eefe-741f-48f4-b758-47ac0b81e4b3`)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** `E013`, `E013-T` ve `E011` canlıda aktif. Git commit/push için ayrıca kullanıcı talimatı gerekir.
+
+### 2026-12-07 — Antigravity: E011 Üç Raflı Frenli Tekerlekli Modüler Endüstriyel Servis Arabası
+
+- **Tarih:** 2026-12-07
+- **Çalışan ajan:** Antigravity
+- **Görev:** `MEKANIKYA_E011_MARKASIZ_KATALOG_PAKETI_LINKLI.zip` paketinden 3. ürün olan **E011 (`Üç Raflı Frenli Tekerlekli Modüler Endüstriyel Servis Arabası`)** sayfasını (`/urunler/endustriyel-servis-arabasi`), gerçek katalog görselleriyle, görünür fiyat (`9.950 TL`), Google Shopping `Offer` şeması, `Proje Notu 1–3` interaktif baloncukları, `01–07` standart parça listesi ve Merchant feed kaydıyla yayına hazır hale getirmek.
+- **Tamamlananlar:**
+  - `MEKANIKYA_E011_MARKASIZ_KATALOG_PAKETI_LINKLI.zip` paketi `cad/MEKANIKYA_E011_V2/` altına açıldı (`E011_orijinal_referans.STEP`, `198/198` katı gövde, `860 × 480 × 920 mm` ana ölçü).
+  - `04_GORSELLER/INDIRME_LINKLERI.txt` içindeki bağlantılardan 8 adet doğrulanmış fotoğraf `public/images/e011/` altına indirildi ve görsel olarak doğrulandı (`e011-urun.jpg`, `e011-01-profil.jpg`, `e011-02-sac.avif`, `e011-03-fitil.jpg`, `e011-04-tapa.jpg`, `e011-05-tekerlek.jpg`, `e011-06-vida.jpg`, `e011-07-havsa.jpg`).
+  - `components/e013-family-page.tsx` dosyasına FX dışı ürün desteği (`usesFx` kontrolü) eklendi; böylece `E011` kendi `basePrice` (`9.950 TL`) ve `sizeOptions` (`E011-01`, `E011-OZEL`) verilerini koruyor.
+  - `lib/e011-cart-data.ts`, `app/urunler/endustriyel-servis-arabasi/page.tsx` oluşturuldu; `lib/product-pricing.ts`, `lib/verified-product-images.ts` ve `app/merchant-feed.xml/route.ts` güncellendi.
+- **Değiştirilen dosyalar:** `components/e013-family-page.tsx`, `lib/product-pricing.ts`, `lib/verified-product-images.ts`, `app/merchant-feed.xml/route.ts`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `lib/e011-cart-data.ts`, `app/urunler/endustriyel-servis-arabasi/page.tsx`, `public/images/e011/*`, `cad/MEKANIKYA_E011_V2/*`
+- **Doğrulama / build sonucu:** `npx tsc --noEmit` (0 hata) ve `node node_modules/vinext/dist/cli.js build` (exit code 0).
+- **Açık kalan işler:** Sıradaki ürün (`E012` / `E014` vb.) paketi veya kullanıcı onayıyla canlıya alma (`canlıya al`).
+- **Yayınlama durumu:** Yayınlanmadı
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** `E013`, `E013-T` ve `E011` yerelde hazır ve build doğrulamasından geçti; canlıya alma için kullanıcı onayı bekleniyor.
+
+### 2026-12-07 — Antigravity: E013 Yeni Paslanmaz Çelik Çalışma Tezgâhı (`4380T15`), İnteraktif Proje Notları ve Ölçü Seçici Güncellemesi
+
+- **Tarih:** 2026-12-07
+- **Çalışan ajan:** Antigravity
+- **Görev:** Eski E013 (`MEKANIKYA_E013_REV01`) tezgâhını `MEKANIKYA_E013_4LU_PAKET_(1).zip` (`4380t15_stainless_steel_table.glb`) ile değiştirmek; hero görseline MISUMI tarzı tıklanabilir `Proje Notu 1 / 2 / 3` baloncukları ve sayfaya standart ölçü/ayak seçici eklemek.
+- **Tamamlananlar:**
+  - `MEKANIKYA_E013_4LU_PAKET_(1).zip` paketi `cad/MEKANIKYA_E013/` altına açıldı; GLB modeli stüdyo aydınlatmasıyla render edilip `public/images/e013/e013-hero.jpg` (`1.219 × 762 × 864 mm`, `572 mm`) ve `public/images/e013/e013-teknik.png` (`01–05` parça çağrı okları) oluşturuldu.
+  - `components/e013-interactive-workbench.tsx` ile hero üzerinde tıklanınca açılan `Proje Notu 1 / 2 / 3` kartları (`Tabla altı üç takviye`, `Sabit alt raf`, `Ayarlanabilir ayaklar`) ve ölçü serisi (`E013-01` .. `E013-05`, `E013-ÖZEL`) + ayak/tekerlek seçici ile dinamik WhatsApp teklif bağlantısı eklendi.
+  - `lib/e013-workbench-data.ts` ve `app/urunler/calisma-tezgahi/page.tsx` yeni 5 kalemli parça listesi ve teknik tabloyla güncellendi (üçüncü taraf model/referans kodu eklenmeden).
+  - `public/images/e013/*` görselleri `cad/MEKANIKYA_E013/04_GORSELLER/` ile senkronize edildi.
+- **Değiştirilen dosyalar:** `lib/e013-workbench-data.ts`, `app/urunler/calisma-tezgahi/page.tsx`, `app/urunler/tekerlekli-calisma-tezgahi/page.tsx`, `components/e013-interactive-workbench.tsx`, `components/e013-family-page.tsx`, `components/e001-standard-parts.tsx`, `lib/verified-product-images.ts`, `lib/product-pricing.ts`, `lib/misumi-fx-pricing.ts`, `app/merchant-feed.xml/route.ts`, `public/images/e013/*`, `cad/MEKANIKYA_E013/*`, `cad/MEKANIKYA_E013-T/*`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `components/e013-interactive-workbench.tsx`, `components/e013-family-page.tsx`, `components/similar-products-strip.tsx`, `lib/misumi-fx-pricing.ts`, `app/urunler/tekerlekli-calisma-tezgahi/page.tsx`, `cad/MEKANIKYA_E013-T/*`
+- **Doğrulama / build sonucu:** `MEKANIKYA_E013_KATALOG_YENIDEN_DOGRULANMIS.zip` (`cad/MEKANIKYA_E013_V2/`) ve `MEKANIKYA_E013-T_MARKASIZ_KATALOG_PAKETI_LINKLI.zip` (`cad/MEKANIKYA_E013-T_V2/`) işlendi: `E013` (`1.041,4 × 584,2 mm` net raf, `e013-05-pabuc-amgood.webp`) ve `E013-T` (`Ø41,3 × 1,60 mm` boru, `508 × 508 × 127 mm` çekmece, `181,4 / 138,3 / 11,3 / 317,5 kg` referans kapasite, `01–07` parça listesi + `e013-tekerlekli-3684.jpg`) güncellendi. `npx tsc --noEmit` (0 hata) ve `node node_modules/vinext/dist/cli.js build` (exit code 0). Canlıya alma (`wrangler deploy`) için kullanıcı onayı bekleniyor.
+- **Açık kalan işler:** Sıradaki hedef E014 profil ve boru depolama rafı.
+- **Yayınlama durumu:** Yayınlandı (Version ID: `69a16432-2fa6-4106-9367-fe995adf631a`).
+- **Commit / push durumu:** Yapılmadı.
+- **Diğer ajana notlar:** Eski 6 kalemli E013 görselleri temizlendi; `E013` artık 5 kalemli (`01–05`) paslanmaz boru/sac/takviye/pabuç yapısındadır.
+
+### 2026-12-07 — Antigravity: E001–E005 ve E013 Standart Parça Fotoğraflarının `fotograf_kaynaklari.csv` ile Birebir Eşleştirilmesi
+
+- **Tarih:** 2026-12-07
+- **Çalışan ajan:** Antigravity
+- **Görev:** E001–E005 ve E013 ürün sayfalarındaki standart parça görsellerini `cad/MEKANIKYA_E0*/03_VERI_CSV/fotograf_kaynaklari.csv` kayıtlarıyla karşılaştırıp farklı/kopya olanları gerçek katalog fotoğraflarıyla değiştirmek.
+- **Tamamlananlar:**
+  - E001–E004 görsellerinin CSV kaynaklarıyla zaten birebir eşleştiği doğrulandı.
+  - E013'te `fotograf_kaynaklari.csv` içindeki 6 gerçek katalog fotoğrafı (Blickle `614800` frenli döner tekerlek, kutu profil, çelik sac, ISO 4017 cıvata, ISO 4032 somun, ISO 7089 pul) indirilip doğrulandı.
+  - E005'te `E005-01` (Fenceshop yuvarlak boru) ve `E005-03` (Yousta U-cıvata) görselleri `fotograf_kaynaklari.csv` bağlantılarından indirilip `lib/e005-platform-data.ts` ve `cad/MEKANIKYA_E005/04_GORSELLER/` güncellendi (`E005-02/04/05` zaten eşleşiyordu).
+- **Değiştirilen dosyalar:** `lib/e005-platform-data.ts`, `public/images/e005/*`, `public/images/e013/*`, `cad/MEKANIKYA_E005/04_GORSELLER/*`, `cad/MEKANIKYA_E013/04_GORSELLER/*`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:** `npx tsc --noEmit` (0 hata), `vinext build` (exit code 0), `wrangler deploy` (Version ID: `fd174e93-40be-4db1-b012-19333b07c9d7`) ve canlı `/urunler/calisma-tezgahi`, `/urunler/makine-bakim-platformu` ile tüm yeni/güncel E013 ve E005 görselleri HTTP 200 (`Contains McMaster/9051T42: False`).
+- **Açık kalan işler:** Sıradaki ürün E011 taşıma arabası (ardından E012 metal palet ve E010 makine şasesi).
+- **Yayınlama durumu:** Yayınlandı (Version ID: `fd174e93-40be-4db1-b012-19333b07c9d7`).
+- **Commit / push durumu:** Yapılmadı.
+- **Diğer ajana notlar:** Tüm aktif ürünlerin (`E001`–`E005`, `E013`) parça görselleri artık `fotograf_kaynaklari.csv` ile birebir uyumludur.
+
+
+### 2026-12-07 — Antigravity: E013 (Endüstriyel Çalışma Tezgâhı) Paketinin Klasörlenmesi, GLB Stüdyo Renderları ve Ürün Sayfasının Hazırlanması
+
+- **Tarih:** 2026-12-07
+- **Çalışan ajan:** Antigravity
+- **Görev:** `MEKANIKYA_E013_4LU_PAKET.zip` ve `mekanikya_e013_rev01.glb` dosyasından E013 (`Endüstriyel çalışma tezgâhı`) ürününün `cad/` arşivini, MISUMI tarzı ölçü/özellik kutucuklu hero görselini, 01–06 numaralı Parça Listesi teknik görselini ve `/urunler/calisma-tezgahi` sayfasını hazırlamak.
+- **Tamamlananlar:**
+  - `cad/MEKANIKYA_E013/` altında `01_STEP/`, `02_GLB/`, `03_VERI_CSV/`, `04_GORSELLER/` klasör yapısı oluşturuldu ve tüm dosyalar yerleştirildi.
+  - `render.html` içine Z-yukarı eksenli GLB'ler için `-Math.PI / 2` X-ekseni düzeltmesi eklenerek `mekanikya_e013_rev01.glb` modelinden gerçek 3D boyalı stüdyo renderı üretildi.
+  - `public/images/e013/e013-hero.jpg` (`1.829 × 762 × 864 mm`, `622 mm` raf açıklığı ve 3 Türkçe özellik kutucuğu) ile `public/images/e013/e013-teknik.png` (`01–06` parça çağrı okları) üretildi ve görsel QA ile doğrulandı.
+  - `lib/e013-workbench-data.ts` ve `app/urunler/calisma-tezgahi/page.tsx` oluşturuldu (hiçbir McMaster/referans kodu kullanılmadan).
+- **Değiştirilen dosyalar:** `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `lib/e013-workbench-data.ts`, `app/urunler/calisma-tezgahi/page.tsx`, `public/images/e013/*`, `cad/MEKANIKYA_E013/*`
+- **Doğrulama / build sonucu:** `npx tsc --noEmit` (0 hata) ve `vinext build` (exit code 0).
+- **Açık kalan işler:** Kullanıcı onayladığında canlıya (`wrangler deploy`) alınabilir; sıradaki ürün E011 taşıma arabası (ardından E012 metal palet ve E010 makine şasesi).
+- **Yayınlama durumu:** Yayınlanmadı (kullanıcı "canlıya al" talimatı bekleniyor).
+- **Commit / push durumu:** Yapılmadı.
+- **Diğer ajana notlar:** `E013` 6 kalemli standart parça listesine (`01–06`, düz pul dahil) sahiptir; tüm parça görselleri `fotograf_kaynaklari.csv` içindeki gerçek katalog fotoğraflarıyla (Blickle `614800` dahil) güncellenmiştir.
+
+
+### 2026-12-07 — Antigravity: E005 (Makine Bakım Platformu) Paketinin Klasörlenmesi, GLB Stüdyo Renderları ve Ürün Sayfasının Hazırlanması
+
+- **Tarih:** 2026-12-07
+- **Çalışan ajan:** Antigravity
+- **Görev:** `MEKANIKYA_E005_4LU_PAKET.zip` ve `8031t73_fixed_work_platform.glb` dosyasından E005 (`Makine bakım platformu`) ürününün `cad/` arşivini, MISUMI tarzı ölçü/özellik kutucuklu hero görselini, 01–05 numaralı Parça Listesi teknik görselini ve `/urunler/makine-bakim-platformu` sayfasını hazırlamak.
+- **Tamamlananlar:**
+  - `cad/MEKANIKYA_E005/` altında `01_STEP/`, `02_GLB/`, `03_VERI_CSV/`, `04_GORSELLER/` klasör yapısı oluşturuldu ve tüm dosyalar yerleştirildi.
+  - `render.html` ve `server.mjs` içine `DRACOLoader` + `.wasm` MIME desteği eklenerek `8031t73_fixed_work_platform.glb` modelinden gerçek 3D boyalı stüdyo renderı üretildi.
+  - `public/images/e005/e005-hero.jpg` (dış ölçüler `1.981 × 972 × 2.642 mm`, platform yüksekliği `914–991 mm` ve 3 Türkçe özellik kutucuğu) ve `public/images/e005/e005-teknik.png` (`01–05` parça çağrı okları) üretildi ve görsel QA ile doğrulandı.
+  - `lib/e005-platform-data.ts` ve `app/urunler/makine-bakim-platformu/page.tsx` oluşturuldu (hiçbir üçüncü taraf/McMaster model kodu kullanılmadan).
+- **Değiştirilen dosyalar:** `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `lib/e005-platform-data.ts`, `app/urunler/makine-bakim-platformu/page.tsx`, `public/images/e005/*`, `cad/MEKANIKYA_E005/*`
+- **Doğrulama / build sonucu:** `npx tsc --noEmit` (0 hata), `vinext build` (exit code 0), `wrangler deploy` (Version ID: `d17ac2ee-03f2-4bfd-b92d-6d0da6983aa3`) ve canlı `/urunler/makine-bakim-platformu` ile 7 E005 görseli HTTP 200 (`Contains McMaster/8031T73: False`).
+- **Açık kalan işler:** Sıradaki ürün E013 çalışma tezgâhı (veya kullanıcının göndereceği sonraki paket).
+- **Yayınlama durumu:** Yayınlandı (Version ID: `d17ac2ee-03f2-4bfd-b92d-6d0da6983aa3`).
+- **Commit / push durumu:** Yapılmadı.
+- **Diğer ajana notlar:** `scratch/glb_render/` artık Draco sıkıştırmalı `.glb` dosyalarını da destekliyor.
+
+
+### 2026-12-07 — Antigravity: E001–E004 Hero Görsellerine MISUMI Tarzı Ölçü ve Özellik Kutucukları Eklenmesi
+
+- **Tarih:** 2026-12-07
+- **Çalışan ajan:** Antigravity
+- **Görev:** E001–E004 ürün sayfalarındaki ilk (hero) görselleri (`e001-hero.jpg`–`e004-hero.jpg`), gerçek 3D GLB stüdyo renderları korunarak üzerine doğrudan milimetrik dış ölçüler ve Türkçe temel özellik kutucukları (MISUMI referans stili) eklenecek şekilde güncellemek, `cad/` klasörlerini senkronize etmek ve canlıya almak.
+- **Tamamlananlar:**
+  - Temiz GLB stüdyo renderları yedeklenip Python/Matplotlib (`annotate_hero_features.py`) ile E001–E004 hero görsellerine dış ölçüler (`mm`) ve 2'şer adet Türkçe özellik çağrı kutucuğu eklendi.
+  - Tüm görseller (`e001-hero.jpg`–`e004-hero.jpg`) görsel QA ile kontrol edildi; E002'deki `Yaylı Döner Tekerlek` kutucuğu ölçü çizgisiyle çakışmaması için sol tarafa taşınıp yeniden doğrulandı.
+  - `cad/MEKANIKYA_E001..E004/04_GORSELLER/` klasörleri güncellendi.
+  - `vinext build` ve `wrangler deploy` ile canlıya alındı (Version ID: `a4b2f8e5-6933-43e9-9104-089e004fd6fd`).
+- **Değiştirilen dosyalar:** `public/images/e001..e004/e00*-hero.jpg`, `cad/MEKANIKYA_E001..E004/04_GORSELLER/e00*-hero.jpg`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok (proje klasörü içinde)
+- **Doğrulama / build sonucu:** `vinext build` (exit code 0), `wrangler deploy` (Version ID: `a4b2f8e5-6933-43e9-9104-089e004fd6fd`) ve canlıda 4 `e00*-hero.jpg` görseli ile 4 ürün sayfası (`/urunler/endustriyel-celik-merdiven`, `/urunler/tekerlekli-bakim-merdiveni`, `/urunler/hat-ustu-gecis-merdiveni`, `/urunler/sabit-dikey-merdiven`) HTTP 200.
+- **Açık kalan işler:** Sıradaki ürün E005.
+- **Yayınlama durumu:** Yayınlandı (Version ID: `a4b2f8e5-6933-43e9-9104-089e004fd6fd`).
+- **Commit / push durumu:** Yapılmadı.
+- **Diğer ajana notlar:** Hero görselleri de Parça Listesi görselleri gibi gerçek GLB stüdyo renderları üzerine temiz ölçü ve özellik kutucuklarıyla tamamlanmıştır.
+
+
+### 2026-12-06 — Antigravity: Parça Listesi Oklu Görsellerinin GLB Stüdyo Renderları Üzerinden Yenilenmesi
+
+- **Tarih:** 2026-12-06
+- **Çalışan ajan:** Antigravity
+- **Görev:** E001–E004 Parça Listesi bölümündeki oklu/numaralı görselleri (`e001-teknik.png`–`e004-teknik.png`) gerçek GLB stüdyo renderları (`e001-hero.jpg`–`e004-hero.jpg`) üzerinden yeniden oluşturmak, `cad/` klasörlerini güncellemek ve canlıya almak.
+- **Tamamlananlar:**
+  - `e001-hero.jpg`–`e004-hero.jpg` görselleri üzerine milimetrik oklu numara çağrıları (`01–05`) yerleştirilerek `e001-teknik.png`–`e004-teknik.png` oluşturuldu ve görsel QA ile doğrulandı.
+  - `cad/MEKANIKYA_E001..E004/04_GORSELLER/` klasörleri güncellendi.
+  - `vinext build` ve `wrangler deploy` ile canlıya alındı (Version ID: `a4885330-d575-47ac-8040-d6e8a2696838`).
+- **Değiştirilen dosyalar:** `public/images/e001..e004/e00*-teknik.png`, `cad/MEKANIKYA_E001..E004/04_GORSELLER/e00*-teknik.png`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:** `vinext build` (exit code 0), `wrangler deploy` (Version ID: `a4885330-d575-47ac-8040-d6e8a2696838`) ve canlı 4 `e00*-teknik.png` görseli HTTP 200.
+- **Açık kalan işler:** Sıradaki ürün E005.
+- **Yayınlama durumu:** Yayınlandı (Version ID: `a4885330-d575-47ac-8040-d6e8a2696838`).
+- **Commit / push durumu:** Yapılmadı.
+- **Diğer ajana notlar:** Parça Listesi oklu görselleri de gerçek GLB renderları üzerine taşınmıştır.
+
+### 2026-12-06 — Antigravity: E001–E004 STEP, GLB, CSV ve Görsellerin `cad/` Altında Klasörlenmesi
+
+- **Tarih:** 2026-12-06
+- **Çalışan ajan:** Antigravity
+- **Görev:** E001–E004 ürünlerine ait STEP, GLB, CSV/TXT ve görsel dosyalarını proje içindeki `cad/` klasörü altında düzenli alt klasörlere ayırmak.
+- **Tamamlananlar:**
+  - `cad/MEKANIKYA_E001`, `cad/MEKANIKYA_E002`, `cad/MEKANIKYA_E003`, `cad/MEKANIKYA_E004` klasörleri oluşturuldu.
+  - Her ürün klasörünün içine `01_STEP/`, `02_GLB/`, `03_VERI_CSV/` ve `04_GORSELLER/` alt klasörleri açılıp ilgili tüm dosyalar kopyalandı.
+- **Değiştirilen dosyalar:** `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `cad/MEKANIKYA_E001/*`, `cad/MEKANIKYA_E002/*`, `cad/MEKANIKYA_E003/*`, `cad/MEKANIKYA_E004/*`
+- **Doğrulama / build sonucu:** Dosya ve klasör kopyalamaları doğrulandı; site kodlarında değişiklik yapılmadı.
+- **Açık kalan işler:** Sıradaki ürün E005.
+- **Yayınlama durumu:** Değişiklik gerektirmedi (önceki canlı sürüm aktif).
+- **Commit / push durumu:** Yapılmadı.
+- **Diğer ajana notlar:** Tüm E001–E004 STEP ve GLB arşivleri `cad/MEKANIKYA_E001..E004/` altında düzenli şekilde bulunabilir.
+
+### 2026-12-06 — Antigravity: E001–E004 Gerçek GLB/STEP Modellerinden Boyalı Stüdyo Renderları ve Canlı Yayın
+
+- **Tarih:** 2026-12-06
+- **Çalışan ajan:** Antigravity
+- **Görev:** `MEKANIKYA_E001_E004_GLB.zip` içindeki gerçek 3D `E001.glb`–`E004.glb` modellerinden boyanmış, yumuşak zemin gölgeli stüdyo ürün renderları oluşturmak, hero görsellerini güncellemek ve canlıya almak.
+- **Tamamlananlar:**
+  - Three.js (`RoomEnvironment`, ACESFilmicToneMapping, PCFSoftShadowMap) kullanılarak `E001.glb`–`E004.glb` modellerinden birebir gerçek 3D geometrili, Mekanikya koyu lacivert-çelik toz boya + galvaniz basamak + siyah kauçuk ayak/tekerlek malzemeli `e001-hero.jpg`–`e004-hero.jpg` stüdyo renderları üretildi ve görsel QA ile doğrulandı.
+  - `tsc --noEmit` (0 hata), `vinext build` ve `wrangler deploy` ile canlıya alındı (Version ID: `2c6c0130-c5ba-4c87-9e9e-9d1dfb125220`).
+- **Değiştirilen dosyalar:** `public/images/e001/e001-hero.jpg`, `public/images/e002/e002-hero.jpg`, `public/images/e003/e003-hero.jpg`, `public/images/e004/e004-hero.jpg`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:** `tsc --noEmit` (0 hata), `vinext build` (exit code 0) ve `wrangler deploy` başarılı. Canlıda 4 sayfa ve 4 stüdyo render görseli HTTP 200.
+- **Açık kalan işler:** Sıradaki ürün E005 (veya kullanıcının yeni GLB/4'lü paketleri).
+- **Yayınlama durumu:** Yayınlandı (Version ID: `2c6c0130-c5ba-4c87-9e9e-9d1dfb125220`).
+- **Commit / push durumu:** Yapılmadı.
+- **Diğer ajana notlar:** Gerçek GLB -> stüdyo render pipeline'ı hazır; bundan sonraki ürünlerde (E005, E013, E011, E012, E010) de doğrudan `.glb` üzerinden aynı kalitede stüdyo renderı alınabilir.
+
+### 2026-12-06 — Antigravity: E001–E004 Referans İsimlerinin Kaldırılması, Mekanikya Stüdyo Görselleri ve MISUMI Parça Listesi Düzeni
+
+- **Tarih:** 2026-12-06
+- **Çalışan ajan:** Antigravity
+- **Görev:** E001–E004 sayfalarındaki, teknik görsellerdeki ve dosya adlarındaki tüm referans modeli isim/kodlarını (`McMaster`, `8031T43`, `80105T231`, `9834N16`, `7981T31`) kaldırmak; üst hero bölümüne Mekanikya'ya özel stüdyo ürün fotoğrafları (`e001-hero.jpg`–`e004-hero.jpg`) koymak ve alttaki Parça Listesi bölümünü MISUMI Part List düzenine birebir uyarlamak.
+- **Tamamlananlar:**
+  - `public/images/e001..e004/e00*-hero.jpg` stüdyo ürün fotoğrafları üretildi ve görsel QA ile doğrulandı.
+  - `e001-teknik.png`–`e004-teknik.png` görselleri üzerindeki tüm referans model başlıkları `MEKANİKYA E001..E004 · Teknik Görünüş` olarak yenilendi.
+  - `components/e001-standard-parts.tsx` MISUMI Part List düzenine (gri üst başlık şeridi, solda sade teknik görünüş, sağda `No.` / `Parça Adı` / `Örnek Görsel` / `Mekanikya Parça Kodu` / `Miktar` tablosu) uyarlandı.
+  - `lib/e001-stair-data.ts`, `lib/e002-ladder-data.ts`, `lib/e003-crossover-data.ts`, `lib/e004-ladder-data.ts` ve 4 ürün sayfasından tüm referans model isimleri temizlendi.
+  - `wrangler deploy` ile canlıya alındı (Version ID: `4728446e-1cb5-4249-80f9-b3408426ecc5`).
+- **Değiştirilen dosyalar:** `components/e001-standard-parts.tsx`, `lib/e001-stair-data.ts`, `lib/e002-ladder-data.ts`, `lib/e003-crossover-data.ts`, `lib/e004-ladder-data.ts`, `app/urunler/endustriyel-celik-merdiven/page.tsx`, `app/urunler/tekerlekli-bakim-merdiveni/page.tsx`, `app/urunler/hat-ustu-gecis-merdiveni/page.tsx`, `app/urunler/sabit-dikey-merdiven/page.tsx`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `public/images/e001/e001-hero.jpg`, `public/images/e002/e002-hero.jpg`, `public/images/e003/e003-hero.jpg`, `public/images/e004/e004-hero.jpg` (`e00*-teknik.png` olarak yeniden adlandırıldı)
+- **Doğrulama / build sonucu:** `tsc --noEmit` (0 hata), `vinext build` (exit code 0) ve `wrangler deploy` başarılı. Canlıda 4 sayfa ve 8 görsel HTTP 200; canlı HTML'de referans modeli/McMaster eşleşmesi `False`.
+- **Açık kalan işler:** Kullanıcının canlı önizleme onayı; sıradaki ürün E005.
+- **Yayınlama durumu:** Yayınlandı (Version ID: `4728446e-1cb5-4249-80f9-b3408426ecc5`).
+- **Commit / push durumu:** Yapılmadı.
+- **Diğer ajana notlar:** E001–E004 sayfaları Mekanikya kimliğiyle canlıda güncellenmiştir.
+
+### 2026-12-06 — Antigravity: Canlıya Alma ve E001–E004 Canlı Doğrulama
+
+- **Tarih:** 2026-12-06
+- **Çalışan ajan:** Antigravity
+- **Görev:** Kullanıcının “siteyi bir canlıya alda bir göreyim bakayım” talimatıyla mevcut onaylanan yerel değişiklikleri (`E001–E004` sayfaları ve görselleri dahil) Cloudflare Workers üretim ortamına yayınlamak ve canlı sayfaları doğrulamak.
+- **Tamamlananlar:**
+  - `tsc --noEmit` (0 hata) ve `vinext build` başarılı oldu.
+  - `wrangler deploy --config dist/server/wrangler.json` ile `ofirma-site` canlıya alındı (Version ID: `909a6565-4bd3-42f5-882a-72981cd4972e`, 37 yeni/değişen statik dosya yüklendi).
+  - Canlı doğrulama: `https://mekanikya.com.tr/`, `/urunler/endustriyel-celik-merdiven` (`8031T43`), `/urunler/tekerlekli-bakim-merdiveni` (`80105T231`), `/urunler/hat-ustu-gecis-merdiveni` (`9834N16`) ve `/urunler/sabit-dikey-merdiven` (`7981T31`) sayfaları ile 4 teknik görünüş görseli canlıda HTTP 200 olarak doğrulandı.
+- **Değiştirilen dosyalar:** `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:** `tsc --noEmit` (0 hata), `vinext build` (exit code 0), `wrangler deploy` (Version ID: `909a6565-4bd3-42f5-882a-72981cd4972e`) ve canlı HTTP 200 kontrolleri başarılı.
+- **Açık kalan işler:** Kullanıcının canlı önizleme değerlendirmesi; üçüncü taraf standart parça fotoğraflarının yayın izin/muadil güncellemeleri; sıradaki ürün E005.
+- **Yayınlama durumu:** Yayınlandı (Kullanıcı onayıyla — Version ID: `909a6565-4bd3-42f5-882a-72981cd4972e`).
+- **Commit / push durumu:** Yapılmadı.
+- **Diğer ajana notlar:** Canlıya alma tamamlandı; commit/push yapılmadı. Sıradaki ürün E005 (Makine bakım platformu).
+
+### 2026-12-06 — Antigravity: E004 (McMaster 7981T31) Sabit Dikey Merdiven entegrasyonu
+
+- **Tarih:** 2026-12-06
+- **Çalışan ajan:** Antigravity
+- **Görev:** `MEKANIKYA_E004_4LU_PAKET.zip` içindeki E004 (`7981T31`) verileriyle gerçek STEP mesh'inden teknik görünüş oluşturmak, standart parça fotoğraflarını yerelleştirmek ve `/urunler/sabit-dikey-merdiven` sayfasını mevcut Mekanikya düzeninde oluşturmak.
+- **Tamamlananlar:**
+  - `7981T31_Powder-Coated Steel Wall-Mount Ladder.STEP` (`occt-import-js` + `matplotlib`) üzerinden gerçek 3D STEP geometrisinden `E004_7981T31_teknik_gorunus.png` (01–05 numaralı izometrik görünüş) ve 3 standart parça fotoğrafı (`e004-01-celik-sac.jpg`, `e004-04-civata.jpg`, `e004-05-somun.jpg`) `public/images/e004/` altına kaydedildi.
+  - `lib/e004-ladder-data.ts` ve `app/urunler/sabit-dikey-merdiven/page.tsx` mevcut klasik Mekanikya düzeni, `E001StandardParts` ortak bileşeni ve `ProductInquiry` ile oluşturuldu.
+- **Değiştirilen dosyalar:** `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `lib/e004-ladder-data.ts`, `app/urunler/sabit-dikey-merdiven/page.tsx`, `public/images/e004/*` (4 görsel dosyası)
+- **Doğrulama / build sonucu:** `tsc --noEmit` (0 hata) ve `vinext build` (exit code 0) başarılı. Geçici standalone sunucuda `/urunler/sabit-dikey-merdiven` (HTTP 200) ve tüm `public/images/e004/` görselleri (HTTP 200) doğrulandı; test sunucusu kapatıldı.
+- **Açık kalan işler:** Canlıya almadan önce üçüncü taraf görsel yayın izinleri/muadil fotoğraflar, sipariş aşamasında ISO 14122-4 ve ankraj doğrulamaları ile kullanıcı önizleme onayı beklenmektedir.
+- **Yayınlama durumu:** Yayınlanmadı.
+- **Commit / push durumu:** Yapılmadı.
+- **Diğer ajana notlar:** E001, E002, E003 ve E004 yerel sayfaları hazırdır; ChatGPT E005 (Makine bakım platformu) ile devam edebilir.
+
+### 2026-12-06 — Antigravity: E003 (McMaster 9834N16) Hat Üstü Geçiş Merdiveni entegrasyonu
+
+- **Tarih:** 2026-12-06
+- **Çalışan ajan:** Antigravity
+- **Görev:** `MEKANIKYA_E003_4LU_PAKET.zip` içindeki E003 (`9834N16`) verileriyle teknik görünüş oluşturmak, standart parça fotoğraflarını yerelleştirmek ve `/urunler/hat-ustu-gecis-merdiveni` sayfasını mevcut Mekanikya düzeninde oluşturmak.
+- **Tamamlananlar:**
+  - Katalog ölçülerine sadık `E003_9834N16_teknik_gorunus.png` (01–03 numaralı izometrik görünüş) ve 3 standart parça fotoğrafı (`e003-01-boru.png`, `e003-02-sac.jpg`, `e003-03-kaymaz-ayak.jpg`) `public/images/e003/` altına kaydedildi.
+  - `lib/e003-crossover-data.ts` ve `app/urunler/hat-ustu-gecis-merdiveni/page.tsx` mevcut klasik Mekanikya düzeni, `E001StandardParts` ortak bileşeni ve `ProductInquiry` ile oluşturuldu.
+- **Değiştirilen dosyalar:** `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `lib/e003-crossover-data.ts`, `app/urunler/hat-ustu-gecis-merdiveni/page.tsx`, `public/images/e003/*` (4 görsel dosyası)
+- **Doğrulama / build sonucu:** `tsc --noEmit` (0 hata) ve `vinext build` (exit code 0) başarılı. Geçici standalone sunucuda `/urunler/hat-ustu-gecis-merdiveni` (HTTP 200) ve tüm `public/images/e003/` görselleri (HTTP 200) doğrulandı; test sunucusu kapatıldı.
+- **Açık kalan işler:** Canlıya almadan önce üçüncü taraf görsel yayın izinleri/muadil fotoğraflar, sipariş aşamasında mühendislik doğrulamaları ve kullanıcı önizleme onayı beklenmektedir.
+- **Yayınlama durumu:** Yayınlanmadı.
+- **Commit / push durumu:** Yapılmadı.
+- **Diğer ajana notlar:** E001, E002 ve E003 yerel sayfaları hazırdır; ChatGPT E004 (Sabit dikey merdiven) ile devam edebilir.
+
+### 2026-12-06 — Antigravity: E001 (McMaster 8031T43) güncellemesi ve E002 (McMaster 80105T231) eklenmesi
+
+- **Tarih:** 2026-12-06
+- **Çalışan ajan:** Antigravity
+- **Görev:** ChatGPT'den gelen `MEKANIKYA_E001_E002_4LU_PAKET.zip` içindeki E001 (`8031T43`) ve E002 (`80105T231`) verileriyle teknik görünüşleri oluşturmak, standart parça görsellerini yerelleştirmek ve her iki sayfayı mevcut Mekanikya düzenine entegre etmek.
+- **Tamamlananlar:**
+  - `E001_8031T43_teknik_gorunus.png` (katalog ölçülerine göre izometrik teknik şema) ve `E002_80105T231_teknik_gorunus.png` (gerçek `80105T231` STEP mesh'inden `occt-import-js` + `matplotlib` ile izometrik teknik görünüş) oluşturuldu.
+  - Standart parça fotoğrafları `public/images/e001/` ve `public/images/e002/` altına indirildi (E002-03 yaylı tekerlek için Staples 403 engeli yerine 3" yaylı merdiven tekerleği ürün fotoğrafı kullanıldı).
+  - `components/e001-standard-parts.tsx` hem E001 hem E002 tarafından kullanılacak şekilde parametrik hale getirildi.
+  - `lib/e001-stair-data.ts` ve `app/urunler/endustriyel-celik-merdiven/page.tsx` McMaster 8031T43 verilerine göre güncellendi.
+  - `lib/e002-ladder-data.ts` ve `app/urunler/tekerlekli-bakim-merdiveni/page.tsx` (`/urunler/tekerlekli-bakim-merdiveni`) oluşturuldu.
+- **Değiştirilen dosyalar:** `lib/e001-stair-data.ts`, `components/e001-standard-parts.tsx`, `app/urunler/endustriyel-celik-merdiven/page.tsx`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `lib/e002-ladder-data.ts`, `app/urunler/tekerlekli-bakim-merdiveni/page.tsx`, `public/images/e001/E001_8031T43_teknik_gorunus.png`, `public/images/e001/e001-01-boru.png`, `public/images/e001/e001-02-sac.jpg`, `public/images/e001/e001-03-u-civata.png`, `public/images/e002/*` (5 görsel dosyası)
+- **Doğrulama / build sonucu:** `tsc --noEmit` (0 hata) ve `vinext build` (exit code 0) başarılı. Geçici standalone sunucuda `/urunler/endustriyel-celik-merdiven` (HTTP 200), `/urunler/tekerlekli-bakim-merdiveni` (HTTP 200) ve tüm `public/images/e001/` + `public/images/e002/` görselleri (HTTP 200) doğrulandı; test sunucusu kapatıldı.
+- **Açık kalan işler:** Canlıya almadan önce üçüncü taraf görsel yayın izinleri/muadil fotoğraflar, sipariş aşamasında mühendislik doğrulamaları ve kullanıcı önizleme onayı beklenmektedir.
+- **Yayınlama durumu:** Yayınlanmadı.
+- **Commit / push durumu:** Yapılmadı.
+- **Diğer ajana notlar:** E001 ve E002 yerel entegrasyonları hazırdır; ChatGPT E003 (`9834N16`) 4'lü paketiyle devam edebilir.
+
+### 2026-12-06 — Antigravity: E001 Endüstriyel Çelik Merdiven yerel site entegrasyonu
+
+- **Tarih:** 2026-12-06
+- **Çalışan ajan:** Antigravity
+- **Görev:** ChatGPT'nin hazırladığı `MEKANIKYA_E001_Katalog_V4.zip` paketini mevcut Mekanikya sitesinin klasik ürün sayfası düzenine uyumlu olarak `/urunler/endustriyel-celik-merdiven` rotasına entegre etmek ve görselleri yerelde doğrulamak.
+- **Tamamlananlar:**
+  - `E001_numarali_teknik_gorunus.png` ve `fotograf_kaynaklari.csv` içindeki 9 benzersiz standart parça fotoğrafı (ST09 Weland sahanlık dahil) `public/images/e001/` altına indirildi ve HTTP 200 / dosya boyutları doğrulandı.
+  - `lib/e001-stair-data.ts` içinde E001 V4 LIGHT REV01 teknik özellikleri, 15 kalemlik standart satın alma listesi (`ST01–ST15`) ve `ProductInquiry` form alanları tanımlandı.
+  - `components/e001-standard-parts.tsx` içinde solda tek izometrik numaralı teknik görünüş, sağda MISUMI tarzında numaralı standart parça tablosu ve seçili parçalarla doğrudan WhatsApp teklif çubuğu oluşturuldu.
+  - `app/urunler/endustriyel-celik-merdiven/page.tsx` mevcut klasik Mekanikya düzeni (`product-breadcrumb`, `manufacturer-product`, `product-section-nav`, `equipment-info`, `quote-section`, `ProductInquiry`) korunarak oluşturuldu.
+- **Değiştirilen dosyalar:** `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `lib/e001-stair-data.ts`, `components/e001-standard-parts.tsx`, `app/urunler/endustriyel-celik-merdiven/page.tsx`, `public/images/e001/*` (10 görsel dosyası)
+- **Doğrulama / build sonucu:** `tsc --noEmit` (0 hata) ve `vinext build` (exit code 0) başarılı. Geçici standalone sunucu üzerinden `/urunler/endustriyel-celik-merdiven` (HTTP 200, 103.550 byte) ve `public/images/e001/` görselleri (HTTP 200) doğrulandı; sunucu kapatıldı.
+- **Açık kalan işler:** Canlıya almadan önce üçüncü taraf standart parça görsellerinin (`ST01–ST15`) yayın izni/yerli eşdeğer görsel teyidi, sipariş aşamasında mühendislik statik doğrulaması ve kullanıcının yerel tarayıcı önizleme onayı beklenmektedir.
+- **Yayınlama durumu:** Yayınlanmadı.
+- **Commit / push durumu:** Yapılmadı.
+- **Diğer ajana notlar:** ChatGPT ajanı E002 (Tekerlekli bakım merdiveni) araştırmasına devam edebilir; E001 yerel entegrasyonu hazırdır.
+
+### 2026-12-05 — Ana sayfa ve Hizmetler yayını
+
+Kullanıcının paylaştığı Wrangler çıktısına göre `ofirma-site` yayını tamamlandı. Sürüm kimliği `7cbbb4bf-d173-4c40-9831-5ddeb68ea600`. Dokuz güncel statik dosya yüklendi. ChatGPT bu oturumdan özel alan adındaki sayfa içeriğini bağımsız olarak doğrulayamadı.
+
 Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan eksikleri eklemeli. İş bitince aktif geliştirici alanını boşaltmalı.
+
+### 2026-12-05 — ChatGPT: Yayın kuralı ve Cloudflare yayın denemesi
+
+- **Tarih:** 2026-12-05
+- **Çalışan ajan:** ChatGPT
+- **Görev:** “Canlıya al” talimatını proje kuralı olarak kaydetmek ve ana sayfa ile Hizmetler değişikliklerini yayınlamak.
+- **Tamamlananlar:** Yayın onayı, yayın sonrası canlı doğrulama ve ayrı commit/push yetkisi `AGENTS.md` içinde tanımlandı. Mevcut derleme ile Cloudflare Workers yayını denendi.
+- **Değiştirilen dosyalar:** `AGENTS.md`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok.
+- **Doğrulama / build sonucu:** Önceki başarılı derleme kullanıldı. Wrangler, `dash.cloudflare.com` için DNS çözümleme hatası nedeniyle kimlik doğrulamasını tamamlayamadı.
+- **Açık kalan işler:** Cloudflare erişimi olan oturumda yayını tamamlamak ve canlı sayfaları doğrulamak.
+- **Yayınlama durumu:** Yayınlanmadı.
+- **Commit / push durumu:** Yapılmadı.
+- **Diğer ajana notlar:** Kullanıcının bu değişiklikler için yayın onayı var.
+
+### 2026-12-05 — ChatGPT: Ana sayfa ve Hizmetler yönlendirmeleri
+
+- **Tarih:** 2026-12-05
+- **Çalışan ajan:** ChatGPT
+- **Görev:** Mevcut iki sayfada makine kataloğunu ve özel çelik imalat teklifini görünür kılmak.
+- **Tamamlananlar:** Ana sayfadan `/urunler` ve `/hizmetler#ozel-imalat` bağlantıları eklendi. Hizmetler sayfasında Merzifon ve Amasya için çelik merdiven ve bakım platformu açıklaması ile WhatsApp teklif düğmesi eklendi.
+- **Değiştirilen dosyalar:** `app/page.tsx`, `app/hizmetler/page.tsx`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok.
+- **Doğrulama / build sonucu:** Vinext derlemesi, TypeScript kontrolü ve 110 test başarılı. Sunucuda üretilen HTML üzerinden iki yönlendirme, Hizmetler bölüm hedefi ve WhatsApp mesajı doğrulandı.
+- **Açık kalan işler:** Yerel HTTP isteği yanıt vermediği için tarayıcı önizlemesi doğrulanamadı.
+- **Yayınlama durumu:** Yayınlanmadı.
+- **Commit / push durumu:** Yapılmadı.
+- **Diğer ajana notlar:** Kullanıcı mevcut sayfalarla ilerlemeyi onayladı. Önceki incelemedeki ayrı hizmet sayfası önerisi uygulanmadı.
+
+### 2026-12-05 — ChatGPT: Site değişiklikleri değerlendirmesi
+
+- **Tarih:** 2026-12-05
+- **Çalışan ajan:** ChatGPT
+- **Görev:** Yerel site kaynaklarında iki iş kolunun görünürlüğünü ve teklif akışlarını değerlendirmek.
+- **Tamamlananlar:** Ana sayfa, katalog, hizmetler, menü ve ürün teklif formu incelendi. Ana sayfada iki giriş ve ilk endüstriyel hizmet sayfaları önerildi.
+- **Değiştirilen dosyalar:** `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok.
+- **Doğrulama / build sonucu:** Kaynaklar ve ilgili Git farkları incelendi. 3000, 5173 ve 8787 portlarında HTTP yanıtı alınmadı.
+- **Açık kalan işler:** Önerilerin uygulanması ve tarayıcı kontrolü.
+- **Yayınlama durumu:** Yayınlanmadı.
+- **Commit / push durumu:** Yapılmadı.
+- **Diğer ajana notlar:** Site kaynaklarında düzenleme yapılmadı. Mevcut ürün adresleri ve ürün bazlı WhatsApp teklif formu sonraki uygulama için kullanılabilir.
+
+### 2026-12-05 — ChatGPT: Yerel proje ve önizleme erişimi
+
+- **Tarih:** 2026-12-05
+- **Çalışan ajan:** ChatGPT
+- **Görev:** Proje klasörü ve yerel önizleme erişimini doğrulamak.
+- **Tamamlananlar:** Proje dosyaları, Git çalışma durumu ve `package.json` betikleri okundu. `5173`, `8787` ve `3000` portları kontrol edildi.
+- **Değiştirilen dosyalar:** `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok.
+- **Doğrulama / build sonucu:** Üç portta da HTTP yanıtı alınmadı. Vinext, Cloudflare yerel çalışma zamanı başlarken `127.0.0.1:12354` bağlantısında `EACCES` vererek sonlandı. Kontrol edilen portlarda dinleyici kalmadı.
+- **Açık kalan işler:** Yerel önizleme ve sayfaların tarayıcıda doğrulanması.
+- **Yayınlama durumu:** Yayınlanmadı.
+- **Commit / push durumu:** Yapılmadı.
+- **Diğer ajana notlar:** Mevcut kaynak değişiklikleri korundu. Yerel sunucu kullanıcı terminalinden çalıştırılabilir, erişim ayrıca doğrulanmalıdır.
+
+### 2026-12-04 — Antigravity: MEKANİKYA M30 Fiyat Kaldırma ve Gerçek Kimlik Güncellemesi
+
+- **Tarih:** 2026-12-04
+- **Çalışan ajan:** Antigravity
+- **Görev:** `manuel-ferforje-spiral-bukme-makinesi` ürünündeki 12.500 TL fiyatının kaldırılması ve ürün kimliğinin "MEKANİKYA M30 — ~32 kg Lazer Kesim S355 Çelik Gövde, C45 Çelik Kalıp, Rulmanlı Sabit Makara, Uzatmalı T-Kollu Ağır Seri Spiral Bükme Makinesi." olarak güncellenmesi.
+- **Tamamlananlar:**
+  - `lib/product-pricing.ts`: `manuel-ferforje-spiral-bukme-makinesi` için `12500` fiyatı kaldırıldı; `NO_PRICE_PRODUCT_IDS` ve `hasPrice` bayrağı eklenerek `5000 TL` varsayılan fallback'inin devreye girmesi engellendi.
+  - `components/metal-forming-product.tsx` ve `app/[product]/page.tsx`: `pricing.hasPrice === false` durumunda fiyat kartı, fiyatlı WhatsApp mesajı, fiyat notu ve Schema.org `offers` bloğu gizlendi.
+  - `app/merchant-feed.xml/route.ts`: Fiyatı olmayan ürünler Google Merchant feed çıktısından hariç tutuldu.
+  - `lib/metal-forming-products.ts`: Başlık kullanıcı talebiyle `Manuel Ferforje Spiral Bükme Makinası` olarak korundu; açıklaması, teknik özellikleri (`~32 kg (31,85 kg net)` S355MC kaide, `Ø250×16 mm` S355 tabla, `38 mm C45` 0–450° kalıp, `SKF HK 2538` iğneli rulmanlı makara, `SKF PCM 404450 E` burç, `600 / 1100 mm` uzatmalı T-kol) ve varyant metinleri M30 V4 REV-03 gerçek verileriyle güncellendi; görsel yolu `?v=3` ile önbellek yenilemesine alındı.
+  - `public/images/metal-forming/manuel-ferforje-spiral-bukme-makinesi.jpg`: Kullanıcının paylaştığı son SolidWorks CAD görünümüne (uzatılmış 1100 mm T-kol ve üstte 2× halka başlıklı bilyalı kilit pimi) birebir uyumlu stüdyo ürün görseli üretilip yerleştirildi.
+- **Değiştirilen dosyalar:** `lib/product-pricing.ts`, `lib/metal-forming-products.ts`, `components/metal-forming-product.tsx`, `app/[product]/page.tsx`, `app/merchant-feed.xml/route.ts`, `public/images/metal-forming/manuel-ferforje-spiral-bukme-makinesi.jpg`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:** `tsc --noEmit` (0 hata), `vinext build` (exit code 0) ve `wrangler deploy` (Version ID: `79284455-4d7f-4afd-9ba4-e7cd84ac6f5a`) başarılı. Canlı sayfada (`https://mekanikya.com.tr/manuel-ferforje-spiral-bukme-makinesi`) HTTP 200, `Manuel Ferforje Spiral Bükme Makinası` başlığı ve `MEKANİKYA M30` açıklaması aktif, `12.500` fiyatı kaldırılmış ve yeni görsel (`424515 bytes`) HTTP 200 olarak doğrulandı.
+- **Açık kalan işler:** Yok
+- **Yayınlama durumu:** Yayınlandı (Kullanıcı onayıyla — Version ID: `79284455-4d7f-4afd-9ba4-e7cd84ac6f5a`)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** `manuel-ferforje-spiral-bukme-makinesi` artık `NO_PRICE_PRODUCT_IDS` içinde yer alıyor; fiyat tekrar eklenecekse bu kümeden çıkarılıp `DEFAULT_PRODUCT_PRICES` güncellenmelidir.
 
 ### 2026-10-01 — Antigravity: Tipografi, 60-30-10 Renk Teorisi, İsviçre/Bauhaus Stili ve Canva Pro Entegrasyonu
 
@@ -1336,3 +1988,270 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - **Yayınlama durumu:** Yayınlandı (`https://mekanikya.com.tr/metal-sekillendirme-makineleri` — Cloudflare Workers Version ID: `6be6319a-7bf0-4bfe-a55b-75e11aac2082`; canlıda 9 rota ve görsel HTTP 200 ile doğrulandı).
 - **Commit / push durumu:** Yapıldı (`9e0fd02` ve yayın kaydı `origin/main` üzerine gönderildi).
 - **Diğer ajana notlar:** Önceki `ORTAK-CALISMA.md` notları ve `docs/standart-urun-taslaklari.md` aynen korunmuştur.
+
+### 2026-11-25 — Antigravity: Ürün Kataloğunun 3 Net Gruba Sadeleştirilmesi ve Hizmetlerin /hizmetler Sayfasına Ayrılması
+
+- **Tarih:** 2026-11-25
+- **Çalışan ajan:** Antigravity
+- **Görev:** Ana sayfa ve `/urunler` vitrinindeki uzun/karışık başlıkları sadeleştirmek, hizmet kalemlerini ürün kataloğundan çıkarıp `/hizmetler` altında toplamak ve alakasız/mükerrer/küçük parça kartlarını veri kaybı olmadan pasife almak.
+- **Tamamlananlar:**
+  1. `lib/presentation.ts`: Ana ürün grupları 5 karmaşık başlıktan **3 net ürün grubuna** (`Metal Şekillendirme Makineleri` — 3 ürün, `Atölye Tezgâhları ve Kaynak Ekipmanları` — 4 ürün, `Atölye ve Fabrika Taşıma Ekipmanları` — 6 ürün; toplam **13 aktif ürün**) indirildi ve mükerrer `priorityOrder` girdileri temizlendi.
+  2. `lib/additional-products.ts` ve `lib/site-content.ts`: Hizmet kartları (`fason-talasli-imalat`, `ozel-mil-ve-saftlar`, `bronz-ve-celik-burclar`, `fason-kaynak-isleri`, `sanayi-bicaklari`) ile odak dışı/mükerrer ürünler (`sim-racing-pedal-plakasi`, `motosiklet-paddock-bobini`, `manuel-boru-bukme`, `devirmeli-talas-arabasi-forklift`, `bk-bf-vidali-mil-yataklari` vb. 33 JSON ürün kaydı) koddan silinmeden `"status": "inactive"` yapıldı. `getProductContent` ve `normalizeProduct` güncellenerek Cloudflare D1'de eski kayıt bulunsa dahi pasif rotaların `404` dönmesi ve taşıma ekipmanlarının doğru grupta (`fabrika-tasima`) kalması güvenceye alındı.
+  3. `app/hizmetler/page.tsx`: Talaşlı imalat (mil, şaft, burç, flanş), tersine mühendislik & 3D CAD, makine restorasyonu & bıçak yenileme ve kaynaklı çelik imalat & parça onarımı olmak üzere 4 net mühendislik hizmeti kartında birleştirildi.
+  4. `app/page.tsx`, `app/urunler/page.tsx`, `components/category-cards.tsx`, `components/site-header.tsx`: Ana sayfa kategori kartları, hizmet özetleri, üst menü alt başlığı (`MAKİNE & ATÖLYE EKİPMANLARI`) ve `/urunler` yönlendirme kutusu yeni yapıyla hizalandı.
+- **Değiştirilen dosyalar:** `lib/presentation.ts`, `lib/additional-products.ts`, `lib/site-content.ts`, `components/category-cards.tsx`, `components/site-header.tsx`, `app/page.tsx`, `app/urunler/page.tsx`, `app/hizmetler/page.tsx`, `ORTAK-CALISMA.md`.
+- **Oluşturulan yeni dosyalar:** Yok.
+- **Doğrulama / build sonucu:** `node --test tests/product-inquiry.test.mjs tests/quote.test.mjs` 106/106 başarılı; `tsc --noEmit` 0 hata; `vinext build` 0 hata. Yerel geliştirme sunucusunda (`localhost:3099`) `/` (3 grup: 3 + 4 + 6 ürün), `/urunler`, `/hizmetler`, aktif ürün sayfaları (`HTTP 200`), pasife alınan ürün/hizmet rotaları (`HTTP 404`), `/sitemap.xml` ve `/merchant-feed.xml` doğrulandı; sunucu kapatıldı (`PORT_3099_OPEN=False`).
+- **Açık kalan işler:** Kullanıcının incelemesi ve talep ederse commit/canlı yayın talimatı.
+- **Yayınlama durumu:** Yayınlandı (`https://mekanikya.com.tr` — Cloudflare Workers Version ID: `6e7e2354-c383-4266-a5c3-c40e2def0068`)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** İleride 16 onaylı CAD aday listesinden yeni makineler eklendiğinde `lib/additional-products.ts` (veya ilgili modül) + `lib/presentation.ts` içindeki `priorityOrder` / `groups` üzerinden ilgili gruba açılabilir. `docs/standart-urun-taslaklari.md` korunmuştur.
+
+### 2026-11-26 — Antigravity: Manuel Boru ve Profil Bükme Makinesi Görsel ve Açıklamalarının Kalıplı-Kollu CAD Referanslarına Göre Güncellenmesi
+
+- **Tarih:** 2026-11-26
+- **Çalışan ajan:** Antigravity
+- **Görev:** `/manuel-boru-ve-profil-bukme-makinesi` sayfasındaki görsel ve metinlerin, kullanıcının verdiği 3 referans kaynağa (`free3d.com/3d-model/tube-bender-5453.html`, `free3d.com/3d-model/tube-bender-4949.html` ve `rorty.net/product/tube-bender-1/`) birebir uygun biçimde (ayaklı stantlı, uzun çekme kollu, değiştirilebilir oluklu döner kalıplı mekanik boru bükme makinesi olarak) güncellenmesi ve doğrudan canlıya alınması.
+- **Tamamlananlar:**
+  1. `public/images/metal-forming/manuel-boru-ve-profil-bukme-makinesi.jpg`: Önceki 3 toplu zincirli profil kıvırma görseli yerine; Rorty Tube Bender #1 ve Free3D 5453 / 4949 (TR1) tasarımlarını temel alan, zemine cıvatalanan dikey stantlı, yedek kalıp askılı, 0–180° açı skalalı dairesel oluklu bükme kalıbı + karşı makara + boru tutucu blok ve uzun çekme koluna sahip Mekanikya stüdyo konsept görseli üretildi (`?v=2` önbellek kırıcısıyla bağlandı).
+  2. `lib/metal-forming-products.ts`, `app/metal-sekillendirme-makineleri/page.tsx`, `docs/metal-sekillendirme-kaynaklari.md`: Ürün açıklaması, teknik maddeler (elektrik ve hidrolik gerektirmeyen mekanik kol, 0–120° / 0–180° açı aralığı, Ø19,05 mm ¾" – Ø31,8 mm 1¼" ve Ø48 mm sınıfına kadar değiştirilebilir kalıplar, kolay sökülüp saklanabilen modüler stant), kullanım alanları (motosiklet şasisi, buggy/go-kart/kafes, metal mobilya, korkuluk ve demir doğrama), 3 yapılandırma seçeneği ve tam 3 referans bağlantı güncellendi.
+  3. `lib/site-content.ts`: Cloudflare D1'de eski 3 toplu açıklama bulunsa bile yeni metinlerin sunulmasını sağlayan normalizasyon koruması eklendi.
+- **Değiştirilen dosyalar:** `public/images/metal-forming/manuel-boru-ve-profil-bukme-makinesi.jpg`, `lib/metal-forming-products.ts`, `lib/site-content.ts`, `app/metal-sekillendirme-makineleri/page.tsx`, `docs/metal-sekillendirme-kaynaklari.md`, `ORTAK-CALISMA.md`.
+- **Oluşturulan yeni dosyalar:** Yok (mevcut `.jpg` güncellendi).
+- **Doğrulama / build sonucu:** `106/106` birim testi başarılı; `tsc --noEmit` ve `vinext build` sıfır hata. Canlıda `/manuel-boru-ve-profil-bukme-makinesi`, `/metal-sekillendirme-makineleri` ve `?v=2` görseli (`259.797 byte`, `HTTP 200`) ile 3 referans bağlantı doğrulandı.
+- **Açık kalan işler:** Sıradaki ürün adayı talimatı (commit/push kullanıcı istediğinde yapılacaktır).
+- **Yayınlama durumu:** Yayınlandı (`https://mekanikya.com.tr/manuel-boru-ve-profil-bukme-makinesi` — Cloudflare Workers Version ID: `3d933469-08e9-4106-98e8-0344be974051`)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** Kullanıcının tercihi doğrultusunda ara önizleme dosyası açılmadan doğrudan canlıya alınmaktadır; `docs/standart-urun-taslaklari.md` korunmuştur.
+
+### 2026-11-26 — Antigravity: Manuel Boru ve Profil Bükme Makinesi Teknik Kapsamının Yalnızca 3 Referans Kaynağa Göre Sınırlandırılması
+
+- **Tarih:** 2026-11-26
+- **Çalışan ajan:** Antigravity
+- **Görev:** `/manuel-boru-ve-profil-bukme-makinesi` sayfasındaki teknik özet, açıklama ve seçeneklerin dış kaynak eklemesi yapılmadan yalnızca kullanıcının verdiği 3 referansta (`Free3D 5453`, `Free3D 4949 / TR1`, `Rorty Tube Bender #1`) yer alan bilgilerle güncellenip canlıya alınması.
+- **Tamamlananlar:**
+  1. `components/metal-forming-product.tsx` ve `lib/metal-forming-products.ts`: Sayfaya yalnızca üç referans kaynaktaki verileri özetleyen **Referans Tasarım Özeti (`#teknik-ozet`)** kartları eklendi (elektrik/hidrolik gerektirmeyen uzun çekme kolu `pull-around handle`; Rorty #1 `19,05 mm ¾" – 31,8 mm 1¼"` ve ek kalıpla daha küçük çaplar + TR1 `48 mm`'ye kadar çap beyanı; `0°–120°` ve `0°–180°` tam büküm açısı; tornada işlenen değiştirilebilir kalıplar; hızlı sökülüp saklanabilen dikey stant; büküm boyu/açı hesabı).
+  2. Referanslarda yer almayan kutu profil / dış marka teknik terimleri temizlendi; kullanım alanları yalnızca Rorty #1 ve TR1'de geçen alanlarla (motosiklet, buggy/trike/go-kart şasisi, metal mobilya, kaynak ve demir doğrama atölyeleri) hizalandı.
+- **Değiştirilen dosyalar:** `lib/metal-forming-products.ts`, `components/metal-forming-product.tsx`, `ORTAK-CALISMA.md`.
+- **Oluşturulan yeni dosyalar:** Yok.
+- **Doğrulama / build sonucu:** `106/106` birim testi başarılı; `tsc --noEmit` ve `vinext build` sıfır hata. Canlı sayfada (`HTTP 200`) yalnızca 3 referansa dayalı teknik özet kartları doğrulandı, referans dışı iddiaların bulunmadığı teyit edildi.
+- **Açık kalan işler:** Sıradaki ürün adayı talimatı.
+- **Yayınlama durumu:** Yayınlandı (`https://mekanikya.com.tr/manuel-boru-ve-profil-bukme-makinesi` — Cloudflare Workers Version ID: `e0630cf9-63aa-45e5-96d6-e7e59bac8fd1`)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** `docs/standart-urun-taslaklari.md` korunmuştur.
+
+### 2026-11-26 — Antigravity: Google Alışveriş Odaklı İki Ayrı Boru/Profil Makinesi Ayrımı ve Merchant Feed / Product Schema Entegrasyonu
+
+- **Tarih:** 2026-11-26
+- **Çalışan ajan:** Antigravity
+- **Görev:** Kullanıcının Google Alışveriş (Google Shopping) önceliği doğrultusunda Ürün 16 altındaki iki farklı makine tipini iki ayrı ürüne ayırmak ve 4 metal şekillendirme makinesini Google Merchant Feed (`/merchant-feed.xml`) + `Schema.org Product/Offer` akışına tam uyumlu biçimde açıp canlıya almak.
+- **Tamamlananlar:**
+  1. **İki Ayrı Ürün ve Arama Niyeti:**
+     - `/manuel-boru-ve-profil-bukme-makinesi` → **Manuel Kollu Kalıplı Boru Bükme Makinesi** (`16.500 ₺` başlangıç fiyatı; 0–180° dirsek/şasi bükümü; `Free3D 5453`, `Free3D 4949 / TR1` ve `Rorty Tube Bender #1` referanslı ayaklı-kollu kalıplı stüdyo görseli).
+     - `/manuel-profil-ve-boru-kivirma-makinesi` → **Manuel 3 Toplu Profil ve Boru Kıvırma Makinesi** (`19.500 ₺` başlangıç fiyatı; kutu profil, lama ve borularda geniş yay, sera kemeri ve çember kıvırma; `GrabCAD`, `Cad Crowd`, `ТР1.00000 СБ` ve `Töreci` referanslı 3 toplu kademeli çift plakalı stüdyo görseli).
+  2. **Google Merchant Feed & Schema Uyumluluğu:** `lib/product-pricing.ts`, `components/metal-forming-product.tsx` ve `app/merchant-feed.xml/route.ts` güncellenerek 4 metal şekillendirme makinesinin tamamı için sayfa üstü görünür başlangıç fiyatı, birebir eşleşen `Product/Offer` JSON-LD şeması, `#FFFFFF` beyaz zeminli `.jpg` `<g:image_link>` ve `Business & Industrial > Industrial Machinery` Google ürün kategorisi tanımlandı.
+- **Değiştirilen dosyalar:** `lib/metal-forming-products.ts`, `lib/presentation.ts`, `lib/product-pricing.ts`, `lib/site-content.ts`, `components/metal-forming-product.tsx`, `app/metal-sekillendirme-makineleri/page.tsx`, `app/merchant-feed.xml/route.ts`, `docs/metal-sekillendirme-kaynaklari.md`, `ORTAK-CALISMA.md`.
+- **Oluşturulan yeni dosyalar:** `public/images/metal-forming/manuel-profil-ve-boru-kivirma-makinesi.jpg`.
+- **Doğrulama / build sonucu:** `108/108` birim testi başarılı; `tsc --noEmit` ve `vinext build` sıfır hata. Canlıda her iki ürün sayfası, `Product/Offer` JSON-LD fiyat eşleşmesi, yeni `.jpg` görsel (`356.831 byte`), `/sitemap.xml` ve `/merchant-feed.xml` içindeki 4 yeni SKU (`HTTP 200`) doğrulandı.
+- **Açık kalan işler:** Kullanıcı baz fiyatları değiştirmek isterse `lib/product-pricing.ts` (veya `/admin`) üzerinden güncellenebilir; sıradaki ürün adayına geçilebilir.
+- **Yayınlama durumu:** Yayınlandı (`https://mekanikya.com.tr` — Cloudflare Workers Version ID: `1c47d5d1-8b02-4485-a5a8-2eeadf8a8b81`)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** Kullanıcının açık Google Alışveriş talimatıyla metal şekillendirme makineleri `/merchant-feed.xml` ve `Product` şemasına dahil edilmiştir; `docs/standart-urun-taslaklari.md` korunmuştur.
+
+### 2026-11-26 — Antigravity: Manuel 3 Toplu Profil Kıvırma Makinesi İçin Türkçe Teknik Şema, Uygulama Görseli ve Etkileşimli Galeri
+
+- **Tarih:** 2026-11-26
+- **Çalışan ajan:** Antigravity
+- **Görev:** Kullanıcının `vdh.com.ua` üzerindeki örneklerden esinlenerek talep ettiği teknik açıklama şeması ve kutu profil kıvırma görünümünün, doğrudan bizim Mekanikya 3 toplu makinemizin geometrisi ve Türkçe mühendislik etiketleriyle üretilip `/manuel-profil-ve-boru-kivirma-makinesi` sayfasına etkileşimli çoklu galeri olarak eklenmesi.
+- **Tamamlananlar:**
+  1. `public/images/metal-forming/manuel-profil-ve-boru-kivirma-sema.jpg`: Bizim kademeli çift trapez plakalı Mekanikya makinemizin birebir izometrik CAD teknik çizimi, Türkçe mühendislik açıklamaları (`Trapez baskı vidası ve üst kızak`, `8–10 mm lazer kesim çelik yan plakalar`, `Flanşlı yataklar ve rijit bağlantı milleri`, `Senkron zincir tahriki ve ayarlı profil bilezikleri`) ve `180 mm (min.) – 360 mm (maks.)` rulo açıklığı ölçü oklarıyla üretildi.
+  2. `public/images/metal-forming/manuel-profil-ve-boru-kivirma-uygulama.jpg`: Aynı `MEKANİKYA` plakalı ve `#122d40` çelik mavisi makinemizin tezgâh üzerinde kutu profili pürüzsüz yay formunda kıvırdığı çalışma konsept görseli üretildi (gerçek üretim rozeti basılmadan dürüst konsept alt yazısıyla sunuldu).
+  3. `components/metal-forming-gallery.tsx`, `components/metal-forming-product.tsx`, `lib/metal-forming-products.ts`, `app/merchant-feed.xml/route.ts`: Sekmeli/oklu etkileşimli görsel galerisi kuruldu; ek görseller hem `Schema.org Product` `image` dizisine hem de Google Merchant Feed `<g:additional_image_link>` alanına otomatik bağlandı; `vdh.com.ua` referansı kaynaklara eklendi.
+- **Değiştirilen dosyalar:** `lib/metal-forming-products.ts`, `components/metal-forming-product.tsx`, `app/merchant-feed.xml/route.ts`, `ORTAK-CALISMA.md`.
+- **Oluşturulan yeni dosyalar:** `components/metal-forming-gallery.tsx`, `public/images/metal-forming/manuel-profil-ve-boru-kivirma-sema.jpg`, `public/images/metal-forming/manuel-profil-ve-boru-kivirma-uygulama.jpg`.
+- **Doğrulama / build sonucu:** `108/108` birim testi başarılı; `tsc --noEmit` ve `vinext build` sıfır hata. Canlıda 3 sekmeli galeri, 2 yeni görsel (`HTTP 200`, `490.618` ve `752.259 byte`) ve `/merchant-feed.xml` `<g:additional_image_link>` etiketleri doğrulandı.
+- **Açık kalan işler:** Diğer makineler için de benzer çoklu görsel istenirse aynı galeri altyapısı hazır.
+- **Yayınlama durumu:** Yayınlandı (`https://mekanikya.com.tr/manuel-profil-ve-boru-kivirma-makinesi` — Cloudflare Workers Version ID: `502d8552-4270-45e5-a841-5b3604af5bbc`)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** `docs/standart-urun-taslaklari.md` korunmuştur.
+
+### 2026-11-26 — Antigravity: 3 Toplu Profil Kıvırma Teknik Şemasında Arka Zincir-Dişli Ekseni Düzeltmesi
+
+- **Tarih:** 2026-11-26
+- **Çalışan ajan:** Antigravity
+- **Görev:** `manuel-profil-ve-boru-kivirma-sema.jpg` teknik şemasında eğimli üst kenara taşan zincir çiziminin düzeltilerek stüdyo görseliyle birebir aynı 3B eksende, arka plakanın arkasında alt rulo miliyle eş eksenli yatay zincir tahriki olarak yenilenmesi ve canlıya alınması.
+- **Tamamlananlar:**
+  1. `public/images/metal-forming/manuel-profil-ve-boru-kivirma-sema.jpg`: Stüdyo görseliyle 1:1 aynı yönde (`MEKANİKYA` ön plaka sol-önde, arka plaka sağ-arkada) yeniden üretildi; eğimli kenardaki hatalı zincir tamamen kaldırıldı, zincir dişlisi arka plakanın arkasında sağ-alt rulo miliyle tam eş eksenli konumlandırıldı ve ok uçları (`Flanşlı rulman yatakları`, `Ayarlı profil bilezikleri`, `Arka yatay zincir tahriki`) piksel hassasiyetinde doğrulandı.
+  2. `lib/metal-forming-products.ts`: Önbellek yenilemesi için `?v=2` parametresi eklendi.
+- **Değiştirilen dosyalar:** `public/images/metal-forming/manuel-profil-ve-boru-kivirma-sema.jpg`, `lib/metal-forming-products.ts`, `ORTAK-CALISMA.md`.
+- **Oluşturulan yeni dosyalar:** Yok.
+- **Doğrulama / build sonucu:** `tsc --noEmit` ve `vinext build` sıfır hata; canlıda `?v=2` teknik şema görseli (`244.249 byte`, `HTTP 200`) ve ürün sayfası doğrulandı.
+- **Açık kalan işler:** Kullanıcı incelemesi ve sıradaki adım.
+- **Yayınlama durumu:** Yayınlandı (`https://mekanikya.com.tr/manuel-profil-ve-boru-kivirma-makinesi` — Cloudflare Workers Version ID: `77702da9-8ce0-4c48-a0cc-d4221a0e4e9a`)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** `docs/standart-urun-taslaklari.md` korunmuştur.
+
+### 2026-11-26 — Antigravity: Tüm Ürün Sayfalarında Tekrarlı Bölümlerin ve Müşteri Kaçıran Dış Kaynak Bağlantılarının Sadeleştirilmesi
+
+- **Tarih:** 2026-11-26
+- **Çalışan ajan:** Antigravity
+- **Görev:** `/manuel-profil-ve-boru-kivirma-makinesi` başta olmak üzere sitedeki tüm aktif ürün sayfalarındaki (14 ürün) tekrarlı seçim rehberlerinin, gereksiz ara duyuru/SSS bloklarının ve ziyaretçiyi dış sitelere yönlendiren üçüncü taraf CAD/rakip/MISUMI bağlantılarının temizlenip canlıya alınması.
+- **Tamamlananlar:**
+  1. `components/metal-forming-product.tsx` ve `lib/metal-forming-products.ts`: 4 metal şekillendirme makinesinin tamamına 4 kutulu net **Teknik Özellikler** özeti tanımlandı; form alanlarını tekrarlayan `Yapılandırma ve Kalıp Seçenekleri` ile `İhtiyacınızdan Başlayalım` bölümleri ve dış CAD/rakip linkleri içeren referans akordeonu müşteri arayüzünden kaldırıldı (referanslar `docs/metal-sekillendirme-kaynaklari.md` içinde korundu).
+  2. `app/[product]/page.tsx`, `components/factory-product-options.tsx`, `components/profile-cart-options.tsx`: Taşıma ve atölye ekipmanı sayfalarında görselli `Düzen Seçenekleri (#modeller)` kartları aynen korunurken; tekrarlı `Seçim Rehberi (#secim)`, `İhtiyacınıza göre değerlendirelim (#bilgiler)`, ürün içi `Hizmetler` ara bandı ve kalıp `Sık Sorulanlar` akordeonu kaldırıldı.
+  3. `components/roller-support-guide.tsx`: `rulolu-destek-sehpasi` sayfasındaki dış `misumi-ec.com` bağlantıları ve tekrarlı rehber blokları temizlendi; 2 net seçenek ve doğrudan WhatsApp teklif çağrısı bırakıldı.
+- **Değiştirilen dosyalar:** `lib/metal-forming-products.ts`, `components/metal-forming-product.tsx`, `app/[product]/page.tsx`, `components/factory-product-options.tsx`, `components/profile-cart-options.tsx`, `components/roller-support-guide.tsx`, `ORTAK-CALISMA.md`.
+- **Oluşturulan yeni dosyalar:** Yok.
+- **Doğrulama / build sonucu:** `108/108` birim testi başarılı; `tsc --noEmit` ve `vinext build` sıfır hata. Canlı ortamda her 3 ürün grubundaki sayfalar (`HTTP 200`), görselli kasa düzen kartlarının korunduğu ve dış CAD/rakip/MISUMI linklerinin DOM'da yer almadığı doğrulandı.
+- **Açık kalan işler:** Sıradaki ürün adayı veya görsel geliştirme talimatı.
+- **Yayınlama durumu:** Yayınlandı (`https://mekanikya.com.tr` — Cloudflare Workers Version ID: `bfbb17b2-5dfe-4802-ad4f-8b57df66f4fd`)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** `docs/standart-urun-taslaklari.md` ve iç referans kayıtları korunmuştur.
+
+### 2026-11-26 — Antigravity: Delikli Çelik Kaynak ve Doğrultma Pleyti (/delikli-kaynak-pleyti) Sayfasının 5 Referans Görselle Eklenmesi
+
+- **Tarih:** 2026-11-26
+- **Çalışan ajan:** Antigravity
+- **Görev:** Masaüstündeki `Gercek_Delikli_Pleyt_Fotograflari` klasöründe yer alan 5 adet ayak/şasi içermeyen düz 2D delikli çelik kaynak pleyti fotoğrafını kullanarak siteye `/delikli-kaynak-pleyti` ürün sayfasını yerel çalışma kopyasında eklemek ve doğrulamak.
+- **Tamamlananlar:**
+  1. `public/images/delikli-kaynak-pleyti/`: 5 örnek 2D delikli pleyt fotoğrafı web uyumlu adlarla kopyalandı (`1-lazer-kesim-buyuk-pleyt-forklift.jpg`, `2-atolyede-d28-2d-duz-pleyt.jpg`, `3-ham-siyah-sac-d28-pleyt.jpg`, `4-kalin-masif-celik-pleyt-kenar-havsa.jpg`, `5-25mm-masif-d28-2d-pleyt-ornek.png`).
+  2. `lib/additional-products.ts`, `lib/presentation.ts`, `lib/product-pricing.ts`: `delikli-kaynak-pleyti` ürünü `Atölye Tezgâhları ve Kaynak Ekipmanları` (`atolye-ekipman`) grubuna, `kaynak-masasi`'nın hemen yanına `18.500 ₺` başlangıç baz fiyatıyla eklendi (`plateDimensions`, `plateThickness`, `holeSystem`, `clampingUsage` teklif alanları tanımlandı).
+  3. `lib/verified-product-images.ts`, `app/[product]/page.tsx`, `components/metal-forming-gallery.tsx`, `components/product-image.tsx`, `app/globals.css`: Ürün detay sayfasında 5 görselin tamamını oklar ve sekmelerle gezdiren etkileşimli `MetalFormingGallery` entegrasyonu yapıldı; görsellerin Mekanikya üretimi gibi sunulmaması için `Örnek referans görünümü` alt yazıları kullanıldı.
+  4. `lib/factory-option-images.ts`, `lib/default-product-options.ts`, `components/factory-product-options.tsx`: `D28 Ağır Hizmet Pleyt (25–30 mm)`, `D16 Kompakt Atölye Pleyt (12–15 mm)` ve `Özel Ebat, Havşa ve Kızaklı Sevk` düzen seçenekleri eklendi.
+  5. `app/merchant-feed.xml/route.ts`: Üçüncü taraf referans görsellerin telif/lisans kontrolü tamamlanmadan Google Merchant Feed'e çıkmaması için `delikli-kaynak-pleyti` feed dışında tutuldu.
+- **Değiştirilen dosyalar:** `lib/additional-products.ts`, `lib/presentation.ts`, `lib/product-pricing.ts`, `lib/verified-product-images.ts`, `lib/factory-option-images.ts`, `lib/default-product-options.ts`, `components/product-image.tsx`, `components/factory-product-options.tsx`, `components/metal-forming-gallery.tsx`, `app/[product]/page.tsx`, `app/globals.css`, `app/merchant-feed.xml/route.ts`, `ORTAK-CALISMA.md`.
+- **Oluşturulan yeni dosyalar:** `public/images/delikli-kaynak-pleyti/` altında 5 adet görsel dosyası.
+- **Doğrulama / build sonucu:** `node --test tests/product-inquiry.test.mjs tests/quote.test.mjs` (`110/110` başarılı), `tsc --noEmit` (0 hata) ve `vinext build` (0 hata). Yerel geliştirme sunucusunda (`localhost:3099`) doğrulama sonrası sunucu kapatıldı (`PORT_3099_STILL_OPEN=False`). Canlıya (`wrangler deploy --config dist/server/wrangler.json`) alındıktan sonra `https://mekanikya.com.tr/`, `/urunler` (`delikli-kaynak-pleyti` mevcut), `/delikli-kaynak-pleyti` (5 görsel yolu + `Örnek referans görünümü` alt yazısı mevcut), `/sitemap.xml` (ürün mevcut), `/merchant-feed.xml` (ürün hariç) ve 5 adet `/images/delikli-kaynak-pleyti/*` varlığı `HTTP 200` ile doğrulandı.
+- **Açık kalan işler:** İleride Mekanikya'nın kendi atölyesinden çekilmiş pleyt fotoğrafları geldiğinde `public/images/delikli-kaynak-pleyti/` ve `lib/verified-product-images.ts` güncellenip `/merchant-feed.xml` kapsamı değerlendirilebilir. `git commit` ve `git push` kullanıcı talebi olmadan yapılmadı.
+- **Yayınlama durumu:** Yayınlandı (`https://mekanikya.com.tr` / `https://ofirma-site.ofirma.workers.dev` — Cloudflare Workers Version ID: `3aa1fe16-6717-4d73-a8e8-1e3a75f70a4d`)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** Kullanılan 5 referans görselin kaynakları: `1cutfab.com`, `german-weldingtools.com`, `hot-tabledance.de`, `pinimg.com`, `pm-schweisstechnik.de`. Önceki ajanın commit edilmemiş dosyalarına dokunulmadan korundu.
+
+
+### 2026-11-30 - ChatGPT: M30 hareketli sikistirma cenesi DXF profili
+
+- **Tarih:** 2026-11-30
+- **Calisan ajan:** ChatGPT
+- **Gorev:** M30_0301 icin SolidWorks eskizine aktarilabilir DXF hazirlamak.
+- **Tamamlananlar:** Alt kenar ortasi orijinde olan 20 x 16 mm kapali profil olusturuldu.
+- **Degistirilen dosyalar:** ORTAK-CALISMA.md
+- **Olusturulan yeni dosyalar:** `cad/MEKANIKYA_M30_V1/03_EKSANTRIK_SIKISTIRMA/M30_0301_HAREKETLI_SIKISTIRMA_CENESI.dxf`
+- **Dogrulama / build sonucu:** DXF yeniden okunarak dort kose, kapali kontur ve mm birimi dogrulandi.
+- **Acik kalan isler:** SolidWorks'te 40 mm extrude islemi kullanicida.
+- **Yayinlama durumu:** Yayinlanmadi
+- **Commit / push durumu:** Yapilmadi
+- **Diger ajana notlar:** DXF yalnizca 2B profil icerir.
+
+
+### 2026-11-30 - ChatGPT: M30-0302 DXF eskizleri
+
+- **Tarih:** 2026-11-30
+- **Calisan ajan:** ChatGPT
+- **Gorev:** Kizak govdesi, baglanti boynu ve cene yuvasi icin DXF.
+- **Tamamlananlar:** Ortak XY orijinli uc kapali profil.
+- **Degistirilen dosyalar:** ORTAK-CALISMA.md
+- **Olusturulan yeni dosyalar:** cad/MEKANIKYA_M30_V1/03_EKSANTRIK_SIKISTIRMA/M30_0302_01_ANA_GOVDE.dxf, cad/MEKANIKYA_M30_V1/03_EKSANTRIK_SIKISTIRMA/M30_0302_02_BAGLANTI_BOYNU.dxf, cad/MEKANIKYA_M30_V1/03_EKSANTRIK_SIKISTIRMA/M30_0302_03_CENE_YUVASI.dxf
+- **Dogrulama / build sonucu:** DXF konturlari ve mm birimi dogrulandi. Hacim ve agirlik merkezi geometriden hesaplandi.
+- **Acik kalan isler:** SolidWorks'te katilastirma ve malzeme atamasi.
+- **Yayinlama durumu:** Yayinlanmadi
+- **Commit / push durumu:** Yapilmadi
+- **Diger ajana notlar:** Eskizleri ayni XY orijininde tutun.
+
+### 2026-12-09 — Sundurma ve çelik çatı hizmet grubu
+
+- **Tarih:** 2026-12-09
+- **Çalışan ajan:** ChatGPT
+- **Görev:** Sundurma ve Çelik Çatı / Garaj Sistemleri hizmet grubunu eklemek.
+- **Tamamlananlar:** Hizmet kartı, SEO, site haritası, tanıtım, WhatsApp mesajı, lisanslı referans görselleri ve DXF indirmeleri.
+- **Değiştirilen dosyalar:** app/hizmetler/page.tsx, app/sitemap.ts, lib/industrial-services-data.ts, components/industrial-service-detail.tsx, ORTAK-CALISMA.md.
+- **Oluşturulan yeni dosyalar:** app/hizmetler/sundurma-ve-celik-cati-garaj-sistemleri/page.tsx, public/images/sundurma/ (5 WebP), public/cad/sundurma/ (5 DXF).
+- **Doğrulama / build sonucu:** TypeScript ve vinext build başarılı. Yerel HTTP üzerinden kart, rota, meta alanları, WhatsApp mesajı, sitemap ve on dosya doğrulandı.
+- **Açık kalan işler:** Yok.
+- **Yayınlama durumu:** Yayınlanmadı.
+- **Commit / push durumu:** Yapılmadı.
+- **Diğer ajana notlar:** Görsel kaynakları ve lisanslar sayfada, DXF dosyaları referans çizimleridir.
+
+### 2026-12-09 — Sundurma sayfasının yayını
+
+- **Tarih:** 2026-12-09
+- **Çalışan ajan:** ChatGPT
+- **Görev:** DXF arşivini özel tutmak, referans görsellerini açıklamak, iki hizmeti ilişkilendirmek ve yayına almak.
+- **Tamamlananlar:** Beş DXF public dışına taşındı. Görsel atıfları korundu. Sundurma ve metal doğrama sayfaları karşılıklı bağlandı.
+- **Değiştirilen dosyalar:** İki hizmetin page.tsx dosyası, components/industrial-service-detail.tsx, lib/industrial-services-data.ts, ORTAK-CALISMA.md.
+- **Oluşturulan yeni dosyalar:** Beş mevcut DXF cad/sundurma-teknik-referanslari/ altına taşındı.
+- **Doğrulama / build sonucu:** TypeScript ve üretim derlemesi başarılı. Canlıda 320/360/390 px mobil yerleşim, WhatsApp hedefi ve mesajı, beş görsel, atıflar, SEO etiketleri, sitemap ve karşılıklı bağlantılar doğrulandı. Eski beş DXF adresi HTTP 404.
+- **Açık kalan işler:** Yok.
+- **Yayınlama durumu:** Yayınlandı. Cloudflare Workers sürümü 178938da-cd53-4924-b40d-2ae524be6ac0.
+- **Commit / push durumu:** Yapılmadı.
+- **Diğer ajana notlar:** Sundurma çizimleri iç teknik arşivde tutulmalıdır.
+
+### 2026-12-09 — Çelik Merdiven & Platformlar fotoğrafları
+
+- **Tarih:** 2026-12-09
+- **Çalışan ajan:** ChatGPT
+- **Görev:** Beş CAD görselinin yerine aynı ürün tiplerinden gerçek fotoğraflar eklemek.
+- **Tamamlananlar:** Bakım platformu, sabit merdiven, tekerlekli merdiven, konveyör geçişi ve kafesli dikey merdiven için referans fotoğrafları ve lisans bağlantıları eklendi.
+- **Değiştirilen dosyalar:** lib/industrial-services-data.ts, app/hizmetler/celik-merdiven-ve-platformlar/page.tsx, ORTAK-CALISMA.md
+- **Oluşturulan yeni dosyalar:** public/images/celik-merdiven-platform/ altında beş WebP.
+- **Doğrulama / build sonucu:** TypeScript, üretim derlemesi ve 360/1280 px tarayıcı kontrolü başarılı.
+- **Açık kalan işler:** Yok.
+- **Yayınlama durumu:** Yayınlanmadı.
+- **Commit / push durumu:** Yapılmadı.
+- **Diğer ajana notlar:** Fotoğraflar üçüncü taraf uygulama örnekleridir.
+
+### 2026-12-09 — Grup 02 eşleştirme incelemesi
+- **Tarih:** 2026-12-09
+- **Çalışan ajan:** ChatGPT
+- **Görev:** Kamelya ve bahçe mobilyaları için CAD ve saha fotoğraflarını karşılaştırmak.
+- **Tamamlananlar:** Beş kaynak fotoğraf, üretici kayıtları, lisans ve geometri kontrolleri. Dört CADdetails dosyası oturum gerektiriyor. İç kayıt eslestirme.md içinde.
+- **Değiştirilen dosyalar:** ORTAK-CALISMA.md
+- **Oluşturulan yeni dosyalar:** cad/bahce-mobilyalari-referans/ altında beş WebP, FIELD-180.glb ve eslestirme.md.
+- **Doğrulama / build sonucu:** Görseller ve GLB incelendi. Site uygulaması onay sonrasına bırakıldı.
+- **Açık kalan işler:** Eşleştirme onayı.
+- **Yayınlama durumu:** Yayınlanmadı.
+- **Commit / push durumu:** Yapılmadı.
+- **Diğer ajana notlar:** CAD arşivi iç kullanımdadır.
+
+### 2026-12-09 — Bahçe ürünleri, üç CAD ve fotoğraf eşleştirmesi
+- **Tarih:** 2026-12-09
+- **Çalışan ajan:** ChatGPT
+- **Görev:** Kamelya, piknik masası ve bank için alternatif teknik kaynakları değerlendirmek.
+- **Tamamlananlar:** İki STEP FreeCAD ile açıldı. USFS çelik ayaklı masa DWG dosyası ve gömülü önizlemesi okundu. Üç gerçek örnek uygulama için kaynak ve lisans kaydı oluşturuldu. Önceki javajoe6 seçimi onaylı.
+- **Değiştirilen dosyalar:** ORTAK-CALISMA.md
+- **Oluşturulan yeni dosyalar:** cad/bahce-mobilyalari-referans/uc-urun/ içinde CAD, fotoğraflar, teknik önizlemeler ve onay.html.
+- **Doğrulama / build sonucu:** Kamelya 73, bank 9 geçerli katı içeren şekil; masada AC1018 DWG. Site uygulaması yapılmadı.
+- **Açık kalan işler:** Ürün tipi ve kaynak eşleştirme onayı. İmalat doğrulaması ayrı çalışmadır.
+- **Yayınlama durumu:** Yayınlanmadı.
+- **Commit / push durumu:** Yapılmadı.
+- **Diğer ajana notlar:** FIELD 180 yalnız görselleştirme modelidir. Üç eşleşme birebir ürün fotoğrafı iddiası taşımaz.
+
+### 2026-12-10 — Bahçe hizmet grubu
+- **Tarih:** 2026-12-10
+- **Çalışan ajan:** ChatGPT
+- **Görev:** Kamelya, piknik masası ve bank için tek hizmet sayfası ve canlı yayın.
+- **Tamamlananlar:** Üç gerçek fotoğraf ve üç model görünüşü eşlendi; fotoğrafçı ve lisans bilgileri ayrı doğrulandı. Masada FIELD 180 görselleştirmesi kullanıldı.
+- **Değiştirilen dosyalar:** lib/industrial-services-data.ts, app/hizmetler/page.tsx, app/sitemap.ts, ORTAK-CALISMA.md.
+- **Oluşturulan yeni dosyalar:** app/hizmetler/kamelya-ve-metal-bahce-mobilyalari/ ve public/images/kamelya-bahce/.
+- **Doğrulama / build sonucu:** TypeScript ve üretim derlemesi geçti. Sekiz hizmet ve kartları canlı sürümle eşleşti. Altı görsel, üç çift, kaynak/atıf, canonical, sitemap, WhatsApp, mobil ve teknik arşivin erişilememesi kontrol edildi.
+- **Açık kalan işler:** Cloudflare OAuth onayı, dağıtım ve canlı doğrulama.
+- **Yayınlama durumu:** İlk dağıtım çağrısı oturum bulunamadığı için reddedildi.
+- **Commit / push durumu:** Yapılmadı.
+- **Diğer ajana notlar:** Mevcut dist/server/wrangler.json paketinde merdiven sayfasının canlıdaki görünümü korunmuştur. Normal yeniden derleme yerelde bekleyen merdiven değişikliğini içerir.
+2026-12-10 | ChatGPT | Görev ve teslim: Bahçe hizmet grubunun hazır üretim paketi yayımlandı. Sürüm 3619b58b-b914-4c77-b66b-0bbbaf9b8db8. Canlı QA başarılı: sekiz hizmet karşılaştırması, dokuz kart, altı görsel, mobil, WhatsApp, SEO, canonical, sitemap ve CAD 404. Değiştirilen dosya: ORTAK-CALISMA.md. Yeni proje kaynağı yok. Açık iş yok. Commit/push yapılmadı.
+
+### 2026-12-11 — Antigravity: Yerel Kaynak Kodların GitHub (`gcan2019/mekanikya` `main`) ile Senkronizasyonu
+
+- **Tarih:** 2026-12-11
+- **Çalışan ajan:** Antigravity
+- **Görev:** Mekanikya web sitesinin güncel yerel kaynak kodlarını mevcut değişiklikleri koruyarak ve gizli bilgileri/iç CAD arşivlerini dışarıda bırakarak `gcan2019/mekanikya` GitHub `main` dalıyla senkronize etmek (canlı siteye dokunmadan).
+- **Tamamlananlar:**
+  - Tüm değiştirilmiş ve takip edilmeyen web kaynak dosyaları (ürün sayfaları, hizmet sayfaları, bileşenler, veri dosyaları, doğrulanmış görseller, dokümanlar) gizli bilgi / API anahtarı / `.env` taramasından geçirildi; hiçbir hassas veri bulunmadı.
+  - İç teknik arşiv olan ve GitHub 100 MB dosya sınırını aşan `STEP` dosyaları barındıran `/cad/` klasörü yerel kopya korunarak `.gitignore` içine eklendi.
+  - Tüm güncel yerel kaynak değişiklikleri commit edilip `origin/main` (`gcan2019/mekanikya`) dalına gönderildi ve yerel/uzak `main` eşitliği doğrulandı.
+- **Değiştirilen dosyalar:** `.gitignore`, `ORTAK-CALISMA.md` (ve birikmiş tüm önceki görev değişiklikleri commit edildi).
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:** Gizli bilgi/env taraması temiz; `git status` temiz; yerel `HEAD` ile `origin/main` SHA eşleşmesi doğrulandı.
+- **Açık kalan işler:** Yok
+- **Yayınlama durumu:** Yayınlanmadı (canlı siteye dokunulmadı)
+- **Commit / push durumu:** Yapıldı (`origin/main` senkronize)
+- **Diğer ajana notlar:** `/cad/` klasörü yerel diskte korunmaktadır; yalnızca Git takibi dışında bırakılmıştır. Canlı ortamda herhangi bir değişiklik yapılmamıştır.

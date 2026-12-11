@@ -43,3 +43,6 @@ next-env.d.ts
 /output/
 /site-deploy.tar.gz
 /tsconfig.tsbuildinfo
+
+# Internal CAD archives (not part of web source; contains >100MB STEP files)
+/cad/

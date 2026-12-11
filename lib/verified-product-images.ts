@@ -10,9 +10,25 @@ export const verifiedProductImages: Record<string, VerifiedProductImage> = {
     src: '/images/kaynak-masasi.png',
     alt: 'Mekanikya D28 delikli 3D kaynak ve fikstür masası',
   },
+  'delikli-kaynak-pleyti': {
+    src: '/images/delikli-kaynak-pleyti/1-lazer-kesim-buyuk-pleyt-forklift.jpg',
+    alt: 'Ham siyah sac lazer kesim 2D delikli çelik kaynak pleyti (örnek referans görseli)',
+  },
   'calisma-tezgahi': {
-    src: '/images/calisma-tezgahi.png',
-    alt: 'Mekanikya ağır hizmet mengeneli kalıpçı ve montaj çalışma tezgahı',
+    src: '/images/e013/e013-urun.jpg',
+    alt: 'Mekanikya E013 Paslanmaz çelik endüstriyel çalışma tezgâhı',
+  },
+  'tekerlekli-calisma-tezgahi': {
+    src: '/images/e013/e013-tekerlekli-3684.jpg',
+    alt: 'Mekanikya E013-T Frenli sanayi tekerlekli, arka yükseltili ve çekmeceli paslanmaz çelik çalışma tezgâhı',
+  },
+  'endustriyel-servis-arabasi': {
+    src: '/images/e011/e011-urun.jpg',
+    alt: 'Mekanikya E011 Üç raflı frenli tekerlekli modüler endüstriyel servis arabası',
+  },
+  'istiflenebilir-metal-tasima-kasasi': {
+    src: '/images/e012/e012-urun.jpg',
+    alt: 'Mekanikya E012 İstiflenebilir endüstriyel metal taşıma kasası',
   },
   'hidrolik-atolye-presi': {
     src: '/images/hidrolik-atolye-presi.png',
@@ -187,4 +203,47 @@ export const verifiedProductImages: Record<string, VerifiedProductImage> = {
 export function hasVerifiedProductImage(id: string) {
   return Boolean(verifiedProductImages[id]);
 }
+
+export type VerifiedGalleryItem = {
+  src: string;
+  alt: string;
+  label: string;
+  caption: string;
+};
+
+// Ürün detay sayfasında çoklu görsel galerisi olan ürünler için örnek referans setleri
+export const verifiedProductGalleries: Record<string, VerifiedGalleryItem[]> = {
+  'delikli-kaynak-pleyti': [
+    {
+      src: '/images/delikli-kaynak-pleyti/1-lazer-kesim-buyuk-pleyt-forklift.jpg',
+      alt: 'Ham siyah sac lazer kesim 2D delikli büyük kaynak pleyti ve forklift sevkiyatı',
+      label: '1. Ham Siyah Sac Pleyt',
+      caption: 'Örnek referans görünümü: Lazer kesim büyük boy ham siyah sac 2D delikli pleyt, koruyucu yağlı ve ahşap kızaklı sevk hali.',
+    },
+    {
+      src: '/images/delikli-kaynak-pleyti/2-atolyede-d28-2d-duz-pleyt.jpg',
+      alt: 'Atölyede S355 D28 2D düz delikli çelik kaynak pleyti',
+      label: '2. D28 Düz Tabla',
+      caption: 'Örnek referans görünümü: Ayaksız ve eteksiz düz 2D delikli çalışma pleyti (talebe göre çizgisiz düz yüzey).',
+    },
+    {
+      src: '/images/delikli-kaynak-pleyti/3-ham-siyah-sac-d28-pleyt.jpg',
+      alt: 'Ham sıcak haddelenmiş siyah sac D28 delikli kaynak pleyti yüzeyi',
+      label: '3. Ham S355 Yüzey',
+      caption: 'Örnek referans görünümü: Boyasız, doğal hadde yüzeyli ham siyah sac D28 delikli pleyt.',
+    },
+    {
+      src: '/images/delikli-kaynak-pleyti/4-kalin-masif-celik-pleyt-kenar-havsa.jpg',
+      alt: 'Kalın masif çelik delikli pleyt kenar kalınlığı ve havşalı delik ağzı detayı',
+      label: '4. Kalınlık & Havşa',
+      caption: 'Örnek referans görünümü: 25–30 mm masif et kalınlığı, düz kenar kesimi ve delik ağzı havşa detayı.',
+    },
+    {
+      src: '/images/delikli-kaynak-pleyti/5-25mm-masif-d28-2d-pleyt-ornek.png',
+      alt: '25 mm masif D28 2D düz kaynak pleyti örnek oran görünümü',
+      label: '5. Masif 2D Oran',
+      caption: 'Örnek referans görünümü: Kalın kesitli (25–30 mm sınıfı) masif 2D düz plakanın D28 delik oranını gösterir örnek.',
+    },
+  ],
+};
 

@@ -277,6 +277,23 @@ const defaultOptionsByProduct: Record<string, RawModel[]> = {
       desc: 'Görsel, oksijen ve gaz tüpünü birlikte taşımaya uygun çiftli şaseyi gösterir. Hortum askısı, manometre muhafazası veya nozul kutusu ihtiyaca göre özel üretim talebi olarak eklenir.',
     },
   ],
+  'delikli-kaynak-pleyti': [
+    {
+      title: 'D28 Ağır Hizmet Pleyt (25–30 mm)',
+      subtitle: '100×100 MM IZGARA · KLASİK İŞKENCE & CIVATA',
+      desc: 'Okul kaynak eğitim atölyeleri ve ağır konstrüksiyon işleri için Ø28 mm delik düzeni. M20/M24 cıvata, geniş pullu M12–M16 cıvata ve klasik metal F-işkence kullanımına uygundur.',
+    },
+    {
+      title: 'D16 Kompakt Atölye Pleyt (12–15 mm)',
+      subtitle: '50×50 MM IZGARA · HAFİF VE EKONOMİK',
+      desc: '12 mm ve 15 mm sac kalınlıklarında 50×50 mm sık delik aralığı ile küçük ve orta ölçekli fikstürleme ve tezgâh üstü kaynak uygulamaları için uygundur.',
+    },
+    {
+      title: 'Özel Ebat, Havşa ve Kızaklı Sevk',
+      subtitle: 'S355JR (ST52) · ÇAPAK TEMİZLİ & YAĞLI',
+      desc: '1000×2000 mm, 1200×2400 mm veya 1500×3000 mm ebatlarda R10 güvenlik köşeli, delik ağızları çapaklı/havşalı, koruyucu yağlı ve forklift kızaklı sevk seçeneği.',
+    },
+  ],
   'microtrac-mini-bahce-traktoru': [
     {
       title: 'Anahtar teslim çalışır traktör',

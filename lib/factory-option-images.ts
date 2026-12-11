@@ -17,4 +17,7 @@ export const factoryOptionImages: Record<string, {src:string; alt:string}> = {
   'Tekli ve çiftli tüp arabası': {src:'/images/factory-options/misumi-cylinder-single-cart.jpg',alt:'Mekanikya paslanmaz çelik tüp taşıma arabası düzeni'},
   'Sabit tüp depolama kabini': {src:'/images/factory-options/misumi-cylinder-storage-box.jpg',alt:'Mekanikya tüp depolama kabini düzeni'},
   'Kombine kaynak seti arabası': {src:'/images/factory-options/misumi-cylinder-dual-welding.jpg',alt:'Mekanikya ikili tüp taşıma arabası düzeni'},
+  'D28 Ağır Hizmet Pleyt (25–30 mm)': {src:'/images/delikli-kaynak-pleyti/3-ham-siyah-sac-d28-pleyt.jpg',alt:'Örnek ham siyah sac D28 delikli düz kaynak pleyti görünümü'},
+  'D16 Kompakt Atölye Pleyt (12–15 mm)': {src:'/images/delikli-kaynak-pleyti/2-atolyede-d28-2d-duz-pleyt.jpg',alt:'Örnek atölye zemini S355 2D delikli çelik kaynak pleyti görünümü'},
+  'Özel Ebat, Havşa ve Kızaklı Sevk': {src:'/images/delikli-kaynak-pleyti/4-kalin-masif-celik-pleyt-kenar-havsa.jpg',alt:'Örnek kalın masif çelik pleyt kenar ve havşalı delik detayı'},
 };

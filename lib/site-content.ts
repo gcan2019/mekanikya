@@ -1,6 +1,6 @@
 import { env } from 'cloudflare:workers';
 import { business as defaultBusiness } from './catalog';
-import { catalogItems as defaultCatalogItems, priorityOrder } from './presentation';
+import { categories, catalogItems as defaultCatalogItems, groups as defaultGroups, priorityOrder } from './presentation';
 import { additionalProducts, type InquiryProduct } from './additional-products';
 import type { ChatGPTUser } from '@/app/chatgpt-auth';
 import { getDefaultProductOptions } from './default-product-options';
@@ -200,6 +200,11 @@ export async function getCatalogItems(): Promise<EditableProduct[]> {
 }
 
 export async function getProductContent(id: string): Promise<EditableProduct | undefined> {
+  const rawAdditional = additionalProducts.find((p) => p.id === id);
+  if (rawAdditional?.status === 'inactive' && !priorityOrder.includes(id)) {
+    return undefined;
+  }
+
   const content = await getSiteContent();
   const found = content.products.find((product) => product.id === id && product.status !== 'inactive');
   if (found) return found;
@@ -207,8 +212,7 @@ export async function getProductContent(id: string): Promise<EditableProduct | u
   const defaultFound = defaultContent.products.find((p) => p.id === id && p.status !== 'inactive');
   if (defaultFound) return defaultFound;
 
-  const rawAdditional = additionalProducts.find((p) => p.id === id && p.status !== 'inactive');
-  if (rawAdditional) {
+  if (rawAdditional && rawAdditional.status !== 'inactive') {
     return normalizeProduct(rawAdditional, 0) || undefined;
   }
 
@@ -366,6 +370,15 @@ function normalizeProduct(value: unknown, index: number): EditableProduct | null
   const id = typeof input.id === 'string' ? input.id.trim().toLocaleLowerCase('tr-TR').replace(/[^a-z0-9-]/g, '').slice(0, 80) : '';
   if (!id) return null;
   const existing = defaultContent.products.find((item) => item.id === id);
+  if (
+    id === 'manuel-boru-ve-profil-bukme-makinesi' &&
+    existing &&
+    (input.title === 'Manuel Boru ve Profil Bükme Makinesi' ||
+      (typeof input.description === 'string' &&
+        (input.description.includes('zincir tahrikli') || input.description.includes('trapez yan plaka'))))
+  ) {
+    return { ...existing, sortOrder: typeof input.sortOrder === 'number' ? input.sortOrder : existing.sortOrder };
+  }
   const base: EditableProduct = existing ?? {
     id,
     href: `/${id}`,
@@ -416,10 +429,11 @@ function normalizeProduct(value: unknown, index: number): EditableProduct | null
     checks: normalizeChecks(input.checks, base.checks),
     fields: normalizeFields(input.fields, base.fields),
     status: input.status === 'inactive' ? 'inactive' : 'active',
-    group: id === 'sac-levha-tasima-arabasi'
-      && (input.group === 'talasli-imalat' || input.group === 'fabrika-tasima')
-      ? base.group
-      : cleanText(input.group, base.group, 80),
+    group: defaultGroups[id]
+      ? defaultGroups[id]
+      : categories.some((cat) => cat.id === input.group)
+      ? (input.group as string)
+      : base.group,
     sortOrder: typeof input.sortOrder === 'number' ? input.sortOrder : index + 1,
     image,
     imageHidden: input.imageHidden === true,

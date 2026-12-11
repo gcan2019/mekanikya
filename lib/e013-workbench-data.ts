@@ -1,0 +1,538 @@
+﻿import type { InquiryProduct } from '@/lib/additional-products';
+import type { StandardPartItem } from '@/components/e001-standard-parts';
+import type { E013ProjectNote, E013SizeOption } from '@/components/e013-interactive-workbench';
+import type { SimilarProductCard } from '@/components/similar-products-strip';
+import type { E013FamilyPageInfo } from '@/components/e013-family-page';
+
+/* ============================================================================
+ * E013: STANDART SABİT AYAKLI PASLANMAZ ÇELİK ÇALIŞMA TEZGÂHI
+ * ========================================================================== */
+
+export const e013PageInfo: E013FamilyPageInfo = {
+  id: 'calisma-tezgahi',
+  code: 'E013',
+  sku: 'MEKANIKYA-E013',
+  mpn: 'E013',
+  slug: '/urunler/calisma-tezgahi',
+  overline: 'MEKANİKYA ENDÜSTRİYEL / E013',
+  title: 'Paslanmaz çelik endüstriyel çalışma tezgâhı (Alt raflı)',
+  shortName: 'Sabit Ayaklı Paslanmaz Çalışma Tezgâhı',
+  metaTitle: 'Paslanmaz Çelik Endüstriyel Çalışma Tezgâhı | Mekanikya',
+  metaDescription:
+    'Atölye, laboratuvar, gıda ve montaj hatları için 1,6 mm paslanmaz üst tablalı, tabla altı üç takviyeli, sabit alt raflı ve ayarlanabilir ayaklı endüstriyel çalışma tezgâhı.',
+  description:
+    'Atölye, bakım istasyonları, kalite kontrol ve hijyenik üretim hatları için tasarlanan alt raflı paslanmaz çelik çalışma tezgâhı. Tabla altı üç adet bükümlü hat takviyesi esnemeyi azaltır, sabit alt raf gövde rijitliğini artırır ve ayarlanabilir pabuçlu Ø41,3 mm boru ayaklar bozuk zeminlerde tam denge sağlar.',
+  heroImage: '/images/e013/e013-urun.jpg',
+  heroImageAlt: 'Mekanikya E013 Paslanmaz çelik endüstriyel çalışma tezgâhı ürün fotoğrafı',
+  technicalTitle: 'TEKNİK GÖRÜNÜŞ VE PARÇA NUMARALARI (MEKANİKYA E013)',
+  technicalImage: '/images/e013/e013-teknik.png',
+  technicalImageAlt: 'Mekanikya E013 paslanmaz çelik çalışma tezgâhı 01-05 numaralı izometrik teknik görünüşü',
+  calloutNote:
+    'Standart ölçü serisinden veya özel ölçü seçeneklerinden sipariş verebilirsiniz. Tekerlekli, çekmeceli veya sürgü kapaklı modeller için aşağıdaki Benzer Ürünler bölümüne geçebilirsiniz.',
+  basePrice: 14000,
+  leadTime: '7–10 İş Günü İçinde Teslimat',
+  details: [
+    'Referans dış ölçüler: 1.219 × 762 × 864 mm (üst tabla 1,6 mm, alt raf 1,27 mm paslanmaz sac)',
+    'Tabla altı rijitlik: 3 adet bükümlü hat takviye profili (1.216 × 79,4 × 25,4 mm)',
+    'Taşıyıcı ayaklar: 4 adet Ø41,3 × 1,27 mm paslanmaz boru ayak ve ayarlanabilir pabuç takımı',
+    'Alt raf ve açıklık: Sabit alt depolama rafı · Üst tabla altı 572 mm, alt raf altı 254 mm net yükseklik',
+  ],
+  specs: [
+    ['Ürün Kodu', 'MEKANİKYA E013'],
+    ['Malzeme / Yüzey', 'Paslanmaz çelik sac ve boru gövde; ayarlanabilir ayak pabuçları'],
+    ['Referans Dış Ölçüler (G × D × Y)', '1.219,2 × 762 × 863,6 mm'],
+    ['Üst Tabla Sac Kalınlığı', '1,60 mm (16 GA) bükümlü paslanmaz çelik sac · 38,1 mm etek yüksekliği'],
+    ['Tabla Altı Takviye', '3 adet 1.216 × 79,4 × 25,4 mm bükümlü hat takviye profili (1,27 mm)'],
+    ['Alt Raf ve Net Açıklıklar', '1.041,4 × 584,2 mm net raf (1,27 mm / 18 GA sac) · Ara açıklık 571,5 mm · Zemin açıklığı 254 mm'],
+    ['Taşıyıcı Boru Ayaklar', '4 adet Ø41,3 × 1,27 mm yuvarlak paslanmaz boru (iç çap Ø38,7 mm)'],
+    ['Zemin Dengeleme', '4 takım Ø41,3 mm boru içi geçmeli ayarlanabilir ayak pabucu (Ø25,4 × 76,2 mm)'],
+    ['Teorik CAD Kütlesi', 'Yaklaşık 32,24 kg (8000 kg/m³ paslanmaz yoğunluk kabulü)'],
+    ['Referans Yük Kapasitesi', 'Üst tabla ~181,4 kg · Alt raf ~138,3 kg · Toplam ~317,5 kg (referans değer; siparişte doğrulanır)'],
+    ['Standart Ölçü Serisi', '600×450×800 · 900×600×800 · 1200×600×800 · 1500×750×800 · 1800×750×800 mm'],
+    ['Başlangıç Fiyatı', '25.240 TL (KDV hariç / haftalık kur güncellemesiyle)'],
+  ],
+  uses: [
+    'Kalite kontrol, ölçüm ve laboratuvar çalışma istasyonları',
+    'Gıda, ilaç, medikal ve temiz oda hazırlık tezgâhları',
+    'Montaj, paketleme ve bakım-onarım atölyeleri',
+    'Paslanmaz yüzey gerektiren hafif ve orta hizmet üretim hatları',
+  ],
+  note: 'Gösterilen ölçüler referans montaj geometrisidir. Seçilen ölçü serisine (E013-01 .. E013-05 veya E013-ÖZEL) ve sac kalitesine göre imalat detayları teklif aşamasında kesinleştirilir.',
+  quoteIntro:
+    'Komple paslanmaz çalışma tezgâhı, farklı tabla ölçüsü ve sac kalınlığına sahip özel atölye masası veya standart parça talebiniz için bildiğiniz ölçüleri yazın; bilmediğiniz alanları boş bırakabilirsiniz.',
+};
+
+export const e013ProjectNotes: E013ProjectNote[] = [
+  {
+    id: 'not-1',
+    badge: 'PROJE NOTU 1',
+    title: 'Tabla altı üç takviye',
+    summary:
+      '1,6 mm üst tabla sacı tek başına bırakılmaz; tabla altına yerleştirilen üç adet bükümlü hat takviye profili yük altında eğilmeyi ve titreşimi azaltır.',
+    specHighlight: '3 × 1.216 × 79,4 × 25,4 mm takviye',
+    image: '/images/e013/e013-04-hat-takviye.jpg',
+    imageAlt: 'Tabla altı hat takviye profili detayı',
+    badgePos: { left: 20, top: 10 },
+    targetPos: { x: 42, y: 23.5 },
+  },
+  {
+    id: 'not-2',
+    badge: 'PROJE NOTU 2',
+    title: 'Sabit alt raf',
+    summary:
+      'Alt raf yalnızca takım ve parça depolama alanı sunmakla kalmaz; dört boru ayağı birbirine bağlayarak gövdenin yanal rijitliğini ciddi ölçüde artırır.',
+    specHighlight: '1,27 mm sac · 572 mm ara açıklık',
+    image: '/images/e013/e013-03-sac.jpg',
+    imageAlt: 'Sabit paslanmaz alt raf sacı',
+    badgePos: { left: 13, top: 53 },
+    targetPos: { x: 44, y: 63 },
+  },
+  {
+    id: 'not-3',
+    badge: 'PROJE NOTU 3',
+    title: 'Ayarlanabilir ayaklar',
+    summary:
+      'Dört adet Ø41,3 mm boru ayağın ucundaki dişli ayar pabuçları, eğimli veya düzensiz fabrika ve atölye zeminlerinde tezgâhın kolayca teraziye alınmasını sağlar.',
+    specHighlight: '4 × ayarlanabilir pabuç',
+    image: '/images/e013/e013-05-pabuc-amgood.webp',
+    imageAlt: 'Ayarlanabilir boru ayak pabucu',
+    badgePos: { left: 14, top: 86 },
+    targetPos: { x: 28.5, y: 92 },
+  },
+];
+
+export const e013SizeOptions: E013SizeOption[] = [
+  {
+    code: 'E013-01',
+    dimensions: '600 × 450 × 800',
+    label: 'Kompakt',
+    price: 14000,
+    displayPrice: '14.000 TL',
+    note: 'Dar alanlar, ölçüm cihazı sehpaları ve yardımcı istasyonlar için kompakt ölçü.',
+  },
+  {
+    code: 'E013-02',
+    dimensions: '900 × 600 × 800',
+    label: 'Tek Kişilik',
+    price: 16500,
+    displayPrice: '16.500 TL',
+    note: 'Kalite kontrol, paketleme ve tek operatörlü montaj noktaları için ideal.',
+  },
+  {
+    code: 'E013-03',
+    dimensions: '1200 × 600 × 800',
+    label: 'Standart',
+    price: 18500,
+    displayPrice: '18.500 TL',
+    note: 'Atölye ve laboratuvarlarda en yaygın tercih edilen standart tezgâh ölçüsü.',
+  },
+  {
+    code: 'E013-04',
+    dimensions: '1500 × 750 × 800',
+    label: 'Geniş Yüzey',
+    price: 22500,
+    displayPrice: '22.500 TL',
+    note: 'Geniş derinlik gerektiren montaj, test ve hazırlık istasyonları için.',
+  },
+  {
+    code: 'E013-05',
+    dimensions: '1800 × 750 × 800',
+    label: 'Hat / İkili',
+    price: 26500,
+    displayPrice: '26.500 TL',
+    note: 'İki operatörlü çalışma veya uzun ekipman yerleşimi için tam boy tezgâh.',
+  },
+  {
+    code: 'E013-ÖZEL',
+    dimensions: 'Özel Ölçü',
+    label: 'Projeye Özel',
+    displayPrice: 'Teklife Göre',
+    note: 'Çalışma alanınıza özel genişlik, derinlik, yükseklik ve sırt bariyeri seçenekleri.',
+  },
+];
+
+export const e013StandardParts: StandardPartItem[] = [
+  {
+    no: '01',
+    ref: 'E013-01',
+    category: 'Standart malzeme',
+    name: 'Yuvarlak paslanmaz çelik boru (Taşıyıcı ayaklar)',
+    spec: 'Ø41,3 × 1,27 mm yuvarlak paslanmaz çelik boru',
+    unit: 'adet / boy',
+    sampleQty: '4 adet (yakl. 3,4 m)',
+    supplierCandidate: 'Paslanmaz boru / profil tedarikçileri',
+    image: '/images/e013/e013-01-boru.jpg',
+    imageAlt: 'Yuvarlak paslanmaz çelik boru görseli',
+  },
+  {
+    no: '02',
+    ref: 'E013-02',
+    category: 'Standart malzeme',
+    name: 'Paslanmaz çelik sac üst tabla',
+    spec: '1,6 mm kalınlık · 1.219 × 762 mm kenar bükümlü üst tabla',
+    unit: 'adet',
+    sampleQty: '1 adet',
+    supplierCandidate: 'Paslanmaz sac lazer kesim ve abkant',
+    image: '/images/e013/e013-02-sac.webp',
+    imageAlt: 'Paslanmaz çelik üst tabla sacı görseli',
+  },
+  {
+    no: '03',
+    ref: 'E013-03',
+    category: 'Standart malzeme',
+    name: 'Paslanmaz çelik sac alt raf',
+    spec: '1,27 mm kalınlık · 4 köşeden boru ayak geçişli sabit alt raf',
+    unit: 'adet',
+    sampleQty: '1 adet',
+    supplierCandidate: 'Paslanmaz sac lazer kesim ve abkant',
+    image: '/images/e013/e013-03-sac.jpg',
+    imageAlt: 'Paslanmaz çelik alt raf sacı görseli',
+  },
+  {
+    no: '04',
+    ref: 'E013-04',
+    category: 'Standart malzeme',
+    name: 'Tabla altı hat takviye profili',
+    spec: '1,27 mm paslanmaz sacdan bükümlü 1.216 × 79,4 × 25,4 mm takviye',
+    unit: 'adet',
+    sampleQty: '3 adet',
+    supplierCandidate: 'Abkant büküm alt yapı imalatı',
+    image: '/images/e013/e013-04-hat-takviye.jpg',
+    imageAlt: 'Tabla altı bükümlü takviye profili görseli',
+  },
+  {
+    no: '05',
+    ref: 'E013-05',
+    category: 'Standart hazır parça',
+    name: 'Ayarlanabilir boru ayak pabucu takımı',
+    spec: 'Ø41,3 mm boru içi geçme burçlu dişli ayarlanabilir ayak pabucu',
+    unit: 'adet',
+    sampleQty: '4 adet',
+    supplierCandidate: 'Endüstriyel ayak ve donanım tedarikçileri',
+    image: '/images/e013/e013-05-pabuc-amgood.webp',
+    imageAlt: 'Ayarlanabilir boru ayak pabucu görseli',
+  },
+];
+
+export const e013InquiryProduct: InquiryProduct = {
+  id: 'calisma-tezgahi',
+  href: e013PageInfo.slug,
+  title: e013PageInfo.title,
+  category: 'Çalışma ve Montaj İstasyonları',
+  description: e013PageInfo.description,
+  details: e013PageInfo.details,
+  uses: e013PageInfo.uses,
+  checks: [
+    { title: 'Standart ölçü serisi', text: '600×450, 900×600, 1200×600, 1500×750, 1800×750 veya özel ölçü' },
+    { title: 'Sac kalitesi', text: '304 veya 430 kalite paslanmaz çelik sac seçeneği' },
+    { title: 'Yük ve kullanım alanı', text: 'Atölye, laboratuvar, gıda veya kalite kontrol yük beklentisi' },
+  ],
+  fields: [
+    { id: 'genislik', label: 'Tabla genişliği', kind: 'number', unit: 'mm', hint: 'Örn. 1200' },
+    { id: 'derinlik', label: 'Tabla derinliği', kind: 'number', unit: 'mm', hint: 'Örn. 600' },
+    { id: 'yukseklik', label: 'Çalışma yüksekliği', kind: 'number', unit: 'mm', hint: 'Örn. 800' },
+    { id: 'adet', label: 'Talep edilen adet', kind: 'number', unit: 'adet', hint: 'Örn. 2' },
+    { id: 'kalite', label: 'Paslanmaz kalitesi', kind: 'text', hint: '304 / 430 kalite' },
+  ],
+  note: e013PageInfo.note,
+  source: 'Mekanikya Endüstriyel (E013)',
+  status: 'active',
+};
+
+/* ============================================================================
+ * E013-T: FRENLİ SANAYİ TEKERLEKLİ PASLANMAZ ÇELİK ÇALIŞMA TEZGÂHI
+ * ========================================================================== */
+
+export const e013WheeledPageInfo: E013FamilyPageInfo = {
+  id: 'tekerlekli-calisma-tezgahi',
+  code: 'E013-T',
+  sku: 'MEKANIKYA-E013-T',
+  mpn: 'E013-T',
+  slug: '/urunler/tekerlekli-calisma-tezgahi',
+  overline: 'MEKANİKYA ENDÜSTRİYEL / E013-T',
+  title: 'Frenli sanayi tekerlekli paslanmaz çalışma tezgâhı',
+  shortName: 'Frenli Tekerlekli Paslanmaz Çalışma Tezgâhı',
+  metaTitle: 'Frenli Tekerlekli Paslanmaz Çalışma Tezgâhı | Mekanikya',
+  metaDescription:
+    'Hareketli bakım, montaj ve hijyenik üretim hatları için 4 adet Ø127 mm fren pedallı poliüretan tekerlekli, Ø41,3 mm paslanmaz boru ayaklı, alt raflı, arka yükseltili ve çekmeceli çalışma tezgâhı.',
+  description:
+    'Üretim hatları ve bakım istasyonları arasında kolayca taşınabilmesi için tasarlanan frenli sanayi tekerlekli paslanmaz çelik çalışma tezgâhı. Ø41,3 mm paslanmaz boru ayaklar, 1,60 mm arka yükseltili üst tabla, tabla altı üç bükümlü takviye, sabit alt raf, çekmece grubu ve 4 adet Ø127 × 50,8 mm fren pedallı poliüretan tekerlekle donatılmıştır.',
+  heroImage: '/images/e013/e013-tekerlekli-3684.jpg',
+  heroImageAlt: 'Mekanikya E013-T Arka yükseltili, çekmeceli ve frenli sanayi tekerlekli paslanmaz çelik çalışma tezgâhı',
+  technicalTitle: 'TEKNİK GÖRÜNÜŞ VE PARÇA LİSTESİ (MEKANİKYA E013-T)',
+  technicalImage: '/images/e013/e013-tekerlekli-3684.jpg',
+  technicalImageAlt: 'Mekanikya E013-T tekerlekli çalışma tezgâhı parça referans görünümü',
+  calloutNote:
+    'Arka yükselti ve tekerlekler toplam dış zarfa dahildir. Sabit ayaklı model için aşağıdaki Benzer Ürünler bölümünden E013 serisine geçebilirsiniz.',
+  basePrice: 45110,
+  leadTime: '7–10 İş Günü İçinde Teslimat',
+  details: [
+    'Referans dış zarf (G × D × Y): 1.225,5 × 806,5 × 990,6 mm (arka yükselti ve tekerlekler dahil)',
+    'Üst tabla ve arka yükselti: 1,60 mm paslanmaz sac (1.219,2 × 762 mm tabla, 128,6 mm arka yükselti)',
+    'Tekerlek grubu: 4 adet Ø127 × 50,8 mm poliüretan kauçuk fren pedallı sanayi tekerleği',
+    'Çekmece ve takviye: 1 adet paslanmaz çekmece (543,6 × 570,2 × 127 mm) + 3 adet bükümlü tabla takviyesi',
+  ],
+  specs: [
+    ['Ürün Kodu', 'MEKANİKYA E013-T'],
+    ['Malzeme / Yüzey', 'Paslanmaz çelik sac ve yuvarlak boru gövde; poliüretan kauçuk tekerlekler'],
+    ['Referans Dış Zarf (G × D × Y)', '1.225,5 × 806,5 × 990,6 mm (tekerlek ve arka yükselti dahil)'],
+    ['Üst Tabla ve Arka Yükselti', '1.219,2 × 762 mm · 1,60 mm (16 GA) paslanmaz sac · 127 mm arka yükselti'],
+    ['Çalışma Yüzeyi Yüksekliği', '863,6 mm'],
+    ['Alt Raf', '584,2 mm nominal derinlik · 1,27 mm paslanmaz sac + 2 adet alt raf takviyesi'],
+    ['Taşıyıcı Boru Ayaklar', '4 adet Ø41,3 × 1,60 mm yuvarlak paslanmaz çelik boru'],
+    ['Tabla Altı Takviye', '3 adet 79,4 × 25,4 mm (~1,31 mm) bükümlü paslanmaz takviye'],
+    ['Çekmece ve Kızak Grubu', '1 adet 508 × 508 × 127 mm paslanmaz çekmece (1,27 mm taban) + çift yan kızak'],
+    ['Tekerlek Düzeni', '4 × Ø127 × 50,8 mm fren pedallı poliüretan kauçuk sanayi tekerleği'],
+    ['Referans Yük Kapasitesi', 'Üst tabla ~181,4 kg · Alt raf ~138,3 kg · Çekmece ~11,3 kg · Toplam ~317,5 kg (referans değer; siparişte doğrulanır)'],
+    ['Standart Ölçü Serisi', '600×450×800 · 900×600×800 · 1200×600×800 · 1500×750×800 · 1800×750×800 mm'],
+    ['Başlangıç Fiyatı', '39.760 TL (KDV hariç / haftalık kur güncellemesiyle)'],
+  ],
+  uses: [
+    'Hattan hatta taşınan mobil montaj ve bakım istasyonları',
+    'Zemin temizliği için sık yer değiştiren gıda ve hijyen tezgâhları',
+    'Çekmeceli takım ve ölçüm cihazı taşıyan kalite kontrol istasyonları',
+    'Esnek üretim yerleşimine sahip atölyeler',
+  ],
+  note: 'Tekerlekli konfigürasyonda zemin eğimi, toplam yük, fren tutuşu ve çekmece açıkken stabilite değerleri sipariş aşamasında kesinleştirilir.',
+  quoteIntro:
+    'Frenli sanayi tekerlekli paslanmaz çalışma tezgâhı, özel tabla ölçüsü, arka yükselti veya çekmece opsiyonu talebiniz için bildiğiniz ölçüleri yazın; bilmediğiniz alanları boş bırakabilirsiniz.',
+};
+
+export const e013WheeledProjectNotes: E013ProjectNote[] = [
+  {
+    id: 't-not-1',
+    badge: 'PROJE NOTU 1',
+    title: 'Siparişe özel ölçülendirme',
+    summary:
+      'Genişlik, derinlik ve çalışma yüzeyi yüksekliği müşteri ihtiyacına göre belirlenir. Arka yükselti ve tekerlekler toplam dış zarfa dahil edilir.',
+    specHighlight: '862 mm çalışma yüzeyi · 5 standart ölçü',
+    image: '/images/e013/e013-02-sac.webp',
+    imageAlt: 'Paslanmaz üst tabla sacı',
+    badgePos: { left: 22, top: 13 },
+    targetPos: { x: 42, y: 20 },
+  },
+  {
+    id: 't-not-2',
+    badge: 'PROJE NOTU 2',
+    title: 'Boru ayaklar, takviye ve çekmece',
+    summary:
+      'Ø41,3 mm paslanmaz boru ayaklar, tabla altı üç bükümlü takviye, 1,27 mm alt raf ve çekmece grubu ile mobil kullanımda yüksek rijitlik sunar.',
+    specHighlight: 'Ø41,3 mm boru · 3 takviye + çekmece',
+    image: '/images/e013/e013-t-06-cekmece.webp',
+    imageAlt: 'Çekmece ve kılavuz grubu',
+    badgePos: { left: 14, top: 50 },
+    targetPos: { x: 55, y: 42 },
+  },
+  {
+    id: 't-not-3',
+    badge: 'PROJE NOTU 3',
+    title: 'Ø127 mm frenli sanayi tekerleği',
+    summary:
+      'Dört adet Ø127 × 50,8 mm poliüretan kauçuk fren pedallı sanayi tekerleği sayesinde tezgâh çalışma noktasında güvenle sabitlenir.',
+    specHighlight: '4 × Ø127 × 50,8 mm poliüretan teker',
+    image: '/images/e013/e013-t-05-tekerlek.jpg',
+    imageAlt: 'Fren pedallı sanayi tekerleği',
+    badgePos: { left: 16, top: 84 },
+    targetPos: { x: 34, y: 80 },
+  },
+];
+
+export const e013WheeledSizeOptions: E013SizeOption[] = [
+  {
+    code: 'E013-T-01',
+    dimensions: '600 × 450 × 800',
+    label: 'Kompakt Tekerlekli',
+    price: 45110,
+    displayPrice: '45.110 TL',
+    note: 'Dar koridorlarda rahat manevra sağlayan kompakt mobil çalışma tezgâhı.',
+  },
+  {
+    code: 'E013-T-02',
+    dimensions: '900 × 600 × 800',
+    label: 'Tek Kişilik Tekerlekli',
+    price: 50520,
+    displayPrice: '50.520 TL',
+    note: 'Servis ve kalite kontrol istasyonları arasında taşınabilen tezgâh.',
+  },
+  {
+    code: 'E013-T-03',
+    dimensions: '1200 × 600 × 800',
+    label: 'Standart Tekerlekli',
+    price: 56390,
+    displayPrice: '56.390 TL',
+    note: 'En çok tercih edilen standart mobil çalışma tezgâhı ölçüsü.',
+  },
+  {
+    code: 'E013-T-04',
+    dimensions: '1500 × 750 × 800',
+    label: 'Geniş Tekerlekli',
+    price: 65410,
+    displayPrice: '65.410 TL',
+    note: 'Geniş yüzeyli mobil montaj ve hazırlık tezgâhı.',
+  },
+  {
+    code: 'E013-T-05',
+    dimensions: '1800 × 750 × 800',
+    label: 'Hat / İkili Tekerlekli',
+    price: 74430,
+    displayPrice: '74.430 TL',
+    note: 'Uzun ekipman ve hat içi mobil operasyonlar için tam boy model.',
+  },
+  {
+    code: 'E013-T-ÖZEL',
+    dimensions: 'Özel Ölçü',
+    label: 'Projeye Özel',
+    displayPrice: 'Teklife Göre',
+    note: 'Özel tabla ölçüsü, arka yükselti veya çekmece seçenekleriyle.',
+  },
+];
+
+export const e013WheeledStandardParts: StandardPartItem[] = [
+  {
+    no: '01',
+    ref: 'E013-T-01',
+    category: 'Standart malzeme',
+    name: 'Paslanmaz yuvarlak ayak borusu',
+    spec: 'Ø41,3 × 1,60 mm yuvarlak paslanmaz çelik taşıyıcı ayak borusu',
+    unit: 'adet',
+    sampleQty: '4 adet',
+    supplierCandidate: 'Paslanmaz boru tedarikçileri',
+    image: '/images/e013/e013-01-boru.jpg',
+    imageAlt: 'Paslanmaz yuvarlak ayak borusu görseli',
+  },
+  {
+    no: '02',
+    ref: 'E013-T-02',
+    category: 'Standart malzeme',
+    name: 'Paslanmaz üst tabla ve arka yükselti',
+    spec: '1,60 mm paslanmaz sac · 1.219,2 × 762 mm üst tabla + 128,6 mm arka yükselti',
+    unit: 'grup',
+    sampleQty: '1 grup',
+    supplierCandidate: 'Paslanmaz sac lazer kesim ve abkant',
+    image: '/images/e013/e013-02-sac.webp',
+    imageAlt: 'Paslanmaz üst tabla sacı görseli',
+  },
+  {
+    no: '03',
+    ref: 'E013-T-03',
+    category: 'Standart malzeme',
+    name: 'Paslanmaz alt raf',
+    spec: '1,27 mm paslanmaz sac · 1.038,9 × 581,7 mm sabit alt raf',
+    unit: 'adet',
+    sampleQty: '1 adet',
+    supplierCandidate: 'Paslanmaz sac lazer kesim ve abkant',
+    image: '/images/e013/e013-03-sac.jpg',
+    imageAlt: 'Paslanmaz alt raf sacı görseli',
+  },
+  {
+    no: '04',
+    ref: 'E013-T-04',
+    category: 'Standart malzeme',
+    name: 'Bükümlü tabla takviyesi',
+    spec: 'Yaklaşık 1,31 mm paslanmaz bükümlü profil · 1.216 × 79,4 × 25,4 mm',
+    unit: 'adet',
+    sampleQty: '3 adet',
+    supplierCandidate: 'Abkant büküm alt yapı imalatı',
+    image: '/images/e013/e013-04-hat-takviye.jpg',
+    imageAlt: 'Bükümlü tabla takviyesi görseli',
+  },
+  {
+    no: '05',
+    ref: 'E013-T-05',
+    category: 'Standart hazır parça',
+    name: 'Fren pedallı sanayi tekerlek grubu',
+    spec: 'Ø127 × 50,8 mm poliüretan kauçuk fren pedallı sanayi tekerleği',
+    unit: 'takım',
+    sampleQty: '4 takım',
+    supplierCandidate: 'Endüstriyel tekerlek tedarikçileri',
+    image: '/images/e013/e013-t-05-tekerlek.jpg',
+    imageAlt: 'Fren pedallı sanayi tekerleği görseli',
+  },
+  {
+    no: '06',
+    ref: 'E013-T-06',
+    category: 'Standart hazır parça / alt grup',
+    name: 'Çekmece ve kılavuz grubu',
+    spec: '508 × 508 × 127 mm paslanmaz çekmece (1,27 mm taban) + çift yan kızak',
+    unit: 'grup',
+    sampleQty: '1 çekmece + 2 kılavuz',
+    supplierCandidate: 'Paslanmaz sac ve teleskopik ray tedarikçileri',
+    image: '/images/e013/e013-t-06-cekmece.webp',
+    imageAlt: 'Çekmece ve kılavuz grubu görseli',
+  },
+  {
+    no: '07',
+    ref: 'E013-T-07',
+    category: 'Standart malzeme',
+    name: 'Alt raf takviye elemanı',
+    spec: '996,95 × 19,05 × 9,525 mm dış zarf · Alt raf altı rijitlik takviye profili',
+    unit: 'adet',
+    sampleQty: '2 adet',
+    supplierCandidate: 'Paslanmaz profil / abkant imalat',
+    image: '/images/e013/e013-04-hat-takviye.jpg',
+    imageAlt: 'Alt raf takviye profili görseli',
+  },
+];
+
+export const e013WheeledInquiryProduct: InquiryProduct = {
+  ...e013InquiryProduct,
+  id: 'tekerlekli-calisma-tezgahi',
+  href: e013WheeledPageInfo.slug,
+  title: e013WheeledPageInfo.title,
+  description: e013WheeledPageInfo.description,
+  details: e013WheeledPageInfo.details,
+  uses: e013WheeledPageInfo.uses,
+  note: e013WheeledPageInfo.note,
+  source: 'Mekanikya Endüstriyel (E013-T)',
+};
+
+/* ============================================================================
+ * BENZER ÜRÜNLER (MISUMI-STYLE KARŞILAŞTIRMA ŞERİDİ — E013 & ÇALIŞMA İSTASYONLARI)
+ * ========================================================================== */
+
+export const workbenchSimilarProducts: SimilarProductCard[] = [
+  {
+    id: 'calisma-tezgahi',
+    code: 'E013',
+    title: 'Paslanmaz Çelik Çalışma Tezgâhı (Sabit Ayaklı, Alt Raflı)',
+    href: '/urunler/calisma-tezgahi',
+    image: '/images/e013/e013-urun.jpg',
+    imageAlt: 'Mekanikya E013 Sabit Ayaklı Paslanmaz Çalışma Tezgâhı',
+    brand: 'MEKANİKYA · E013',
+    priceFrom: '39.450 TL',
+    leadTime: '7–10 İş Günü',
+  },
+  {
+    id: 'tekerlekli-calisma-tezgahi',
+    code: 'E013-T',
+    title: 'Frenli Sanayi Tekerlekli Paslanmaz Çalışma Tezgâhı',
+    href: '/urunler/tekerlekli-calisma-tezgahi',
+    image: '/images/e013/e013-tekerlekli-3684.jpg',
+    imageAlt: 'Mekanikya E013-T Frenli Tekerlekli Paslanmaz Çalışma Tezgâhı',
+    brand: 'MEKANİKYA · E013-T',
+    priceFrom: '45.110 TL',
+    leadTime: '7–10 İş Günü',
+  },
+  {
+    id: 'kaynak-masasi',
+    code: 'KM-01',
+    title: 'Endüstriyel Çelik Kaynak ve Montaj Masası',
+    href: '/kaynak-masasi',
+    image: '/images/kaynak-masasi.png',
+    imageAlt: 'Mekanikya Endüstriyel Kaynak Masası',
+    brand: 'MEKANİKYA · KM-01',
+    priceFrom: '16.500 TL',
+    leadTime: '7–10 İş Günü',
+  },
+  {
+    id: 'delikli-kaynak-pleyti',
+    code: 'D28 / D16',
+    title: 'D28 / D16 — 2D Delikli Çelik Kaynak Pleyti',
+    href: '/delikli-kaynak-pleyti',
+    image: '/images/delikli-kaynak-pleyti/1-lazer-kesim-buyuk-pleyt-forklift.jpg',
+    imageAlt: 'Mekanikya D28 / D16 Delikli Kaynak Pleyti',
+    brand: 'MEKANİKYA · D28/D16',
+    priceFrom: '18.500 TL',
+    leadTime: '5–8 İş Günü',
+  },
+];

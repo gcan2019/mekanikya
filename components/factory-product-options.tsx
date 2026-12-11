@@ -145,63 +145,38 @@ export default function FactoryProductOptions({ id, customOptions }: { id: strin
       }) ?? []);
 
   const intro = guide?.intro || 'Kullanım amacınıza ve atölye koşullarınıza en uygun düzeni birlikte belirleyelim.';
-  const criteria = guide?.criteria || [
-    ['İhtiyaç ve ölçüler', 'Parçanın ebatlarını, taşınacak yükü ve kullanım koşullarını paylaşın.'],
-    ['Taşıma ve kullanım', 'Manuel çekme, forklift, transpalet veya hat besleme ihtiyacınızı belirtin.'],
-    ['Zemin ve geçişler', 'Geçiş genişliği ve zemin durumuna göre tekerlek ve şase tasarımı belirlenir.'],
-  ];
+  const isThirdPartyReference = id === 'delikli-kaynak-pleyti';
 
   return (
-    <>
-      <section className="section wrap profile-cart-options" id="modeller">
-        <div className="section-head">
-          <p className="overline">DÜZEN SEÇENEKLERİ</p>
-          <h2>Kullanımınıza uygun yapıyı seçelim.</h2>
-          <p>{intro}</p>
-        </div>
-        <div className="profile-cart-grid">
-          {models.map(([title, tag, text, imgSrc]) => (
-            <article className="profile-cart-card" key={title}>
-              {imgSrc && (
-                <figure className="profile-cart-image factory-option-photo">
-                  <img src={imgSrc} alt={`Mekanikya ${title}`} width={600} height={450} loading="lazy" />
-                  <figcaption>Mekanikya örnek ürün düzeni</figcaption>
-                </figure>
-              )}
-              <div className="profile-cart-copy">
-                <p className="overline">{tag}</p>
-                <h3>{title}</h3>
-                <p>{text}</p>
-                <a className="text-link" href="#teklif">
-                  Teklif talebine geç <ArrowUpRight size={17} />
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-        <p className="small-note">
-          Bu düzenler özel üretim talebinizi tarif etmenize yardımcı olur. Birlikte uygulanabilecek seçenekler, kapasite ve üretim uygunluğu teknik değerlendirmeyle netleşir.
-        </p>
-      </section>
-      <section className="wrap profile-cart-guide" id="secim">
-        <div className="section-head">
-          <p className="overline">SEÇİM REHBERİ</p>
-          <h2>Fotoğraf veya numuneyle başlayabiliriz.</h2>
-          <p>Teknik çizim zorunlu değildir. Bildiğiniz bilgileri paylaşın; eksik ayrıntıları birlikte belirleyelim.</p>
-        </div>
-        <div className="profile-cart-factors">
-          {criteria.map(([title, text], index) => (
-            <article key={title}>
-              <span>0{index + 1}</span>
+    <section className="section wrap profile-cart-options" id="modeller">
+      <div className="section-head">
+        <p className="overline">DÜZEN SEÇENEKLERİ</p>
+        <h2>Kullanımınıza uygun yapıyı seçelim.</h2>
+        <p>{intro}</p>
+      </div>
+      <div className="profile-cart-grid">
+        {models.map(([title, tag, text, imgSrc, imgAlt]) => (
+          <article className="profile-cart-card" key={title}>
+            {imgSrc && (
+              <figure className="profile-cart-image factory-option-photo">
+                <img src={imgSrc} alt={imgAlt || `${title} örnek görsel`} width={600} height={450} loading="lazy" />
+                <figcaption>{isThirdPartyReference ? 'Örnek 2D pleyt referans görünümü' : 'Mekanikya örnek ürün düzeni'}</figcaption>
+              </figure>
+            )}
+            <div className="profile-cart-copy">
+              <p className="overline">{tag}</p>
               <h3>{title}</h3>
               <p>{text}</p>
-            </article>
-          ))}
-        </div>
-        <a className="text-link" href="/fabrika-ici-tasima">
-          Fabrika içi taşıma ürünlerini incele <ArrowUpRight size={18} />
-        </a>
-      </section>
-    </>
+              <a className="text-link" href="#teklif">
+                Teklif talebine geç <ArrowUpRight size={17} />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p className="small-note">
+        Bu düzenler özel üretim talebinizi tarif etmenize yardımcı olur; nihai ölçü ve kapasite teknik değerlendirmeyle netleşir.
+      </p>
+    </section>
   );
 }

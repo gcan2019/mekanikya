@@ -1,0 +1,261 @@
+import type { InquiryProduct } from '@/lib/additional-products';
+import type { StandardPartItem } from '@/components/e001-standard-parts';
+import type { E013ProjectNote, E013SizeOption } from '@/components/e013-interactive-workbench';
+import type { SimilarProductCard } from '@/components/similar-products-strip';
+import type { E013FamilyPageInfo } from '@/components/e013-family-page';
+
+export const e012PageInfo: E013FamilyPageInfo = {
+  id: 'istiflenebilir-metal-tasima-kasasi',
+  code: 'E012',
+  sku: 'MEKANIKYA-E012',
+  mpn: 'E012',
+  slug: '/urunler/istiflenebilir-metal-tasima-kasasi',
+  overline: 'MEKANİKYA ENDÜSTRİYEL / E012',
+  title: 'İstiflenebilir endüstriyel metal taşıma kasası',
+  shortName: 'İstiflenebilir Metal Taşıma Kasası',
+  metaTitle: 'İstiflenebilir Endüstriyel Metal Taşıma Kasası | Mekanikya',
+  metaDescription:
+    'Forklift 4 yönlü girişli, 4 köşe ayaklı, nervürlü çelik sac gövdeli istiflenebilir endüstriyel metal taşıma kasası (E012). Standart ve özel ölçü seçenekleriyle.',
+  description:
+    'Ağır sanayi, otomotiv yan sanayi, talaşlı imalat ve depo içi stoklama hatları için tasarlanan istiflenebilir çelik taşıma kasası. Nervürlü şekillendirilmiş yan duvar sacı, 4,57 mm kalınlığında dört köşe istifleme ayağı ve 4 yönlü forklift çatal açıklığıyla yüksek dayanım ve düzenli dikey istif imkânı sunar.',
+  heroImage: '/images/e012/e012-urun.jpg',
+  heroImageAlt: 'Mekanikya E012 İstiflenebilir endüstriyel metal taşıma kasası',
+  technicalTitle: 'İSTİFLEME GÖRÜNÜMÜ VE PARÇA LİSTESİ (MEKANİKYA E012)',
+  technicalImage: '/images/e012/e012-istif.png',
+  technicalImageAlt: 'Mekanikya E012 İstiflenebilir çelik taşıma kasası üst üste istif görünümü',
+  calloutNote:
+    'E012-01 (927,1 × 800,1 × 749,3 mm) CAD geometrisi doğrulanmış ana modeldir. Seri içi diğer ölçülerde veya siparişe özel kasa ölçülerinde taşıma ve istif sınırları mühendislik hesabı ile kesinleştirilir.',
+  basePrice: 21950,
+  leadTime: '7–12 İş Günü İçinde Teslimat',
+  details: [
+    'Dış ölçüler (E012-01): 927,1 × 800,1 × 749,3 mm · İç taban: 889 × 762 mm',
+    'Gövde ve yan duvar: ~2,28 mm şekillendirilmiş çelik yan duvar · 13 Gauge referans taban sacı',
+    'Köşe ayak grubu: 4 adet 4,57 mm çelik köşe ayak (121,3 × 121,3 × 101,6 mm dış zarf)',
+    'Forklift erişimi ve kütle: 4 yönlü giriş (101,6 mm çatal yüksekliği) · 69,284 kg teorik çelik kütlesi',
+  ],
+  specs: [
+    ['Ürün Kodu', 'MEKANIKYA E012'],
+    ['Malzeme / Gövde', 'Şekillendirilmiş çelik sac gövde · 4 adet ağır hizmet köşe istifleme ayağı'],
+    ['Dış Ölçüler (G × D × Y)', '927,1 × 800,1 × 749,3 mm (E012-01 CAD modeli)'],
+    ['İç Taban Ölçüleri (G × D)', '889 × 762 mm'],
+    ['Sac Kalınlıkları', 'Yan duvar ~2,28 mm · Taban 13 Gauge (referans) · Köşe ayak 4,57 mm'],
+    ['Ayak & Forklift Açıklığı', '4 adet ayak (121,3 × 121,3 × 101,6 mm) · 4 yönlü giriş · 101,6 mm maksimum çatal yüksekliği'],
+    ['Teorik Çelik Kütlesi', '69,284 kg (ana kasa 64,839 kg + 4 × 1,111 kg ayak; boya/kaynak hariç)'],
+    ['Referans Katalog Kapasitesi', '1.814,37 kg (4.000 lb) · 5 istif (referans katalog verisi; Mekanikya sınırları siparişte doğrulanır)'],
+    ['Yüzey Koruma', 'Endüstriyel astar + elektrostatik toz boya veya sanayi tipi yaş boya (teklife göre)'],
+    ['Standart Ölçü Seçenekleri', 'E012-01 / E012-02 / E012-03 / E012-04 ve müşteri ölçüsüne özel imalat'],
+  ],
+  uses: [
+    'Otomotiv, döküm ve dövme tesislerinde yarı mamul ve parça transferi',
+    'CNC ve pres hatları arasında forklift ile güvenli taşıma',
+    'Depolarda dikey istifleme ile zemin alanından tasarruf',
+    'Ağır metal bileşenlerin düzenli tasnifi ve stoklanması',
+  ],
+  note: 'Taşıma ve istifleme sınırları mühendislik hesabı ve prototip doğrulaması sonrası belirlenir; doğrulanmamış yük veya istif adedi taahhüt edilmez. Forkliftle kullanım şartları ve etiketleme teslim öncesinde netleştirilir.',
+  quoteIntro:
+    'İstiflenebilir metal taşıma kasası için istediğiniz ölçü kodu, adet, boya rengi ve forklift çatal açıklığı bilgisini paylaşarak teklif alabilirsiniz.',
+};
+
+export const e012ProjectNotes: E013ProjectNote[] = [
+  {
+    id: 'e012-not-1',
+    badge: 'PROJE NOTU 1',
+    title: 'Siparişe özel ölçülendirme',
+    summary:
+      'Kasa ölçüleri, taşınacak parçanın geometrisi, yük dağılımı ve tesisinizdeki forklift çatal özelliklerine göre müşteriyle birlikte belirlenir.',
+    specHighlight: '927,1 × 800,1 × 749,3 mm · 4 seri ölçü',
+    image: '/images/e012/e012-urun.jpg',
+    imageAlt: 'Mekanikya E012 çelik taşıma kasası genel görünüm',
+    badgePos: { left: 18, top: 18 },
+    targetPos: { x: 34, y: 28 },
+  },
+  {
+    id: 'e012-not-2',
+    badge: 'PROJE NOTU 2',
+    title: 'Çelik sac gövde ve 4 köşe ayak',
+    summary:
+      'Nervürlü ~2,28 mm çelik sac gövde, 13 Gauge referans taban ve 4,57 mm köşe istifleme ayakları esas alınır; kesim ve kaynak planı teklife göre netleşir.',
+    specHighlight: '2,28 mm duvar · 4,57 mm ayak',
+    image: '/images/e012/e012-siyah-sac.jpg',
+    imageAlt: 'Çelik sac hammadde',
+    badgePos: { left: 16, top: 52 },
+    targetPos: { x: 48, y: 50 },
+  },
+  {
+    id: 'e012-not-3',
+    badge: 'PROJE NOTU 3',
+    title: 'Kapasite, istif ve forklift kullanımı',
+    summary:
+      '4 yönlü 101,6 mm çatal giriş açıklığı sunar. Taşıma ve istifleme sınırları mühendislik hesabı ve prototip doğrulaması sonrası kesinleştirilir.',
+    specHighlight: '4 yön forklift · İstif uyumlu ayak',
+    image: '/images/e012/e012-istif.png',
+    imageAlt: 'Üst üste istiflenmiş çelik taşıma kasaları',
+    badgePos: { left: 18, top: 84 },
+    targetPos: { x: 38, y: 84 },
+  },
+];
+
+export const e012SizeOptions: E013SizeOption[] = [
+  {
+    code: 'E012-01',
+    dimensions: '927,1 × 800,1 × 749,3',
+    label: 'Standart CAD (69,28 kg)',
+    price: 21950,
+    displayPrice: '21.950 TL',
+    note: 'Doğrulanmış CAD dış ölçüleri · İç taban 889 × 762 mm · 4 yön forklift girişi.',
+  },
+  {
+    code: 'E012-02',
+    dimensions: '1.104,9 × 1.104,9 × 596,9',
+    label: 'Kare Alçak Tip',
+    price: 25280,
+    displayPrice: '25.280 TL',
+    note: 'Referans katalog ölçüsü · CAD, imalat ve istif kapasite doğrulaması siparişte yapılır.',
+  },
+  {
+    code: 'E012-03',
+    dimensions: '1.104,9 × 1.104,9 × 749,3',
+    label: 'Kare Standart Tip',
+    price: 28690,
+    displayPrice: '28.690 TL',
+    note: 'Referans katalog ölçüsü · CAD, imalat ve istif kapasite doğrulaması siparişte yapılır.',
+  },
+  {
+    code: 'E012-04',
+    dimensions: '1.257,3 × 1.257,3 × 749,3',
+    label: 'Geniş Hacim Tip',
+    price: 31410,
+    displayPrice: '31.410 TL',
+    note: 'Referans katalog ölçüsü · CAD, imalat ve istif kapasite doğrulaması siparişte yapılır.',
+  },
+  {
+    code: 'E012-ÖZEL',
+    dimensions: 'Özel Ölçü',
+    label: 'Projeye Özel',
+    displayPrice: 'Teklife Göre',
+    note: 'Taşınacak parça geometrisine ve tesis forklift çatal ölçülerine göre özel tasarım.',
+  },
+];
+
+export const e012StandardParts: StandardPartItem[] = [
+  {
+    no: '01',
+    ref: 'E012-01',
+    category: 'Şekillendirilmiş sac',
+    name: 'Nervürlü yan duvarlar',
+    spec: 'Çelik sac · 2,2784 mm (CAD paralel yüzey farkı) · 4 yan yüz',
+    unit: 'yüz',
+    sampleQty: '4 yan duvar',
+    supplierCandidate: 'Sac kesim ve abkant büküm',
+    image: '/images/e012/e012-urun.jpg',
+    imageAlt: 'Nervürlü çelik kasa yan duvarları',
+  },
+  {
+    no: '02',
+    ref: 'E012-02',
+    category: 'Standart malzeme',
+    name: 'Taban sacı ve alt yapı',
+    spec: 'Siyah çelik sac · 13 Gauge (referans katalog) · 889 × 762 mm iç taban',
+    unit: 'grup',
+    sampleQty: '1 işlevsel grup',
+    supplierCandidate: 'Çelik sac tedarikçileri',
+    image: '/images/e012/e012-siyah-sac.jpg',
+    imageAlt: 'Siyah çelik sac levha',
+  },
+  {
+    no: '03',
+    ref: 'E012-03',
+    category: 'Kaynaklı yapı',
+    name: 'Üst çevre ve köşe bağlantı yapısı',
+    spec: 'Çelik çerçeve · Köşe istifleme kulakları ve ağız takviyesi',
+    unit: 'grup',
+    sampleQty: '1 işlevsel grup',
+    supplierCandidate: 'Mekanikya sac ve kaynak imalatı',
+    image: '/images/e012/e012-istif.png',
+    imageAlt: 'Üst çevre ve köşe istif kulakları',
+  },
+  {
+    no: '04',
+    ref: 'E012-04',
+    category: 'Taşıyıcı ayak',
+    name: 'İstifleme ve forklift ayak grubu',
+    spec: 'Kalın çelik sac · 4,572 mm · Dış zarf 121,3 × 121,3 × 101,6 mm (4 × 1,111 kg)',
+    unit: 'adet',
+    sampleQty: '4 adet',
+    supplierCandidate: 'Lazer kesim ve kaynaklı ayak grubu',
+    image: '/images/e012/e012-urun.jpg',
+    imageAlt: 'Çelik köşe istifleme ayakları',
+  },
+  {
+    no: '05',
+    ref: 'E012-05',
+    category: 'Yüzey koruma',
+    name: 'Endüstriyel astar ve boya',
+    spec: 'Elektrostatik toz boya veya sanayi tipi yaş boya (RAL renk seçeneği)',
+    unit: 'takım',
+    sampleQty: '1 takım',
+    supplierCandidate: 'Boya ve yüzey işlem hattı',
+    image: '/images/e012/e012-istif.png',
+    imageAlt: 'Endüstriyel boyalı istiflenebilir kasalar',
+  },
+];
+
+export const e012InquiryProduct: InquiryProduct = {
+  id: 'istiflenebilir-metal-tasima-kasasi',
+  href: e012PageInfo.slug,
+  title: e012PageInfo.title,
+  category: 'Taşıma ve İstifleme Sistemleri',
+  description: e012PageInfo.description,
+  details: e012PageInfo.details,
+  uses: e012PageInfo.uses,
+  checks: [
+    { title: 'Kasa dış ölçüsü', text: 'E012-01..04 standart seri veya özel kasa ölçüsü' },
+    { title: 'Yük ve istif hedefi', text: 'Kasa başı hedef yük (kg) ve üst üste istif adedi' },
+    { title: 'Forklift ve boya', text: 'Çatal açıklığı talebi, renk ve sipariş adedi' },
+  ],
+  fields: [
+    { id: 'genislik', label: 'Kasa genişliği', kind: 'number', unit: 'mm', hint: 'Örn. 927' },
+    { id: 'derinlik', label: 'Kasa derinliği', kind: 'number', unit: 'mm', hint: 'Örn. 800' },
+    { id: 'yukseklik', label: 'Toplam yükseklik', kind: 'number', unit: 'mm', hint: 'Örn. 749' },
+    { id: 'adet', label: 'Talep edilen adet', kind: 'number', unit: 'adet', hint: 'Örn. 10' },
+  ],
+  note: e012PageInfo.note,
+  source: 'Mekanikya Endüstriyel (E012)',
+  status: 'active',
+};
+
+export const e012SimilarProducts: SimilarProductCard[] = [
+  {
+    id: 'istiflenebilir-metal-tasima-kasasi',
+    code: 'E012',
+    title: 'İstiflenebilir Endüstriyel Metal Taşıma Kasası',
+    href: '/urunler/istiflenebilir-metal-tasima-kasasi',
+    image: '/images/e012/e012-urun.jpg',
+    imageAlt: 'Mekanikya E012 İstiflenebilir Metal Taşıma Kasası',
+    brand: 'MEKANİKYA · E012',
+    priceFrom: '21.950 TL',
+    leadTime: '7–12 İş Günü',
+  },
+  {
+    id: 'calisma-tezgahi',
+    code: 'E013',
+    title: 'Paslanmaz Çelik Çalışma Tezgâhı (Sabit Ayaklı, Alt Raflı)',
+    href: '/urunler/calisma-tezgahi',
+    image: '/images/e013/e013-urun.jpg',
+    imageAlt: 'Mekanikya E013 Sabit Ayaklı Paslanmaz Çalışma Tezgâhı',
+    brand: 'MEKANİKYA · E013',
+    priceFrom: '25.240 TL',
+    leadTime: '7–10 İş Günü',
+  },
+  {
+    id: 'tekerlekli-calisma-tezgahi',
+    code: 'E013-T',
+    title: 'Frenli Sanayi Tekerlekli Paslanmaz Çalışma Tezgâhı',
+    href: '/urunler/tekerlekli-calisma-tezgahi',
+    image: '/images/e013/e013-tekerlekli-3684.jpg',
+    imageAlt: 'Mekanikya E013-T Frenli Tekerlekli Paslanmaz Çalışma Tezgâhı',
+    brand: 'MEKANİKYA · E013-T',
+    priceFrom: '39.760 TL',
+    leadTime: '7–10 İş Günü',
+  },
+];

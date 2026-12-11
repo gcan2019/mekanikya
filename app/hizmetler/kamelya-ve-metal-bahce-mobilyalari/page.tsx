@@ -38,12 +38,12 @@ const examples = [
 export default function GardenFurniturePage() {
   return (
     <main id="main">
-      <section className="page-banner"><div className="wrap">
+      <section className="page-banner"><div className="wrap service-detail-layout">
         <a href="/hizmetler" className={styles.back}><ArrowLeft size={16} /> Hizmetlerimiz</a>
         <h1>{service.title}</h1>
         <p>{service.paragraphs[0]}</p>
       </div></section>
-      <div className={`wrap ${styles.content}`}>
+      <div className={`wrap service-detail-layout ${styles.content}`}>
         <ul className={styles.options}>{service.items.map(item => <li key={item}>{item}</li>)}</ul>
         <p>{service.paragraphs[1]}</p><p>{service.paragraphs[2]}</p>
         <a className="cta" href={`https://wa.me/${business.whatsapp}?text=${encodeURIComponent(service.whatsappMessage)}`} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} />{service.ctaButton}</a>

@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** Antigravity (beklemede)
+- **Aktif ajan:** ChatGPT (GitHub düzenlemesi; yerel QA bekliyor)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** Yerel Mekanikya kaynak kodları `gcan2019/mekanikya` GitHub `main` dalıyla senkronize edildi.
-- **Son devir teslim kaydı:** 2026-12-11 — Antigravity, GitHub `main` senkronizasyonu.
+- **Aktif görev:** Hizmet detay sayfalarının yatay hizasını üst menü ile eşitleme; GitHub inceleme dalında, canlıya alınmadı.
+- **Son devir teslim kaydı:** 2026-12-11 — ChatGPT, hizmet detay genişliği revizyonu.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -2255,3 +2255,9 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - **Yayınlama durumu:** Yayınlanmadı (canlı siteye dokunulmadı)
 - **Commit / push durumu:** Yapıldı (`origin/main` senkronize)
 - **Diğer ajana notlar:** `/cad/` klasörü yerel diskte korunmaktadır; yalnızca Git takibi dışında bırakılmıştır. Canlı ortamda herhangi bir değişiklik yapılmamıştır.
+
+
+### 2026-12-11 — ChatGPT: Hizmet detay genişliği revizyonu
+- Ortak hizmet şablonu, çit sayfası ve kamelya sayfası üst menüyle aynı responsive .wrap genişliğini kullanır. Mevcut 1240 px CSS üst sınırı korunmuştur; masaüstü ekran görüntüsündeki yaklaşık 1300 fiziksel piksel tarayıcı ölçeğine bağlıdır. Mobil .wrap kenarları 18 px.
+- Hizmet başlıkları masaüstünde en fazla 60 px, mobilde en fazla 42 px; çit galerisi tam genişlikte, metin en fazla 108ch. İçerik sırası, görseller ve bağlantılar korunmuştur.
+- Değişiklikler GitHub inceleme dalında hazırlanmıştır. Yerel build ve 390/768/1280/1440/1920 px görsel QA bu ortamda çalıştırılamamıştır; yayınlama yapılmamıştır. Diğer ajan, değişiklikleri birleştirmeden önce doğrulamalıdır.

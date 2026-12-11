@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ArrowLeft, MessageCircle } from 'lucide-react';
+import { ServiceDetailHeader, ServiceDetailActions } from '@/components/industrial-service-detail';
 import { business } from '@/lib/catalog';
 import { getIndustrialServiceBySlug } from '@/lib/industrial-services-data';
 import styles from './gallery.module.css';
@@ -37,17 +37,14 @@ const examples = [
 
 export default function GardenFurniturePage() {
   return (
-    <main id="main">
-      <section className="page-banner"><div className="wrap service-detail-layout">
-        <a href="/hizmetler" className={styles.back}><ArrowLeft size={16} /> Hizmetlerimiz</a>
-        <h1>{service.title}</h1>
+    <main id="main" className="wrap service-detail-wrap service-detail-layout">
+      <ServiceDetailHeader title={service.title} />
+      <div className="service-detail-copy">
         <p>{service.paragraphs[0]}</p>
-      </div></section>
-      <div className={`wrap service-detail-layout ${styles.content}`}>
         <ul className={styles.options}>{service.items.map(item => <li key={item}>{item}</li>)}</ul>
         <p>{service.paragraphs[1]}</p><p>{service.paragraphs[2]}</p>
-        <a className="cta" href={`https://wa.me/${business.whatsapp}?text=${encodeURIComponent(service.whatsappMessage)}`} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} />{service.ctaButton}</a>
-        <section className={styles.gallery}>
+      </div>
+      <section className={styles.gallery}>
           <h2>Uygulama örnekleri ve 3B tasarım referansları</h2>
           <p>Görseller, farklı ürün ve uygulama seçeneklerini göstermek amacıyla seçilmiş referans fotoğraflarıdır. Mekanikya'nın tamamlanmış müşteri projelerini temsil etmez.</p>
           <p>Her fotoğrafın yanında aynı ürün tipinden farklı bir tasarımın 3B görünüşü yer alır.</p>
@@ -71,7 +68,7 @@ export default function GardenFurniturePage() {
             </article>
           ))}
         </section>
-      </div>
+      <ServiceDetailActions service={service} />
     </main>
   );
 }

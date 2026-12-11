@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** ChatGPT (ana sayfa iki faaliyet alanı; inceleme dalı)
+- **Aktif ajan:** ChatGPT (kamelya hizmetini pasife alma)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** Ana sayfada Mekanikya Makine ve Mekanikya Endüstriyel ayrımı; canlı yayın onayı bekleniyor.
-- **Son devir teslim kaydı:** 2026-12-12 — ChatGPT, ana sayfa iki faaliyet alanı.
+- **Aktif görev:** Kullanıcı talebiyle kamelya ve bahçe mobilyaları hizmetini pasife alma.
+- **Son devir teslim kaydı:** 2026-12-12 — ChatGPT, kamelya hizmeti pasife alma.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -2276,3 +2276,10 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - Ana sayfanın girişinde eşit öncelikli Mekanikya Makine (Türkiye geneli, ürünler) ve Mekanikya Endüstriyel (Merzifon/Amasya çevresi, hizmetler) kartları oluşturuldu. Mevcut ürün konsepti ve gerçek atölye fotoğrafı açıkça ayrıldı; bozuk /hizmetler#ozel-imalat bağlantısı yerine /hizmetler kullanıldı.
 - Alt bölümlerin açıklamaları, gerçek uygulama örneği, ürün kataloğu, iletişim ve bölgesel hizmet ağı korundu. Ürün ve hizmet verileri değiştirilmedi.
 - Dosyalar: app/page.tsx, app/globals.css, ORTAK-CALISMA.md. GitHub inceleme dalı: chatgpt/home-two-business-areas. Derleme ve mobil/masaüstü görsel doğrulama gerekli. Canlıya alma yapılmadı.
+
+
+### 2026-12-12 — ChatGPT: Kamelya ve bahçe mobilyaları hizmetini pasife alma
+- Önceki ana sayfa tasarımı (PR #3) Cloudflare'da başarıyla yayımlandı; Worker sürümü e45e83f7-e4a9-49f8-9b70-a44a03cdc4c4.
+- Kullanıcı talebiyle kamelya, metal piknik masası ve bahçe mobilyaları kartı vitrin ve yapılandırılmış hizmet verisinden, rota sitemap'ten çıkarıldı. Doğrudan rota mevcut pasif hizmetler gibi notFound() ve noindex/nofollow kullanır.
+- Hizmetin veri kaydı, fotoğrafları, CAD referansları ve CSS dosyası korunmuştur; önceki sayfa uygulaması Git geçmişinde 9c5de82041e30c07dd89f85e6d44d66103180589 sürümünden geri alınabilir.
+- Diğer dokuz hizmet, ana sayfa ve ürün verileri değiştirilmedi. Yayın işlemi test ve derleme başarılı olursa yürütülür; canlı doğrulama ayrıca yapılmalıdır.

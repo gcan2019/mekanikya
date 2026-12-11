@@ -19,7 +19,6 @@ const showcaseOrder = [
   'tersine-muhendislik-ve-talasli-imalat',
   'calisma-tezgahlari',
   'ozel-raf-ve-depo-sistemleri',
-  'kamelya-ve-metal-bahce-mobilyalari',
 ] as const;
 
 export default function ServicesPage() {

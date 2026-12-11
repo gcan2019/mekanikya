@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** ChatGPT (GitHub düzenlemesi; yerel QA bekliyor)
+- **Aktif ajan:** ChatGPT (hizmet detay standardı; inceleme dalı)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** Hizmet detay sayfalarının yatay hizasını üst menü ile eşitleme; GitHub inceleme dalında, canlıya alınmadı.
-- **Son devir teslim kaydı:** 2026-12-11 — ChatGPT, hizmet detay genişliği revizyonu.
+- **Aktif görev:** On aktif hizmet detayına ortak görsel standart; metinler aynen korunuyor; inceleme dalı.
+- **Son devir teslim kaydı:** 2026-12-12 — ChatGPT, hizmet detay tasarım standardı.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -2261,3 +2261,11 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - Ortak hizmet şablonu, çit sayfası ve kamelya sayfası üst menüyle aynı responsive .wrap genişliğini kullanır. Mevcut 1240 px CSS üst sınırı korunmuştur; masaüstü ekran görüntüsündeki yaklaşık 1300 fiziksel piksel tarayıcı ölçeğine bağlıdır. Mobil .wrap kenarları 18 px.
 - Hizmet başlıkları masaüstünde en fazla 60 px, mobilde en fazla 42 px; çit galerisi tam genişlikte, metin en fazla 108ch. İçerik sırası, görseller ve bağlantılar korunmuştur.
 - Değişiklikler GitHub inceleme dalında hazırlanmıştır. Yerel build ve 390/768/1280/1440/1920 px görsel QA bu ortamda çalıştırılamamıştır; yayınlama yapılmamıştır. Diğer ajan, değişiklikleri birleştirmeden önce doğrulamalıdır.
+
+
+### 2026-12-12 — ChatGPT: Hizmet detay tasarım standardı
+- Kullanıcı onayı: metinlerin içeriği ve yoğunluğu değiştirilmeyecek. Hizmet veri dosyası değiştirilmedi.
+- Ortak hizmet şablonu ve çit sayfası aynı başlık, metin üstte, beşli galeri (kapak + dört), 10 px aralık ve teklif alanı düzenine geçirildi. Mevcut referans uyarıları, lisanslar, bağlantılar, fotoğraflar ve metinler korundu.
+- Kamelya sayfasının üç fotoğraf/3B eşleştirmesi ve açıklamaları korundu; ortak başlık ve teklif alanı kullanıldı.
+- Masaüstü başlığı 52 px ile sınırlandı; mobilde 28–40 px. Site genel .wrap ölçüsü korundu.
+- GitHub inceleme dalı: chatgpt/service-design-standard. Canlı yayın yapılmadı. Derleme ve görsel QA ayrıca doğrulanacak.

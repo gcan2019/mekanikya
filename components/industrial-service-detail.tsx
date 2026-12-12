@@ -23,12 +23,13 @@ export function ServiceDetailActions({ service, buttonLabel }: { service: Indust
   );
 }
 
-export default function IndustrialServiceDetail({ service, children, imageAlts }: {
+export default function IndustrialServiceDetail({ service, children, imageAlts, galleryOnly = false }: {
   service: IndustrialServiceItem;
   children?: React.ReactNode;
   imageAlts?: string[];
+  galleryOnly?: boolean;
 }) {
-  const images = [service.image, ...(service.galleryImages ?? [])].filter(
+  const images = [...(galleryOnly ? [] : [service.image]), ...(service.galleryImages ?? [])].filter(
     (src, index, arr) => Boolean(src) && arr.indexOf(src) === index,
   );
   const isFence = service.slug === 'tel-orgu-ve-panel-cit-sistemleri';
@@ -41,11 +42,11 @@ export default function IndustrialServiceDetail({ service, children, imageAlts }
       </div>
       {service.imageNotice && <p className="service-detail-notice">{service.imageNotice}</p>}
       {images.length > 0 && (
-        <div className={`service-detail-gallery service-detail-gallery-${images.length === 5 ? 'five' : 'standard'}`}>
+        <div className={`service-detail-gallery service-detail-gallery-${images.length === 5 ? 'five' : galleryOnly && images.length === 4 ? 'four' : 'standard'}`}>
           {images.map((src, idx) => (
             <div className="service-detail-photo" key={src}>
               <img src={src}
-                alt={imageAlts?.[idx] ?? (idx === 0 ? service.imageAlt : `${service.title} uygulama örneği ${idx + 1}`)}
+                alt={imageAlts?.[idx] ?? (idx === 0 && !galleryOnly ? service.imageAlt : `${service.title} uygulama örneği ${idx + 1}`)}
                 loading={idx === 0 ? 'eager' : 'lazy'} />
             </div>
           ))}

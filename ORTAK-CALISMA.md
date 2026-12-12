@@ -4,8 +4,8 @@
 
 - **Aktif ajan:** ChatGPT (çit hizmet kartı saha fotoğrafı)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** Tel örgü hizmet kartına kullanıcı fotoğrafını ekle; detaydan eski kapak fotoğrafını çıkar.
-- **Son devir teslim kaydı:** 2026-12-12 — ChatGPT, çit hizmet kartı fotoğrafı.
+- **Aktif görev:** Kullanıcı talebiyle gerçek saha fotoğrafını hizmet kartında ve detay galerisinde göster.
+- **Son devir teslim kaydı:** 2026-12-12 — ChatGPT, çit detay galerisinde gerçek saha fotoğrafı.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -2287,3 +2287,6 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 ### 2026-12-12 — Çit hizmet kartı fotoğrafı
 - Kullanıcının gönderdiği 1600×900 JPEG fotoğrafı hizmet kartı kapağı olarak eklendi. Eski konut fotoğrafı kart ve detay galerisinden çıkarıldı (dosya arşivde korunuyor). Yeni kapak detay galerisinde gösterilmiyor; mevcut dört görsel 2×2 yerleşimde korunuyor. Açıklama metinleri ve diğer hizmetler değiştirilmedi.
 - Altın oran değişiklik paketi PR #5 ayrı inceleme dalında, bu yayın kapsamı dışında.
+
+### 2026-12-12 — Çit detay galerisinde gerçek saha fotoğrafı
+- Önceki fotoğraf yayını başarılı (Worker sürümü 50cd1db8-362c-40eb-81d0-6eb36cb4e3b9). Kullanıcı yeni saha fotoğrafının detay sayfasında da yer almasını istedi. Fotoğraf ilk ve büyük galeri görseli olarak geri eklendi; diğer dört görsel ve metinler korundu. Eski konut görseli geri eklenmedi.

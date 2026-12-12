@@ -11,7 +11,7 @@ export const metadata = {
 
 const descriptions = [
   service.imageAlt,
-  'Tarım arazisinde galvanizli tel örgü',
+  'Bahçe çevresindeki yeşil çim çit ve metal kapı saha fotoğrafı',
   'Fabrika çevresinde panel çit',
   'Beton bahçe duvarı üzerinde panel çit',
   'Panel, direk ve kelepçe bağlantı detayı',

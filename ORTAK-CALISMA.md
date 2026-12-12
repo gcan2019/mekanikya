@@ -4,8 +4,8 @@
 
 - **Aktif ajan:** ChatGPT (çit hizmet kartı saha fotoğrafı)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** Demir Kapı ve Korkuluk Sistemleri — DK-01-TR katalog sayfası ve yerel SEO.
-- **Son devir teslim kaydı:** 2026-12-12 — ChatGPT, DK-01-TR katalog hizmet sayfası.
+- **Aktif görev:** DK serisi örnek tasarım kataloğunu sadeleştir; PDF kartlarını sayfa altına taşı.
+- **Son devir teslim kaydı:** 2026-12-12 — ChatGPT, DK katalog sadeleştirmesi.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -2298,3 +2298,8 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - Yeni hizmet ikinci sırada; /hizmetler/demir-kapi-ve-korkuluk-sistemleri, sitemap ve hizmet JSON-LD listesi eklendi. Kullanıcının dört paragrafı aynen korundu; mevcut Merzifon Google Ads araştırmasından uygun ifadeler ayrı uygulama seçeneklerinde doğal biçimde yer aldı. Verilen SEO başlığı, meta açıklaması ve CAD ALT metni kullanıldı; yeniden anahtar kelime araştırması yapılmadı.
 - DK-01-TR örnek tasarımı: gerçek referans fotoğrafı (Mekanikya tamamlanmış işi olarak sunulmuyor), PDF içinden çıkarılan 3B CAD ve numaralı montaj görselleri, sekiz kalem parça listesi, dört ölçü, model özel WhatsApp teklif bağlantısı ve orijinal PDF. STEP/GLB paylaşılmadığı için interaktif model yok. Teknik katalog uyarıları korundu; ölçüler örnektir ve güvenlik/dayanım doğrulanmalıdır.
 - Yeni model verileri designs.ts dizisine eklenebilir. Sayfaya özel CSS: 1.618 oranı, Fibonacci aralıkları, mobil tek sütun. Diğer hizmet/ürün sayfaları ve bekleyen altın oran PR #5 kapsam dışında. Görseller WebP, orijinal PDF korunmuştur. Yayın öncesi test/derleme, sonrasında canlı kontrol.
+
+### 2026-12-12 — DK katalog sadeleştirmesi
+- Önceki DK-01-TR yayın başarılı (Worker sürümü 358c7563-c7f0-44a8-9e86-b3c0486fb6e). Kullanıcı talebiyle ayrıntılı parça tablosu sayfadan kaldırıldı; PDF ve model veri kaydı değişmedi. Fotoğraf altyazısı model kodu ve adıyla sınırlandı. Örnek tasarım/referans açıklaması katalog girişinde bir kez gösteriliyor.
+- İlk model açık, ileride eklenecek modeller küçük fotoğraf ve başlıkla açılır/kapanır. CAD görselleri, temel özellikler, güvenlik notu ve teklif bağlantıları korunuyor. Sayfa sonunda her model için PDF belge kartı bulunuyor; modeldeki katalog bağlantısı ilgili karta yönlendiriyor. PDF yeni sekmede açılıyor.
+- Tanıtım metni, SEO, hizmet verisi, diğer sayfalar ve bekleyen PR #5 değiştirilmedi. Yayın sonrası mobil ve masaüstü kontrolü gerekli.

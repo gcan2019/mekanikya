@@ -65,7 +65,7 @@ export const industrialServices: IndustrialServiceItem[] = [
   "image": "/images/tel-orgu/saha-fotografi.jpeg",
   "imageAlt": "Panel çit ve yeşil çim çit rulolarının bulunduğu saha fotoğrafı",
   "galleryImages": [
-    "/images/tel-orgu/tarla.webp",
+    "/images/tel-orgu/cim-cit-saha.webp",
     "/images/tel-orgu/fabrika.webp",
     "/images/tel-orgu/duvar.webp",
     "/images/tel-orgu/baglanti.webp"

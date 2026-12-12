@@ -4,8 +4,8 @@
 
 - **Aktif ajan:** ChatGPT (çit hizmet kartı saha fotoğrafı)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** DK serisi örnek tasarım kataloğunu sadeleştir; PDF kartlarını sayfa altına taşı.
-- **Son devir teslim kaydı:** 2026-12-12 — ChatGPT, DK katalog sadeleştirmesi.
+- **Aktif görev:** Demir kapı ve korkuluk hizmetini tel örgü sayfası düzenine dönüştür.
+- **Son devir teslim kaydı:** 2026-12-13 — ChatGPT, demir kapı hizmet galerisi.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -2303,3 +2303,8 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - Önceki DK-01-TR yayın başarılı (Worker sürümü 358c7563-c7f0-44a8-9e86-b3c0486fb6e). Kullanıcı talebiyle ayrıntılı parça tablosu sayfadan kaldırıldı; PDF ve model veri kaydı değişmedi. Fotoğraf altyazısı model kodu ve adıyla sınırlandı. Örnek tasarım/referans açıklaması katalog girişinde bir kez gösteriliyor.
 - İlk model açık, ileride eklenecek modeller küçük fotoğraf ve başlıkla açılır/kapanır. CAD görselleri, temel özellikler, güvenlik notu ve teklif bağlantıları korunuyor. Sayfa sonunda her model için PDF belge kartı bulunuyor; modeldeki katalog bağlantısı ilgili karta yönlendiriyor. PDF yeni sekmede açılıyor.
 - Tanıtım metni, SEO, hizmet verisi, diğer sayfalar ve bekleyen PR #5 değiştirilmedi. Yayın sonrası mobil ve masaüstü kontrolü gerekli.
+
+### 2026-12-13 — Demir kapı hizmet galerisi
+- Önceki DK katalog yayını başarılı (Worker sürümü 7081d170-72ac-47ef-8e2d-c99bbe87457f). Kullanıcı talebiyle ayrı model bölümleri, açılır kartlar, özellik tabloları, görünür model kodları (PDF belgeleri hariç), fotoğraf açıklamaları ve uygulama seçenekleri listesi kaldırıldı. Dört tanıtım paragrafı, metadata, Service JSON-LD, canonical, sitemap ve genel WhatsApp teklif mesajı aynen korundu.
+- İki uygulama fotoğrafı tek galeride, ayrı açıklama olmaksızın gösteriliyor; genel referans notu tamamlanmış iş iddiasını önlüyor. Yeni fotoğraf ve PDF orijinal halleriyle eklendi, önceki CAD dosyaları arşivde. Fotoğraf ve PDF listeleri gallery-data.ts içinde bağımsız genişletilebilir.
+- DK-01-TR PDF korunuyor. Kullanıcıdan gelen 13 sayfalık ikinci PDF mevcut DK-02-TR koduyla teknik belgeler alanına eklendi. Çizimlerdeki DRAFT ONLY — NOT FOR FABRICATION uyarısı nedeniyle belge kartında taslak/imalata onaylı değil uyarısı var; PDF değiştirilmedi. Başka hizmet ve ürün sayfaları veya bekleyen PR #5 değiştirilmedi.

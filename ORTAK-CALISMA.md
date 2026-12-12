@@ -4,7 +4,7 @@
 
 - **Aktif ajan:** ChatGPT (altın oran tasarım standardı; inceleme dalı)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** Aşama 03 — Ürün kartları ve ortak sayfalarda altın oran / Fibonacci düzeni.
+- **Aktif görev:** Genel sayfa tasarımında altın oran / Fibonacci düzeni; ürün kartı standardizasyonu kapsam dışı.
 - **Son devir teslim kaydı:** 2026-12-12 — ChatGPT, altın oran tasarım standardı.
 
 ## Çok Ajanlı Çalışma Esasları
@@ -2285,9 +2285,9 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - Diğer dokuz hizmet, ana sayfa ve ürün verileri değiştirilmedi. Yayın işlemi test ve derleme başarılı olursa yürütülür; canlı doğrulama ayrıca yapılmalıdır.
 
 
-### 2026-12-12 — ChatGPT: Aşama 03 — Altın oran tasarım standardı
+### 2026-12-12 — ChatGPT: Altın oran tasarım standardı (ürün kartları hariç)
 - Kamelya hizmetini pasife alan önceki yayın başarıyla tamamlandı; Worker sürümü aea16801-47a2-4a15-9a20-a913f6187399.
-- Mevcut φ=1.618 ve Fibonacci değişkenleri kullanılarak ürün kartlarının görsel oranı, boşlukları, başlıkları ve alt teklif bağlantıları standartlaştırıldı; görsel kaynak notları korunarak okunabilir hale getirildi. Ürün görselleri kesilmeden contain ile gösteriliyor.
+- Kullanıcı son talimatıyla ürün kartlarının standartlaştırılmasını iptal etti. Ürün ve kategori kartları, katalog sütunları, görselleri ve teklif bağlantılarının mevcut CSS kuralları korunmuştur. Yalnız genel sayfa tasarımı için yeni altın oran kuralları bırakıldı.
 - Ürün detayları ve kurumsal sayfada uygun geniş ekranlarda 1.618:1 sütun oranı; ana sayfada eşit öncelikli iki faaliyet alanı korundu, görsel çerçeve oranları φ² (geniş ekran) ve φ (mobil) olarak düzenlendi. Hizmet galerilerinde mevcut kompozisyon korunarak φ görsel oranı ve Fibonacci aralıkları kullanıldı.
 - Mevcut içerik genişliği, renkler, bütün açıklama metinleri, fiyatlar, ürün/hizmet verileri ve yönetim paneli korunmuştur. Mobilde tek sütun ve okunabilirlik altın orandan önceliklidir.
 - Değişen dosyalar: app/globals.css, ORTAK-CALISMA.md. İnceleme dalı: chatgpt/golden-ratio-design. Derleme ve görsel QA bekliyor; canlıya alınmadı.

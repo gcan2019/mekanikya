@@ -10,6 +10,7 @@ export const metadata = {
 };
 
 const descriptions = [
+  service.imageAlt,
   'Tarım arazisinde galvanizli tel örgü',
   'Fabrika çevresinde panel çit',
   'Beton bahçe duvarı üzerinde panel çit',
@@ -17,5 +18,5 @@ const descriptions = [
 ];
 
 export default function FencePage() {
-  return <IndustrialServiceDetail service={service} imageAlts={descriptions} galleryOnly />;
+  return <IndustrialServiceDetail service={service} imageAlts={descriptions} />;
 }

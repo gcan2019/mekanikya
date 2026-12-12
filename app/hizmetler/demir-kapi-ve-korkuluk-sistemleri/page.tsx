@@ -35,7 +35,7 @@ function DesignCatalog({ design }: { design: DoorDesign }) {
       <div className={styles.visuals}>
         <figure className={styles.figure}>
           <img className={styles.application} src={design.assets + '/uygulama.webp'} alt={design.applicationAlt} loading="lazy" />
-          <figcaption>Gerçek uygulama referans fotoğrafı · DK-01-TR modelinin tamamlanmış müşteri projesi olarak sunulmamaktadır.</figcaption>
+          <figcaption>Gerçek uygulama referans fotoğrafı · {design.code} modelinin tamamlanmış müşteri projesi olarak sunulmamaktadır.</figcaption>
         </figure>
         <figure className={styles.figure}>
           <img className={styles.cad} src={design.assets + '/cad-detay.webp'} alt={design.cadAlt} loading="lazy" />

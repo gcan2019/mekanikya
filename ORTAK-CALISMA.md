@@ -4,8 +4,8 @@
 
 - **Aktif ajan:** ChatGPT (çit hizmet kartı saha fotoğrafı)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** Kullanıcı talebiyle gerçek saha fotoğrafını hizmet kartında ve detay galerisinde göster.
-- **Son devir teslim kaydı:** 2026-12-12 — ChatGPT, çit detay galerisinde gerçek saha fotoğrafı.
+- **Aktif görev:** Demir Kapı ve Korkuluk Sistemleri — DK-01-TR katalog sayfası ve yerel SEO.
+- **Son devir teslim kaydı:** 2026-12-12 — ChatGPT, DK-01-TR katalog hizmet sayfası.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -2293,3 +2293,8 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 
 ### 2026-12-12 — Çit galerisinde ikinci gerçek saha fotoğrafı
 - Kullanıcı isteğiyle tarla galvanizli tel örgü temsili görseli yerine gönderilen yeşil çim çit ve metal kapı fotoğrafı eklendi. Yeni fotoğraf 1400×1049 WebP olarak optimize edildi, kadraj değiştirilmedi. Ana saha fotoğrafı, kalan üç galeri görseli, metinler ve düzen korundu. Eski tarla görseli dosya arşivinde saklandı.
+
+### 2026-12-12 — Demir Kapı ve Korkuluk Sistemleri (DK-01-TR)
+- Yeni hizmet ikinci sırada; /hizmetler/demir-kapi-ve-korkuluk-sistemleri, sitemap ve hizmet JSON-LD listesi eklendi. Kullanıcının dört paragrafı aynen korundu; mevcut Merzifon Google Ads araştırmasından uygun ifadeler ayrı uygulama seçeneklerinde doğal biçimde yer aldı. Verilen SEO başlığı, meta açıklaması ve CAD ALT metni kullanıldı; yeniden anahtar kelime araştırması yapılmadı.
+- DK-01-TR örnek tasarımı: gerçek referans fotoğrafı (Mekanikya tamamlanmış işi olarak sunulmuyor), PDF içinden çıkarılan 3B CAD ve numaralı montaj görselleri, sekiz kalem parça listesi, dört ölçü, model özel WhatsApp teklif bağlantısı ve orijinal PDF. STEP/GLB paylaşılmadığı için interaktif model yok. Teknik katalog uyarıları korundu; ölçüler örnektir ve güvenlik/dayanım doğrulanmalıdır.
+- Yeni model verileri designs.ts dizisine eklenebilir. Sayfaya özel CSS: 1.618 oranı, Fibonacci aralıkları, mobil tek sütun. Diğer hizmet/ürün sayfaları ve bekleyen altın oran PR #5 kapsam dışında. Görseller WebP, orijinal PDF korunmuştur. Yayın öncesi test/derleme, sonrasında canlı kontrol.

@@ -2290,3 +2290,6 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 
 ### 2026-12-12 — Çit detay galerisinde gerçek saha fotoğrafı
 - Önceki fotoğraf yayını başarılı (Worker sürümü 50cd1db8-362c-40eb-81d0-6eb36cb4e3b9). Kullanıcı yeni saha fotoğrafının detay sayfasında da yer almasını istedi. Fotoğraf ilk ve büyük galeri görseli olarak geri eklendi; diğer dört görsel ve metinler korundu. Eski konut görseli geri eklenmedi.
+
+### 2026-12-12 — Çit galerisinde ikinci gerçek saha fotoğrafı
+- Kullanıcı isteğiyle tarla galvanizli tel örgü temsili görseli yerine gönderilen yeşil çim çit ve metal kapı fotoğrafı eklendi. Yeni fotoğraf 1400×1049 WebP olarak optimize edildi, kadraj değiştirilmedi. Ana saha fotoğrafı, kalan üç galeri görseli, metinler ve düzen korundu. Eski tarla görseli dosya arşivinde saklandı.

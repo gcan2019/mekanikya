@@ -62,8 +62,8 @@ export const industrialServices: IndustrialServiceItem[] = [
   "metaTitle": "Merzifon Tel Örgü ve Panel Çit Montajı | Mekanikya",
   "metaDescription": "Merzifon ve Amasya’da bahçe çiti, galvaniz panel çit ve tel örgü montajı için keşif, direk seçimi ve uygulama planlaması. Çevre çitiniz için fiyat teklifi alın.",
   "cardSummary": "Bahçe, tarım arazisi ve işletmeler için tel örgü ve panel çit çözümleri.",
-  "image": "/images/tel-orgu/konut.webp",
-  "imageAlt": "Modern konut bahçesinde antrasit panel çit",
+  "image": "/images/tel-orgu/saha-fotografi.jpeg",
+  "imageAlt": "Panel çit ve yeşil çim çit rulolarının bulunduğu saha fotoğrafı",
   "galleryImages": [
     "/images/tel-orgu/tarla.webp",
     "/images/tel-orgu/fabrika.webp",

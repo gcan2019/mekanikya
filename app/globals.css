@@ -598,3 +598,6 @@ p.lead {
   .home-business-body { padding: 18px; }
   .home-business-link { width: 100%; white-space: normal; }
 }
+
+/* Fence detail: four retained gallery photographs, independent of the service card cover. */
+.service-detail-gallery-four { grid-template-columns: repeat(2,minmax(0,1fr)); }

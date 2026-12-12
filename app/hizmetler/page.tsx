@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 
 const showcaseOrder = [
   'tel-orgu-ve-panel-cit-sistemleri',
+  'demir-kapi-ve-korkuluk-sistemleri',
   'imalat-montaj',
   'bakim-onarim',
   'metal-dograma',

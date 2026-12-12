@@ -17,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/metal-sekillendirme-makineleri',
     '/hizmetler',
     '/hizmetler/tel-orgu-ve-panel-cit-sistemleri',
+    '/hizmetler/demir-kapi-ve-korkuluk-sistemleri',
     '/hizmetler/sundurma-ve-celik-cati-garaj-sistemleri',
     '/hizmetler/makine-restorasyonu',
     '/hizmetler/tersine-muhendislik-ve-teknik-cizim',

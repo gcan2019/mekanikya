@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** ChatGPT (kamelya hizmetini pasife alma)
+- **Aktif ajan:** ChatGPT (çit hizmet kartı saha fotoğrafı)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** Kullanıcı talebiyle kamelya ve bahçe mobilyaları hizmetini pasife alma.
-- **Son devir teslim kaydı:** 2026-12-12 — ChatGPT, kamelya hizmeti pasife alma.
+- **Aktif görev:** Tel örgü hizmet kartına kullanıcı fotoğrafını ekle; detaydan eski kapak fotoğrafını çıkar.
+- **Son devir teslim kaydı:** 2026-12-12 — ChatGPT, çit hizmet kartı fotoğrafı.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -2283,3 +2283,7 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - Kullanıcı talebiyle kamelya, metal piknik masası ve bahçe mobilyaları kartı vitrin ve yapılandırılmış hizmet verisinden, rota sitemap'ten çıkarıldı. Doğrudan rota mevcut pasif hizmetler gibi notFound() ve noindex/nofollow kullanır.
 - Hizmetin veri kaydı, fotoğrafları, CAD referansları ve CSS dosyası korunmuştur; önceki sayfa uygulaması Git geçmişinde 9c5de82041e30c07dd89f85e6d44d66103180589 sürümünden geri alınabilir.
 - Diğer dokuz hizmet, ana sayfa ve ürün verileri değiştirilmedi. Yayın işlemi test ve derleme başarılı olursa yürütülür; canlı doğrulama ayrıca yapılmalıdır.
+
+### 2026-12-12 — Çit hizmet kartı fotoğrafı
+- Kullanıcının gönderdiği 1600×900 JPEG fotoğrafı hizmet kartı kapağı olarak eklendi. Eski konut fotoğrafı kart ve detay galerisinden çıkarıldı (dosya arşivde korunuyor). Yeni kapak detay galerisinde gösterilmiyor; mevcut dört görsel 2×2 yerleşimde korunuyor. Açıklama metinleri ve diğer hizmetler değiştirilmedi.
+- Altın oran değişiklik paketi PR #5 ayrı inceleme dalında, bu yayın kapsamı dışında.

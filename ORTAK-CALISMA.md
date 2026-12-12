@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** ChatGPT (kamelya hizmetini pasife alma)
+- **Aktif ajan:** ChatGPT (altın oran tasarım standardı; inceleme dalı)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** Kullanıcı talebiyle kamelya ve bahçe mobilyaları hizmetini pasife alma.
-- **Son devir teslim kaydı:** 2026-12-12 — ChatGPT, kamelya hizmeti pasife alma.
+- **Aktif görev:** Genel sayfa tasarımında altın oran / Fibonacci düzeni; ürün kartı standardizasyonu kapsam dışı.
+- **Son devir teslim kaydı:** 2026-12-12 — ChatGPT, altın oran tasarım standardı.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -2283,3 +2283,11 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - Kullanıcı talebiyle kamelya, metal piknik masası ve bahçe mobilyaları kartı vitrin ve yapılandırılmış hizmet verisinden, rota sitemap'ten çıkarıldı. Doğrudan rota mevcut pasif hizmetler gibi notFound() ve noindex/nofollow kullanır.
 - Hizmetin veri kaydı, fotoğrafları, CAD referansları ve CSS dosyası korunmuştur; önceki sayfa uygulaması Git geçmişinde 9c5de82041e30c07dd89f85e6d44d66103180589 sürümünden geri alınabilir.
 - Diğer dokuz hizmet, ana sayfa ve ürün verileri değiştirilmedi. Yayın işlemi test ve derleme başarılı olursa yürütülür; canlı doğrulama ayrıca yapılmalıdır.
+
+
+### 2026-12-12 — ChatGPT: Altın oran tasarım standardı (ürün kartları hariç)
+- Kamelya hizmetini pasife alan önceki yayın başarıyla tamamlandı; Worker sürümü aea16801-47a2-4a15-9a20-a913f6187399.
+- Kullanıcı son talimatıyla ürün kartlarının standartlaştırılmasını iptal etti. Ürün ve kategori kartları, katalog sütunları, görselleri ve teklif bağlantılarının mevcut CSS kuralları korunmuştur. Yalnız genel sayfa tasarımı için yeni altın oran kuralları bırakıldı.
+- Ürün detayları ve kurumsal sayfada uygun geniş ekranlarda 1.618:1 sütun oranı; ana sayfada eşit öncelikli iki faaliyet alanı korundu, görsel çerçeve oranları φ² (geniş ekran) ve φ (mobil) olarak düzenlendi. Hizmet galerilerinde mevcut kompozisyon korunarak φ görsel oranı ve Fibonacci aralıkları kullanıldı.
+- Mevcut içerik genişliği, renkler, bütün açıklama metinleri, fiyatlar, ürün/hizmet verileri ve yönetim paneli korunmuştur. Mobilde tek sütun ve okunabilirlik altın orandan önceliklidir.
+- Değişen dosyalar: app/globals.css, ORTAK-CALISMA.md. İnceleme dalı: chatgpt/golden-ratio-design. Derleme ve görsel QA bekliyor; canlıya alınmadı.

@@ -598,3 +598,63 @@ p.lead {
   .home-business-body { padding: 18px; }
   .home-business-link { width: 100%; white-space: normal; }
 }
+
+/* MEKANİKYA — Golden ratio design system, public-facing pages.
+   Phi governs image proportions and asymmetric layouts; equal-priority cards stay equal.
+   Fibonacci tokens control spacing without changing the established .wrap width. */
+:root {
+  --phi-square: 2.618;
+  --golden-heading: 42px;
+  --golden-card-heading: 21px;
+}
+
+.home-business-hero { padding-block: var(--fib-34) var(--fib-55); }
+.home-business-intro { margin-bottom: var(--fib-34); }
+.home-business-intro h1 { font-size: clamp(32px, 3.6vw, 52px) !important; }
+.home-business-grid { gap: var(--fib-21); }
+.home-business-visual { height: auto; aspect-ratio: var(--phi-square) / 1; }
+.home-business-body { padding: var(--fib-21) var(--fib-34) var(--fib-34); }
+.home-business-region { margin-bottom: var(--fib-8); }
+.home-business-body h2 { margin-bottom: var(--fib-13); }
+.home-business-body > p:not(.home-business-region) { margin-bottom: var(--fib-21); }
+
+.service-detail-wrap { padding-block: var(--fib-34) var(--fib-55); }
+.service-detail-layout h1 { margin: var(--fib-13) 0 var(--fib-21); }
+.service-detail-copy p { margin-bottom: var(--fib-13); }
+.service-detail-gallery { gap: var(--fib-13); margin: var(--fib-34) 0; }
+.service-detail-photo { aspect-ratio: var(--phi) / 1; }
+.service-detail-gallery-five .service-detail-photo:first-child { aspect-ratio: auto; }
+.service-detail-actions { gap: var(--fib-13); margin-top: var(--fib-34); padding: var(--fib-21); }
+.section .services-photo-grid { gap: var(--fib-34) var(--fib-21); }
+.services-photo-grid .service-photo-frame { aspect-ratio: var(--phi) / 1; margin-bottom: var(--fib-13); }
+.services-photo-grid .service-photo-title { font-size: var(--golden-card-heading) !important; line-height: 1.35 !important; }
+.services-photo-grid .service-photo-link { margin-top: auto; }
+
+@media (min-width: 1051px) {
+  .manufacturer-product:not(.manufacturer-product-no-image) { grid-template-columns: minmax(0,1.618fr) minmax(0,1fr); gap: var(--fib-34); }
+  .corporate-story:not(.corporate-story-no-image) { grid-template-columns: minmax(0,1.618fr) minmax(0,1fr); gap: var(--fib-34); }
+}
+.manufacturer-product-copy { min-width: 0; }
+.manufacturer-product-copy h1 { font-size: clamp(32px, 3vw, 42px) !important; overflow-wrap: break-word; }
+.manufacturer-product-copy > p:not(.overline) { line-height: 1.618; }
+.manufacturer-product .catalog-photo img { aspect-ratio: var(--phi) / 1; object-fit: contain; }
+@media (max-width: 1050px) {
+  .manufacturer-product:not(.manufacturer-product-no-image) { grid-template-columns: minmax(0,1fr); gap: var(--fib-34); }
+}
+@media (max-width: 720px) {
+  .home-business-hero { padding-block: var(--fib-21) var(--fib-34); }
+  .home-business-intro { margin-bottom: var(--fib-21); }
+  .home-business-intro h1 { font-size: clamp(30px, 7.6vw, 42px) !important; }
+  .home-business-visual { height: auto; aspect-ratio: var(--phi) / 1; }
+  .home-business-body { padding: var(--fib-21); }
+  .service-detail-wrap { padding-block: var(--fib-21) var(--fib-55); }
+  .service-detail-gallery { margin-block: var(--fib-21); }
+  .service-detail-actions { padding: var(--fib-13); }
+}
+@media (max-width: 640px) {
+  .service-detail-gallery-five .service-detail-photo:first-child { aspect-ratio: var(--phi) / 1; }
+  .manufacturer-product-copy h1 { font-size: clamp(28px, 7.5vw, 40px) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-whatsapp, .whatsapp-pulse, .cta-pulse { animation: none; }
+}

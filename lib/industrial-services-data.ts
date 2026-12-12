@@ -1,5 +1,6 @@
 export type IndustrialServiceSlug =
   | 'tel-orgu-ve-panel-cit-sistemleri'
+  | 'demir-kapi-ve-korkuluk-sistemleri'
   | 'kamelya-ve-metal-bahce-mobilyalari'
   | 'sundurma-ve-celik-cati-garaj-sistemleri'
   | 'imalat-montaj'
@@ -55,6 +56,34 @@ export const industrialServicesOverview = {
 };
 
 export const industrialServices: IndustrialServiceItem[] = [
+  {
+    "slug": "demir-kapi-ve-korkuluk-sistemleri",
+    "href": "/hizmetler/demir-kapi-ve-korkuluk-sistemleri",
+    "title": "Demir Kapı ve Korkuluk Sistemleri",
+    "metaTitle": "Demir Kapı ve Korkuluk İmalatı ve Montajı | Merzifon – Mekanikya",
+    "metaDescription": "Merzifon, Amasya ve çevresinde ölçüye özel demir bahçe kapısı, sürgülü ve otomatik kapı, ferforje ve korkuluk tasarımı, imalatı ve montajı. Mekanikya'dan teklif alın.",
+    "cardSummary": "Ölçüye özel demir bahçe kapısı, sürgülü kapı ve korkuluk sistemleri için tasarım, imalat ve montaj.",
+    "image": "/images/demir-kapi/dk-01-tr/uygulama.webp",
+    "imageAlt": "Modern yatay profilli antrasit sürgülü demir bahçe kapısı, uygulama referansı",
+    "paragraphs": [
+      "Mekanikya Endüstriyel olarak konutlar, bahçeler, iş yerleri ve sanayi tesisleri için müşteriye özel demir kapı ve korkuluk çözümleri geliştiriyoruz.",
+      "Kullanım amacınıza, estetik beklentilerinize ve bütçenize uygun tasarımlar hazırlıyor, gerektiğinde yerinde keşif ve ölçülendirme yapıyoruz. Üç boyutlu tasarım altyapımız sayesinde önerilen çözümü imalat öncesinde değerlendirme imkânı sunuyoruz.",
+      "Manuel ve otomatik bahçe kapıları, balkon ve pencere korkulukları, fabrika ve depo kapıları gibi uygulamalarda malzeme tedarikinden imalat ve montaj organizasyonuna kadar tüm süreci tek elden yürütüyoruz. Otomasyon gerektiren uygulamaları ilgili uzmanlarla birlikte projelendiriyoruz.",
+      "Merzifon, Amasya ve çevresindeki demir kapı ve korkuluk ihtiyaçlarınız için bizimle iletişime geçebilirsiniz."
+    ],
+    "listTitle": "Uygulama seçenekleri",
+    "items": [
+      "Sürgülü ve çift kanatlı metal bahçe kapıları",
+      "Manuel ve otomatik bahçe kapıları",
+      "Ferforje kapı, depo ve fabrika kapıları",
+      "Demir balkon ve pencere korkulukları",
+      "Ferforje korkuluk, duvar üstü korkuluk ve küpeşte"
+    ],
+    "ctaTitle": "Projeniz için teklif alın.",
+    "ctaText": "Konumunuzu, yaklaşık geçiş genişliğini, yüksekliği ve varsa örnek fotoğrafları paylaşın.",
+    "ctaButton": "Fiyat Teklifi Al",
+    "whatsappMessage": "Merhaba, demir kapı ve korkuluk sistemleri için fiyat teklifi almak istiyorum.\nUygulama türü:\nKonum (il/ilçe):\nYaklaşık ölçüler:\nManuel/otomatik (kapı ise):\nVarsa örnek fotoğraf:"
+  },
 {
   "slug": "tel-orgu-ve-panel-cit-sistemleri",
   "href": "/hizmetler/tel-orgu-ve-panel-cit-sistemleri",

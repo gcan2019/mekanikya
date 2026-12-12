@@ -1,54 +1,8 @@
-/* Scoped to the door and railing catalog. */
-.scope { margin: 34px 0; }
-.scope h2, .catalog > h2, .finalQuote h2 { font-size: clamp(24px, 2.6vw, 34px) !important; line-height: 1.2 !important; letter-spacing: -.7px; margin: 0 0 13px; }
-.scope ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 34px; list-style: disc; padding-left: 20px; color: #374151; }
-.catalog { margin: 34px 0; }
-.catalog > p { color: #526977; margin: 0 0 21px; }
-.model { border: 1px solid #dce5ec; margin: 21px 0; min-width: 0; }
-.modelSummary { display: flex; align-items: center; gap: 21px; padding: 21px; list-style: none; cursor: pointer; }
-.modelSummary::-webkit-details-marker { display: none; }
-.modelSummary:focus-visible { outline: 2px solid #214e73; outline-offset: -2px; }
-.modelThumb { width: 120px; aspect-ratio: 1.618 / 1; object-fit: cover; flex-shrink: 0; }
-.modelHeader { flex: 1; min-width: 0; }
-.modelHeader > p:first-child { margin: 0 0 8px; }
-.modelHeader h3 { font-size: clamp(22px, 2.6vw, 34px) !important; line-height: 1.2 !important; letter-spacing: -.7px; margin: 0 0 8px; }
-.modelHeader p:last-child { margin: 0; color: #526977; font-size: 14px; }
-.expandIcon { flex-shrink: 0; color: #214e73; }
-.modelDetails[open] .expandIcon { transform: rotate(180deg); }
-.modelDetails[open] .modelThumb { display: none; }
-.modelDetails[open] .modelSummary { border-bottom: 1px solid #dce5ec; }
-.modelBody { padding: 21px; }
-.visuals { display: grid; grid-template-columns: minmax(0,1.618fr) minmax(0,1fr); align-items: start; gap: 21px; }
-.figure { margin: 0; min-width: 0; border: 1px solid #dce5ec; background: #fff; }
-.figure img { width: 100%; display: block; height: auto; object-fit: contain; }
-.application { aspect-ratio: 1.618 / 1; object-fit: contain !important; background: #f4f7f9; }
-.cad { aspect-ratio: 1.618 / 1; }
-.assembly { aspect-ratio: auto; }
-.figure figcaption { color: #526977; font-size: 13px; line-height: 1.6; padding: 13px; border-top: 1px solid #dce5ec; }
-.specGrid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.618fr); gap: 21px; align-items: start; margin: 34px 0; }
-.modelBody h3 { font-size: clamp(20px, 2vw, 26px) !important; line-height: 1.35 !important; margin: 0 0 13px; letter-spacing: -.4px; }
-.dimensions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin: 0 0 21px; }
-.dimensions div { background: #f0f5f7; border-left: 2px solid #214e73; padding: 13px; min-width: 0; }
-.dimensions dt { font-size: 12px; color: #526977; }
-.dimensions dd { margin: 4px 0 0; font-size: clamp(16px,1.6vw,23px); font-weight: 700; line-height: 1.3; color: #214e73; overflow-wrap: anywhere; }
-.features { list-style: disc; padding-left: 20px; margin: 0; color: #374151; }
-.features li { margin: 6px 0; }
-.note { background: #f4f7f9; border-left: 3px solid var(--primary); padding: 13px 21px; color: #374151; line-height: 1.7; }
-.actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 21px; }
-.actions a { display: inline-flex; align-items: center; gap: 8px; white-space: normal; justify-content: center; text-align: center; }
-.actions svg { flex-shrink: 0; }
-.finalQuote { margin-top: 34px; }
-@media(max-width: 900px) {
-  .visuals, .specGrid { grid-template-columns: minmax(0,1fr); }
-}
-@media(max-width: 640px) {
-  .scope ul { grid-template-columns: minmax(0,1fr); }
-  .modelSummary, .modelBody { padding: 13px; }
-  .modelSummary { gap: 13px; }
-  .modelThumb { width: 72px; }
-  .modelHeader > p:first-child { font-size: 11px; }
-  .actions a { width: 100%; }
-  .dimensions div { padding: 8px; }
+/* Only this service page: shared gallery layout with two balanced columns. */
+.gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.gallery > div > img { object-fit: contain; }
+@media (max-width: 480px) {
+  .gallery { grid-template-columns: minmax(0,1fr); }
 }
 
 /* Technical-document tiles: reference-inspired, scoped to this catalog. */
@@ -66,3 +20,5 @@
   .documentGrid { grid-template-columns: minmax(0,1fr); }
   .documentCard { min-height: 190px; }
 }
+
+.draft { font-size: 12px; line-height: 1.4; color: #80521a; }

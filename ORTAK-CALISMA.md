@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** Antigravity (çalışıyor)
+- **Aktif ajan:** Antigravity (beklemede)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** Onaylanan birleştirilmiş sürümün (`90119ff` + GA4/SEO/Sitemap/sürüm koruma) GitHub `main` dalına commit/push edilmesi, GitHub otomatik Cloudflare yayınının takip edilmesi ve canlı doğrulama. Not: `DK-06` merdiven korkuluğu ve küpeşte kataloğu mevcut repoda bulunmamaktadır (eksik olarak raporlanacak).
-- **Son devir teslim kaydı:** 2026-12-13 — Antigravity, `origin/main` (`90119ff`) + GA4/SEO/Sitemap birleşimi ve yerel QA.
+- **Aktif görev:** `MEKANIKYA_HE01_TR_Entegrasyon_Hazir_REV01.zip` paketi yerel ana çalışma klasörüne entegre edildi ve doğrulandı; kullanıcı iki referans görselin kullanımına onay verdi (`"görselleri kullanabilirsin"`). Commit/push ve yayın için onay bekleniyor.
+- **Son devir teslim kaydı:** 2026-12-13 — Antigravity, `origin/main` (`67a27c8`) senkronizasyonu ve `HE-01-TR` (Hayvancılık Ekipmanları) yerel entegrasyonu + QA.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -2368,3 +2368,85 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 
 ### 2026-12-13 — DK-07-TR pencere korkuluk sistemi
 - Kullanıcı tarafından gönderilen pencere korkuluğu fotoğrafı ve iki sayfalık MEKANIKYA_DK07_TR_Urun_Katalogu.pdf orijinal baytlarıyla eklendi; iki Git blob özeti yüklenen dosyalarla eşleşti. Fotoğraf uygulama referansı olarak, DK-07-TR (Modern Dikey Profilli Pencere Korkuluk Sistemi) etiketiyle gösterilir. Üçüncü taraf fotoğrafın kullanım izni bağımsız doğrulanmadı. PDF imalat onayı içermediği için taslak uyarısı korunur. Sekiz fotoğraf, yedi PDF kartı. SEO, çözümler listesi, tanıtım, WhatsApp ve Analytics altyapısı değişmedi. Otomatik main yayını; manuel deploy veya Analytics testi yapılmaz. Yerel Antigravity kopyası bir sonraki görevde origin/main ile senkronize edilmelidir.
+
+---
+
+## Görev teslim kaydı — 2026-12-13 (Antigravity: GitHub `main` Commit/Push ve Otomatik Yayın Kontrolü)
+
+- **Tarih:** 2026-12-13
+- **Çalışan ajan:** Antigravity
+- **Görev:** `origin/main` (`90119ff`) + GA4/SEO/Sitemap birleştirilmiş sürümünün son kontrolleri, `DK-06` kontrolü, 14 dosyanın GitHub `main` dalına commit/push edilmesi ve GitHub otomatik Cloudflare Workers yayınının takibi.
+- **Tamamlananlar:**
+  - `git fetch origin` ve `node scripts/check-origin-main.mjs` ile birleştirme öncesi `HEAD === origin/main` (`90119ff1adb2caa4a3458e019b78c5cafea9e282`) doğrulandı.
+  - `DK-06` merdiven korkuluğu ve küpeşte kataloğunun ne yerel çalışma alanında ne de `origin/main` içerisinde bulunmadığı teyit edildi.
+  - `AGENTS.md` ve `ORTAK-CALISMA.md` içine "GitHub `main` dalı tek ana yayın kaynağıdır" kuralı eklendi.
+  - D1 veritabanına ve bağlantı yapılandırmasına dokunulmadı; geçici dosyalar, yedekler, `.env*`, `dist/`, `output/`, `cad/` ve `tsconfig.tsbuildinfo` commit kapsamı dışında tutuldu.
+  - Onaylanan 14 dosya commit (`03da18733fcb69a6cc6e3fb98781536d13a5d5f7`) ve `git push origin main` ile GitHub'a gönderildi.
+  - GitHub push sonrasında Cloudflare Workers Builds (`ofirma-site`, `script_tag: ef7fc2ed2f4e44849ebd44a39f3ef568`) incelendi; `auto_build_enabled: false` olduğu ve son push'un otomatik Cloudflare derlemesi tetiklemediği tespit edildi (talimat gereği manuel `wrangler deploy` veya ayar değişikliği yapılmadı).
+- **Değiştirilen dosyalar:** `AGENTS.md`, `ORTAK-CALISMA.md`, `package.json`, `app/layout.tsx`, `app/quote-form.tsx`, `components/product-inquiry.tsx`, `lib/industrial-services-data.ts`, `app/hizmetler/page.tsx`, `app/hizmetler/demir-kapi-ve-korkuluk-sistemleri/page.tsx`, `app/hizmetler/metal-dograma/page.tsx`, `app/sitemap.ts` (ayrıca teslim sonrası çalışma kütüğü güncellemesi yalnızca yerel `ORTAK-CALISMA.md` üzerinde bırakıldı)
+- **Oluşturulan yeni dosyalar:** `components/conversion-tracker.tsx`, `docs/seo-takip/demir-kapi-ve-korkuluk-sistemleri.md`, `scripts/check-origin-main.mjs`
+- **Doğrulama / build sonucu:**
+  - `tsc --noEmit`: 0 hata.
+  - `vinext build`: Başarılı (çıkış kodu 0).
+  - Canlı kontrol (`https://mekanikya.com.tr`): Domain `ofirma-site` Worker'ına yönleniyor; ancak otomatik build kapalı olduğu için canlıda hâlâ önceki `249c21d6-c945-4996-bf93-967e4e8e55fa` sürümü çalışıyor (`sitemap.xml` 38 URL, eski `Demir Kapı` başlığı).
+- **Açık kalan işler:**
+  - Cloudflare Workers Builds üzerinde `ofirma-site` için **Automatic builds (`auto_build_enabled`)** özelliğinin etkinleştirilmesi (veya kullanıcı onayıyla mevcut `03da187` sürümü için Cloudflare build/manuel deploy çalıştırılması) ve yeni sürüm canlıya çıktığında canlı doğrulamanın (ana sayfa, ürünler, hizmetler, 6 fotoğraf, 5 PDF, mobil, sitemap, SEO, GA4 olayları) yapılması.
+  - `DK-06` merdiven korkuluğu ve küpeşte kataloğunun hazırlanıp projeye eklenmesi.
+  - D1 runtime binding (`globalThis.env` / `vite.config.ts`) ve stale D1 içeriği (`2026-09-27`) kararının ayrı görevde ele alınması.
+- **Yayınlama durumu:** Yayınlanmadı — GitHub push sonrası `auto_build_enabled: false` nedeniyle otomatik Cloudflare yayını tetiklenmedi; talimat gereği manuel deploy yapılmadı. Canlıda son sürüm: `249c21d6-c945-4996-bf93-967e4e8e55fa`.
+- **Commit / push durumu:** Yapıldı — `03da18733fcb69a6cc6e3fb98781536d13a5d5f7` (`HEAD === origin/main`). Post-görev `ORTAK-CALISMA.md` teslim kaydı yerelde commit edilmeden bırakıldı.
+- **Diğer ajana notlar:** Vercel (`vercel[bot]`) GitHub push'a otomatik önizleme/üretim derlemesi üretiyor ancak `mekanikya.com.tr` DNS/Worker route üzerinden Cloudflare Worker `ofirma-site`'a bağlıdır (`scripts/check-origin-main.mjs` aktif). Cloudflare'da otomatik yayın için `Build settings -> Automatic builds` açılmalıdır.
+
+---
+
+## Görev teslim kaydı — 2026-12-13 (Antigravity: Cloudflare Automatic Builds + `03da187` Canlı Yayını)
+
+- **Tarih:** 2026-12-13
+- **Çalışan ajan:** Antigravity
+- **Görev:** Cloudflare Workers Builds üzerinde `ofirma-site` için Automatic Builds (`main`) özelliğinin etkinleştirilmesi, `03da18733fcb69a6cc6e3fb98781536d13a5d5f7` sürümünün Cloudflare Workers Builds üzerinden canlıya alınması ve canlı içerik/varlık/sitemap/entegrasyon doğrulaması.
+- **Tamamlananlar:**
+  - `ofirma-site` (`script_tag: ef7fc2ed2f4e44849ebd44a39f3ef568`, `gcan2019/mekanikya`, `main`) üzerinde `auto_build_enabled: true` etkinleştirildi ve GET ile doğrulandı (`build_command: "npm test && npm run build"`, `deploy_command: "npx wrangler deploy --config dist/server/wrangler.json"`, `NODE_VERSION: "22"`).
+  - Mevcut commit için otomatik build başlamadığından GitHub kaynaklı Workers Build tetiklendi: Build ID **`aa826768-1e1c-45bb-a63e-3fd2bd69fdfe`** (`build_outcome: "success"`).
+  - Canlı Worker sürümü **`f4c5aa42-f9cd-4215-bc8a-1d61e89b1c6d`** olarak %100 trafiğe alındı; `env.DB (ofirma-db)`, `env.MEDIA (ofirma-media)`, `env.ADMIN_EMAIL` ve `*mekanikya.com.tr/*` route korundu.
+  - Canlı HTTP/içerik doğrulaması: ana sayfa iki faaliyet kartı (`200`) + 2 GSC etiketi, `15` aktif ürün, `10` vitrin hizmet kartı + `12` aktif hizmet (`200`), pasif Kamelya (`404`), `metal-dograma` (`200`), `demir-kapi-ve-korkuluk-sistemleri` (18 çözümlü liste, 6 fotoğraf `200`, 5 PDF katalog `200 application/pdf`, `cad_leaks: []`), `tel-orgu-ve-panel-cit-sistemleri` (5 görsel `200`), `/sitemap.xml` (`37/37` URL HTTP `200`), `/robots.txt` (`200`), istemci paketi (`/_next/static/chunks/conversion-tracker-BicHw3dD.js` içinde `G-KERY2Y4BP1` ve `mekanikya.pending_contact_click` mevcut).
+  - Kullanıcı isteği üzerine yapay GA4 ziyaretçi/tıklama verisi üretmemek için canlı GA4 tıklama testi durdurulup atlandı; `DK-06`, D1 veritabanı ve Vercel ayarlarına müdahale edilmedi.
+- **Değiştirilen dosyalar:** `ORTAK-CALISMA.md` (yalnızca yerelde güncellendi; yeni commit/push yapılmadı)
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:**
+  - Yerel `npm test`: `110/110` geçti.
+  - Cloudflare Workers Build `aa826768-1e1c-45bb-a63e-3fd2bd69fdfe`: `status: stopped`, `build_outcome: success`, Worker Version ID `f4c5aa42-f9cd-4215-bc8a-1d61e89b1c6d`.
+  - Canlı HTTP/varlık kontrolü (`https://mekanikya.com.tr`): 37/37 sitemap URL'si HTTP `200`, tüm hedeflenen görseller ve 5 PDF katalog `200`.
+- **Açık kalan işler:**
+  - `DK-06` merdiven korkuluğu ve küpeşte kataloğunun hazırlanması.
+  - D1 runtime binding (`vite.config.ts` / `lib/cf-env.ts`) ve `ofirma-db` eski kayıt incelemesi.
+  - Vercel entegrasyonunun sadeleştirilmesi/kararlaştırılması.
+- **Yayınlama durumu:** Yayınlandı — Cloudflare Workers Builds (`aa826768-1e1c-45bb-a63e-3fd2bd69fdfe`) -> Version ID `f4c5aa42-f9cd-4215-bc8a-1d61e89b1c6d`.
+- **Commit / push durumu:** `HEAD === origin/main` = `03da18733fcb69a6cc6e3fb98781536d13a5d5f7` (bu görevde yeni commit/push yapılmadı; yalnızca `ORTAK-CALISMA.md` teslim kaydı yerelde güncellendi).
+- **Diğer ajana notlar:** `auto_build_enabled: true` aktif edildiği için bundan sonraki `main` push'ları `ofirma-site` için otomatik derleme/yayın başlatacaktır. Local `ORTAK-CALISMA.md` teslim kaydı hariç çalışma alanı temizdir.
+
+---
+
+## Görev teslim kaydı — 2026-12-13 (Antigravity: `HE-01-TR` Hayvancılık Ekipmanları Yerel Entegrasyonu)
+
+- **Tarih:** 2026-12-13
+- **Çalışan ajan:** Antigravity
+- **Görev:** `MEKANIKYA_HE01_TR_Entegrasyon_Hazir_REV01.zip` paketini (`UYGULAMA.md` ve `ENTEGRASYON_REV01.md` esas alınarak) mevcut Mekanikya ana çalışma klasörüne entegre etmek, `Hayvancılık Ekipmanları` kategorisini `/hizmetler` vitrininde 3. sıraya eklemek, `HE-01-TR` ürün sayfasını ve varlıklarını yerelde doğrulamak (commit/push/deploy yapmadan).
+- **Tamamlananlar:**
+  - `git fetch origin`, `git stash` + `git merge --ff-only origin/main` + `git stash pop` ile yerel çalışma alanı `origin/main` (`67a27c8`, `DK-06-TR` ve `DK-07-TR`) ile birleştirildi ve `node scripts/check-origin-main.mjs` geçti (`HEAD === origin/main`).
+  - `lib/industrial-services-data.ts`: `IndustrialServiceSlug` birleşimine ve `activeIndustrialServiceSlugs` dizisine `'hayvancilik-ekipmanlari'` eklendi (`tel-orgu-ve-panel-cit-sistemleri` 1., `demir-kapi-ve-korkuluk-sistemleri` 2., `hayvancilik-ekipmanlari` 3. sıra). `industrialServices` dizisine `service-record.ts.txt` kaydı eklendi; diğer hizmetler ve sıraları değiştirilmedi.
+  - `app/hizmetler/hayvancilik-ekipmanlari/page.tsx` ve `app/hizmetler/hayvancilik-ekipmanlari/products.ts`: Paketten birebir eklendi (12 referans teknik özellik, kullanım alanları, montaj/özel seçenekler, taslak/güvenlik uyarıları, `MEKANIKYA_HE01_TR_Urun_Katalogu.pdf` bağlantısı ve `HE-01-TR` WhatsApp teklif butonu).
+  - `public/images/hayvancilik/he-01-tr/`: İki orijinal referans PNG (`ahir-kapisi-uygulama-ornegi.png`, `ahir-kapisi-urun-ornegi.png`) ve 2 sayfalık PDF katalog (`MEKANIKYA_HE01_TR_Urun_Katalogu.pdf`) kopyalandı.
+- **Değiştirilen dosyalar:** `lib/industrial-services-data.ts`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `app/hizmetler/hayvancilik-ekipmanlari/page.tsx`, `app/hizmetler/hayvancilik-ekipmanlari/products.ts`, `public/images/hayvancilik/he-01-tr/ahir-kapisi-uygulama-ornegi.png`, `public/images/hayvancilik/he-01-tr/ahir-kapisi-urun-ornegi.png`, `public/images/hayvancilik/he-01-tr/MEKANIKYA_HE01_TR_Urun_Katalogu.pdf`
+- **Doğrulama / build sonucu:**
+  - `tsc.cmd --noEmit`: 0 hata (`TSC OK`).
+  - `node --import tsx --test tests/*.test.mjs`: `110/110` test geçti.
+  - `vinext build`: Başarılı (çıkış kodu 0).
+  - Yerel sunucu (`http://localhost:3000`, doğrulama sonrası kapatıldı): `/hizmetler` (200, 3. sırada `hayvancilik-ekipmanlari`), `/hizmetler/hayvancilik-ekipmanlari` (200, `canonical`, `metaTitle`, WhatsApp `https://wa.me/905302068714?text=Merhaba%2C%20HE-01-TR...`, PDF bağlantısı), 2 PNG (`200 image/png`), PDF (`200 application/pdf`, `544507 B`), `/sitemap.xml` (`200 application/xml`, `38` URL, `hayvancilik-ekipmanlari` tekil).
+  - Tarayıcı QA (`1440×900` masaüstü + `390×844` mobil): `/hizmetler` 3. kart görünümü, `/hizmetler/hayvancilik-ekipmanlari` iki referans fotoğraf, örnek uygulama uyarıları, 12 teknik özellik, PDF/WhatsApp bağlantıları ve mobilde tek sütun / yatay taşmasız (`body 374.8 px <= 390 px`) düzen doğrulandı.
+- **Açık kalan işler:**
+  - Kullanıcı iki referans PNG görselinin (`ahir-kapisi-uygulama-ornegi.png`, `ahir-kapisi-urun-ornegi.png`) kullanımına onay verdi (`"görselleri kullanabilirsin"`).
+  - Commit, push ve canlı yayın için açık kullanıcı talimatı bekleniyor.
+- **Yayınlama durumu:** Yayınlanmadı (yerelde hazır; kullanıcı görsel kullanım onayını verdi)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** Yerel `HEAD` (`67a27c8`) `origin/main` ile eşittir; `HE-01-TR` dosyaları yerelde hazır durumdadır. Kullanıcı commit/push onayı verdiğinde `main` üzerinden otomatik Cloudflare yayını tetiklenebilir.

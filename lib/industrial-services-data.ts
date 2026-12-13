@@ -1,6 +1,7 @@
 export type IndustrialServiceSlug =
   | 'tel-orgu-ve-panel-cit-sistemleri'
   | 'demir-kapi-ve-korkuluk-sistemleri'
+  | 'hayvancilik-ekipmanlari'
   | 'kamelya-ve-metal-bahce-mobilyalari'
   | 'sundurma-ve-celik-cati-garaj-sistemleri'
   | 'imalat-montaj'
@@ -58,6 +59,7 @@ export const industrialServicesOverview = {
 export const activeIndustrialServiceSlugs: readonly IndustrialServiceSlug[] = [
   'tel-orgu-ve-panel-cit-sistemleri',
   'demir-kapi-ve-korkuluk-sistemleri',
+  'hayvancilik-ekipmanlari',
   'imalat-montaj',
   'bakim-onarim',
   'metal-dograma',
@@ -688,6 +690,28 @@ export const industrialServices: IndustrialServiceItem[] = [
     ctaButton: "WhatsApp'tan Teklif Al",
     whatsappMessage:
       'Merhaba, Mekanikya internet sitenizdeki Endüstriyel Çalışma Tezgâhları hakkında teklif almak istiyorum. Ölçü (En×Derinlik×Yükseklik): … / Sabit veya tekerlekli: … / Adet: …',
+  },
+  {
+    slug: 'hayvancilik-ekipmanlari',
+    href: '/hizmetler/hayvancilik-ekipmanlari',
+    title: 'Hayvancılık Ekipmanları',
+    metaTitle: 'Merzifon Ahır Kapısı ve Hayvancılık Ekipmanları | Mekanikya',
+    metaDescription: 'Merzifon ve Amasya çevresinde ölçüye özel ahır kapısı, hayvan geçiş kapısı ve çiftlik ekipmanı projelendirme, imalat ve montaj çözümleri.',
+    cardSummary: 'Ahır ve hayvan geçiş alanları için ölçüye özel çelik kapı ve montaj çözümleri.',
+    image: '/images/hayvancilik/he-01-tr/ahir-kapisi-uygulama-ornegi.png',
+    imageAlt: 'Büyükbaş ahır girişinde yatay borulu metal kapı, örnek uygulama fotoğrafı',
+    imageNotice: 'Örnek uygulama görselleri: farklı gerçek ürün ve uygulama örnekleridir; MEKANİKYA tarafından tamamlanmış imalat veya birebir HE-01-TR olarak sunulmaz.',
+    galleryImages: ['/images/hayvancilik/he-01-tr/ahir-kapisi-urun-ornegi.png'],
+    paragraphs: [
+      'Merzifon merkezli olarak Amasya ve çevresindeki hayvancılık işletmeleri için ölçüye özel metal ekipman çözümleri geliştiriyoruz. Ahır kapısı, hayvan geçiş kapısı ve padok bağlantıları işletmenin yerleşimine göre projelendirilir.',
+      'Saha ölçüleri, hayvan türü, kullanım düzeni ve montaj koşulları değerlendirilerek uygun konstrüksiyon belirlenir. Teknik referans tasarımlarımız siparişe özel imalat ve montaj çalışmaları için başlangıç niteliğindedir.',
+    ],
+    listTitle: 'Ürünlerimiz',
+    items: ['HE-01-TR — Ahır ve Hayvan Geçiş Kapısı'],
+    ctaTitle: 'İşletmenize uygun çözümü birlikte belirleyelim.',
+    ctaText: 'Hayvan türünü, geçiş ölçülerini ve varsa montaj alanının fotoğraflarını paylaşın.',
+    ctaButton: 'Teklif Al',
+    whatsappMessage: 'Merhaba, HE-01-TR ahır ve hayvan geçiş kapısı için teklif almak istiyorum. Hayvan türü: … / Net geçiş ölçüsü: … / Montaj konumu: …',
   },
 ];
 

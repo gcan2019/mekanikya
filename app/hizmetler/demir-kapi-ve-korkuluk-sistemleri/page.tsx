@@ -56,7 +56,7 @@ export default function DoorRailingPage() {
         <div className={styles.documentGrid}>
           {technicalDocuments.map(document => (
             <a className={styles.documentCard} key={document.code}
-              id={'katalog-' + document.code.toLowerCase()}
+              id={'katalog-' + document.code.toLowerCase().replace(/\s+/g, '-')}
               href={document.href} target="_blank" rel="noopener noreferrer"
               aria-label={document.code + ' ' + document.name + ' (PDF, yeni sekme)'}>
               <span className={styles.documentIcon} aria-hidden="true">

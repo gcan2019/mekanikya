@@ -4,8 +4,8 @@
 
 - **Aktif ajan:** ChatGPT (beklemede)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** Hayvancılık Ekipmanları sayfası Demir Kapı ve Korkuluk Sistemleri görsel ve içerik düzenine uyarlanmıştır; otomatik yayın doğrulaması bekleniyor.
-- **Son devir teslim kaydı:** 2026-12-13 — ChatGPT, Hayvancılık Ekipmanları sayfa düzeni.
+- **Aktif görev:** HE-01-TR fotoğraf başlıkları ve alternatif metinleri kullanıcının istediği kısa ürün etiketiyle güncellendi; otomatik yayın doğrulaması bekleniyor.
+- **Son devir teslim kaydı:** 2026-12-13 — ChatGPT, HE-01-TR fotoğraf etiketleri.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -2497,3 +2497,12 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - **Doğrulama:** Kaynak kapsamı ve mevcut ürün veri alanlarının korunması kontrol edildi. Yerel build ve tarayıcı testi yapılmadı. Önceki Demir Kapı güncellemesinin Cloudflare build sonucu başarılı olarak doğrulandı. Yeni commit için otomatik test/build sonucu bekleniyor.
 - **Yayın ve commit:** GitHub main üzerinden otomatik Cloudflare akışı kullanılacaktır; canlı sayfa doğrulaması bu kayıt oluşturulduğunda tamamlanmamıştır.
 - **Diğer ajana notlar:** Yerel işe başlamadan önce origin/main ile senkronize olun. Diğer sayfalar, görseller, ürün veri dosyası ve PDF içerikleri değiştirilmedi.
+
+
+### 2026-12-13 — ChatGPT: HE-01-TR fotoğraf etiketleri
+
+- **Görev:** İki HE-01-TR fotoğrafında yalnızca `HE-01-TR (Ahır ve hayvan geçiş kapısı)` yazılması.
+- **Tamamlananlar:** Görsel alt başlıkları ve alternatif metinler sadeleştirildi. Genel örnek uygulama uyarısı korundu. HE-02 ve diğer ürünler kapsam dışıdır.
+- **Değiştirilen dosyalar:** `app/hizmetler/hayvancilik-ekipmanlari/page.tsx`, `ORTAK-CALISMA.md`.
+- **Doğrulama:** İki metin ifadesi dışında sayfa kodu değişmedi; mevcut iki HE-01 görselinin repo yolları doğrulandı. Yerel build yapılmadı. Otomatik yayın sonucu bekleniyor.
+- **Commit/push:** GitHub main üzerinden atomik değişiklik.

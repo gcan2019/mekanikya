@@ -4,8 +4,8 @@
 
 - **Aktif ajan:** ChatGPT (beklemede)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** HE-01-TR fotoğraf başlıkları ve alternatif metinleri kullanıcının istediği kısa ürün etiketiyle güncellendi; otomatik yayın doğrulaması bekleniyor.
-- **Son devir teslim kaydı:** 2026-12-13 — ChatGPT, HE-01-TR fotoğraf etiketleri.
+- **Aktif görev:** HE-02-TR ürün tanıtımı, referans teknik detaylar ve teklif bağlantısı eklendi; iki fotoğraf ve orijinal PDF henüz depoya aktarılamadı.
+- **Son devir teslim kaydı:** 2026-12-13 — ChatGPT, HE-02-TR metin entegrasyonu.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -2506,3 +2506,13 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - **Değiştirilen dosyalar:** `app/hizmetler/hayvancilik-ekipmanlari/page.tsx`, `ORTAK-CALISMA.md`.
 - **Doğrulama:** İki metin ifadesi dışında sayfa kodu değişmedi; mevcut iki HE-01 görselinin repo yolları doğrulandı. Yerel build yapılmadı. Otomatik yayın sonucu bekleniyor.
 - **Commit/push:** GitHub main üzerinden atomik değişiklik.
+
+
+### 2026-12-13 — ChatGPT: HE-02-TR metin entegrasyonu
+
+- **Görev:** HE-02-TR Modüler Hayvan Padok ve Bölme Sistemi ürününü mevcut hizmet sayfasına eklemek.
+- **Tamamlananlar:** Kullanıcının REV.00 PDF referansındaki ölçüler, tanım, seçenekler, güvenlik uyarısı ve ürüne özel WhatsApp bağlantısı eklendi. HE-01 korundu. PDF yüklenene kadar HE-02 katalog bağlantısı gösterilmeyecek; bozuk görsel yolu eklenmedi.
+- **Açık kalan işler:** Kullanıcının verdiği iki referans fotoğraf ve orijinal kesim listesiz PDF'nin ikili dosya aktarımı; `public/images/hayvancilik/he-02-tr/` altına eklenmesi, ürünün catalog alanı ve galeri yolları tanımlanması. Fotoğraflar için kullanım hakkı teyidi ve genel referans uyarısı korunmalı.
+- **Değiştirilen dosyalar:** `app/hizmetler/hayvancilik-ekipmanlari/products.ts`, `app/hizmetler/hayvancilik-ekipmanlari/page.tsx`, `lib/industrial-services-data.ts`, `ORTAK-CALISMA.md`.
+- **Doğrulama:** Katalog bağlantısı koşullu ve liste sayısı mevcut PDF'lere göre hesaplanıyor; HE-01 veri alanları korunmuştur. Yerel build çalıştırılmadı. Cloudflare otomatik build ve canlı görünüm henüz doğrulanmadı.
+- **Commit/push:** Atomik GitHub main güncellemesi.

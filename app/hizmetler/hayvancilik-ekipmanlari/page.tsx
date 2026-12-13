@@ -29,6 +29,8 @@ export const metadata: Metadata = {
 const applicationPhotos = [service.image, ...(service.galleryImages ?? [])]
   .filter((src, index, all) => Boolean(src) && all.indexOf(src) === index);
 
+const catalogProducts = livestockProducts.filter(product => Boolean(product.catalog));
+
 export default function LivestockEquipmentPage() {
   return (
     <main id="main" className="wrap service-detail-wrap service-detail-layout livestock-service">
@@ -60,12 +62,12 @@ export default function LivestockEquipmentPage() {
         ))}
       </div>
       {service.imageNotice && <p className="service-detail-notice">{service.imageNotice}</p>}
-      <ServiceSolutions title={service.listTitle} items={livestockProducts.map(product => product.title)} />
+      <ServiceSolutions title={service.listTitle} items={livestockProducts.map(product => product.code + ' (' + product.title + ')')} />
       <ServiceDetailActions service={service} />
       <section className={styles.documents} aria-labelledby="technical-documents">
-        <h2 id="technical-documents">Teknik kataloglar ({livestockProducts.length})</h2>
+        <h2 id="technical-documents">Teknik kataloglar ({catalogProducts.length})</h2>
         <div className={styles.documentGrid}>
-          {livestockProducts.map(product => (
+          {catalogProducts.map(product => (
             <a className={styles.documentCard} key={product.code}
               id={'katalog-' + product.code.toLowerCase()}
               href={product.catalog} target="_blank" rel="noopener noreferrer"
@@ -101,7 +103,7 @@ export default function LivestockEquipmentPage() {
               <h3>Montaj ve müşteriye özel seçenekler</h3>
               <ul>{product.options.map(item => <li key={item}>{item}</li>)}</ul>
               <div className="he-actions">
-                <a className="cta-ghost" href={product.catalog} target="_blank" rel="noopener noreferrer">{product.code} Ürün Kataloğunu İncele (PDF)</a>
+                {product.catalog && <a className="cta-ghost" href={product.catalog} target="_blank" rel="noopener noreferrer">{product.code} Ürün Kataloğunu İncele (PDF)</a>}
                 <a className="cta" href={`https://wa.me/${business.whatsapp}?text=${encodeURIComponent(product.whatsappMessage)}`} target="_blank" rel="noopener noreferrer">WhatsApp'tan Teklif Al</a>
               </div>
             </details>

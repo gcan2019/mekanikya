@@ -712,11 +712,11 @@ export const industrialServices: IndustrialServiceItem[] = [
       "Merzifon merkezli olarak Amasya, Suluova, Havza, Gümüşhacıköy ve çevresinde hizmet veriyoruz.",
     ],
     listTitle: 'Sunduğumuz Hayvancılık Ekipmanı Çözümlerinden Bazıları',
-    items: ['HE-01-TR — Ahır ve Hayvan Geçiş Kapısı'],
+    items: ['HE-01-TR — Ahır ve Hayvan Geçiş Kapısı', 'HE-02-TR — Modüler Hayvan Padok ve Bölme Sistemi'],
     ctaTitle: 'İşletmenize uygun çözümü birlikte belirleyelim.',
     ctaText: 'Hayvan türünü, geçiş ölçülerini ve varsa montaj alanının fotoğraflarını paylaşın.',
     ctaButton: 'Teklif Al',
-    whatsappMessage: 'Merhaba, HE-01-TR ahır ve hayvan geçiş kapısı için teklif almak istiyorum. Hayvan türü: … / Net geçiş ölçüsü: … / Montaj konumu: …',
+    whatsappMessage: 'Merhaba, hayvancılık ekipmanları için teklif almak istiyorum. Ürün: … / Hayvan türü: … / Ölçü ve adet: … / Montaj konumu: …',
   },
 ];
 

@@ -2312,3 +2312,6 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 ### 2026-12-13 — DK-03-TR uygulama görselleri ve teknik referanslar
 - Önceki sade galeri yayını başarılı (Worker sürümü 0d21ba52-0cba-4234-8b8a-15a282549779). İki yeni raysız kayar kapı fotoğrafı orijinal kadrajda WebP olarak eklendi; toplam dört uygulama görseli, 2×2 galeri. Ayrı fotoğraf açıklaması, model bölümü veya özellik tablosu yok.
 - İki PDF mevcut belge bölümünde farklı revizyonlarla gösterilir: Rev.01 motorlu teknik referans (iç teknik taslak) ve Rev.00 önceki çizim revizyonu. Her ikisi imalat onayı olmayan taslak olarak işaretlendi; orijinal PDF'lere müdahale edilmedi. Teknik katalog kartlarının sayısı dört. SEO, tanıtım metni, WhatsApp, sitemap ve diğer hizmetler korunuyor.
+
+### 2026-12-13 — DK-03-TR PDF düzeltmesi
+- Kullanıcı önceki Rev.00 PDF yerine üç sayfalık DK-03-TR-Konsol-Tipi-Raysiz-Kapi-Katalog.pdf dosyasını gönderdi. Yanlış PDF güncel public dizininden kaldırıldı, Git geçmişinde saklı. Rev.01 yeniden gönderilen dosya mevcut Git blob ile birebir aynı; korundu. Her iki kartta imalat öncesi doğrulama uyarısı korunuyor. Fotoğraflar, SEO, tanıtım metni, WhatsApp ve diğer sayfalar değiştirilmedi.

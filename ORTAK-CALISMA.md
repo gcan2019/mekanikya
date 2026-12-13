@@ -4,8 +4,8 @@
 
 - **Aktif ajan:** ChatGPT (beklemede)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** Demir Kapı ve Korkuluk Sistemleri sayfasının onaylı beş paragraflık tanıtım metni ve alt bölümde ilgili hizmet bağlantıları; kaynak kapsam kontrolü tamamlandı.
-- **Son devir teslim kaydı:** 2026-12-13 — ChatGPT, Demir Kapı ve Korkuluk Sistemleri tanıtım metni.
+- **Aktif görev:** Hayvancılık Ekipmanları sayfası Demir Kapı ve Korkuluk Sistemleri görsel ve içerik düzenine uyarlanmıştır; otomatik yayın doğrulaması bekleniyor.
+- **Son devir teslim kaydı:** 2026-12-13 — ChatGPT, Hayvancılık Ekipmanları sayfa düzeni.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -2486,3 +2486,14 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - **Yayınlama durumu:** GitHub main otomatik Cloudflare akışı kullanılacak; bu kayıtta canlı yayın doğrulanmış değildir.
 - **Commit / push durumu:** Bu kayıt değişikliklerle aynı atomik commit kapsamında hazırlanmıştır.
 - **Diğer ajana notlar:** Yeni göreve başlamadan önce origin/main ile senkronize olun. HE-01 dahil diğer hizmetler ve Hizmetlerimiz giriş tasarımı bu görevin dışındadır.
+
+
+### 2026-12-13 — ChatGPT: Hayvancılık Ekipmanları sayfa düzeni
+
+- **Görev:** Hayvancılık sayfasını Demir Kapı ve Korkuluk Sistemleri sayfası standardına uyarlamak.
+- **Tamamlananlar:** Kurumsal tanıtım metni, iki sütunlu altyazılı referans galeri, çözüm listesi, ortak teklif alanı ve aynı PDF katalog kartı tasarımı. HE ürün ayrıntıları açılır bölümde korunmuştur; güvenlik uyarısı görünürdür. Ürün listesi ve kataloglar mevcut HE dizisinden türetilir.
+- **Değiştirilen dosyalar:** `lib/industrial-services-data.ts`, `app/hizmetler/hayvancilik-ekipmanlari/page.tsx`, `ORTAK-CALISMA.md`.
+- **Yeni dosya:** Yok. Mevcut Demir Kapı CSS modülü ve ServiceSolutions bileşeni yeniden kullanıldı; bunlara değişiklik yapılmadı.
+- **Doğrulama:** Kaynak kapsamı ve mevcut ürün veri alanlarının korunması kontrol edildi. Yerel build ve tarayıcı testi yapılmadı. Önceki Demir Kapı güncellemesinin Cloudflare build sonucu başarılı olarak doğrulandı. Yeni commit için otomatik test/build sonucu bekleniyor.
+- **Yayın ve commit:** GitHub main üzerinden otomatik Cloudflare akışı kullanılacaktır; canlı sayfa doğrulaması bu kayıt oluşturulduğunda tamamlanmamıştır.
+- **Diğer ajana notlar:** Yerel işe başlamadan önce origin/main ile senkronize olun. Diğer sayfalar, görseller, ürün veri dosyası ve PDF içerikleri değiştirilmedi.

@@ -65,6 +65,7 @@ export const livestockProducts: readonly LivestockProduct[] = [
     uses: ['Büyükbaş ahırları ve besi tesisleri', 'Padoklar ve hayvan gezinti alanları', 'Ahır içi bölmeler, geçiş ve bakım koridorları'],
     options: ['Beton zemine taban plakalı bağlantı (referans model), mevcut çelik direğe veya uygun taşıyıcı duvara bağlantı, uygun zeminde gömülü direk.', 'Panel uzunluğu, yüksekliği, alt boşluk ve yatay eleman açıklıkları hayvan türüne göre değerlendirilir.', 'Düz veya köşeli yerleşim, HE-01-TR kapısıyla birlikte projelendirme; sıcak daldırma galvaniz veya boya seçenekleri.'],
     safetyNotice: 'Teknik referans taslağıdır; imalat ve hayvan kullanımı onayı değildir. Mevcut CAD modeli hedef yuvarlak borulu ve orta dikey takviyeli tasarımdan farklıdır. Hayvan sıkışma riskleri, darbe, kaynak, ankraj ve modüler bağlantılar imalat öncesinde doğrulanmalıdır.',
+    catalog: '/images/hayvancilik/he-02-tr/MEKANIKYA_HE02_TR_Urun_Katalogu_Kesim_Listesiz.pdf',
     whatsappMessage: 'Merhaba, HE-02-TR modüler hayvan padok ve bölme sistemi için teklif almak istiyorum. Hayvan türü: … / Panel ölçüsü ve adedi: … / Montaj konumu: …',
   },
 ];

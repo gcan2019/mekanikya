@@ -4,8 +4,8 @@
 
 - **Aktif ajan:** ChatGPT (beklemede)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** HE-02-TR ürün tanıtımı, referans teknik detaylar ve teklif bağlantısı eklendi; iki fotoğraf ve orijinal PDF henüz depoya aktarılamadı.
-- **Son devir teslim kaydı:** 2026-12-13 — ChatGPT, HE-02-TR metin entegrasyonu.
+- **Aktif görev:** HE-02-TR fotoğrafları ve orijinal PDF katalog eklendi; ikili dosya aktarımı doğrulandı, otomatik yayın sonucu bekleniyor.
+- **Son devir teslim kaydı:** 2026-12-13 — ChatGPT, HE-02-TR medya entegrasyonu.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -2516,3 +2516,13 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - **Değiştirilen dosyalar:** `app/hizmetler/hayvancilik-ekipmanlari/products.ts`, `app/hizmetler/hayvancilik-ekipmanlari/page.tsx`, `lib/industrial-services-data.ts`, `ORTAK-CALISMA.md`.
 - **Doğrulama:** Katalog bağlantısı koşullu ve liste sayısı mevcut PDF'lere göre hesaplanıyor; HE-01 veri alanları korunmuştur. Yerel build çalıştırılmadı. Cloudflare otomatik build ve canlı görünüm henüz doğrulanmadı.
 - **Commit/push:** Atomik GitHub main güncellemesi.
+
+
+### 2026-12-13 — ChatGPT: HE-02-TR medya entegrasyonu
+
+- **Görev:** HE-02-TR için kullanıcının sağladığı iki referans fotoğraf ve kesim listesiz PDF kataloğu eklemek.
+- **Tamamlananlar:** İki WebP fotoğraf, orijinal PDF, kısa ürün etiketi, katalog bağlantısı ve genel referans uyarısı. Kullanıcının yayın talebi doğrultusunda referans fotoğraflar kullanıldı; üçüncü taraf hakları bağımsız doğrulanmadı.
+- **Dosya aktarımı:** Kullanıcının bağlı Google Drive hesabı ara aktarım olarak kullanıldı; orijinal PDF ve optimize WebP dosyalarının Git blob SHA değerleri birebir doğrulandı. Aynı yöntem sonraki ikili dosyalarda kullanılabilir.
+- **Değiştirilen dosyalar:** `app/hizmetler/hayvancilik-ekipmanlari/products.ts`, `app/hizmetler/hayvancilik-ekipmanlari/page.tsx`, `lib/industrial-services-data.ts`, `ORTAK-CALISMA.md` ve `public/images/hayvancilik/he-02-tr/` altında üç yeni medya dosyası.
+- **Doğrulama:** HE-01 dosyaları korunmuştur, yeni medya yolları aynı committe eklenir, iki katalog ve dört fotoğraf hedeflenir. Yerel build çalıştırılmadı; Cloudflare otomatik test/build sonucu henüz doğrulanmadı.
+- **Commit/push:** Atomik GitHub main güncellemesi; manuel deploy yok.

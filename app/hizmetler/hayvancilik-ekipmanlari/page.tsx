@@ -55,9 +55,9 @@ export default function LivestockEquipmentPage() {
         {applicationPhotos.map((src, index) => (
           <figure className={styles.photoFigure} key={src}>
             <div className="service-detail-photo">
-              <img src={src} alt={src.includes('/he-01-tr/') ? 'HE-01-TR (Ahır ve hayvan geçiş kapısı)' : 'Hayvancılık ekipmanı örnek uygulama fotoğrafı ' + (index + 1)} loading={index === 0 ? 'eager' : 'lazy'} />
+              <img src={src} alt={src.includes('/he-01-tr/') ? 'HE-01-TR (Ahır ve hayvan geçiş kapısı)' : src.includes('/he-02-tr/') ? 'HE-02-TR (Modüler Hayvan Padok ve Bölme Sistemi)' : 'Hayvancılık ekipmanı örnek uygulama fotoğrafı ' + (index + 1)} loading={index === 0 ? 'eager' : 'lazy'} />
             </div>
-            <figcaption className={styles.photoCaption}>{src.includes('/he-01-tr/') ? 'HE-01-TR (Ahır ve hayvan geçiş kapısı)' : 'Örnek uygulama'}</figcaption>
+            <figcaption className={styles.photoCaption}>{src.includes('/he-01-tr/') ? 'HE-01-TR (Ahır ve hayvan geçiş kapısı)' : src.includes('/he-02-tr/') ? 'HE-02-TR (Modüler Hayvan Padok ve Bölme Sistemi)' : 'Örnek uygulama'}</figcaption>
           </figure>
         ))}
       </div>

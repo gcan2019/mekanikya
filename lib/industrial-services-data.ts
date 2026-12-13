@@ -699,11 +699,15 @@ export const industrialServices: IndustrialServiceItem[] = [
     title: 'Hayvancılık Ekipmanları',
     metaTitle: 'Merzifon Ahır Kapısı ve Hayvancılık Ekipmanları | Mekanikya',
     metaDescription: 'Merzifon ve Amasya çevresinde ölçüye özel ahır kapısı, hayvan geçiş kapısı ve çiftlik ekipmanı projelendirme, imalat ve montaj çözümleri.',
-    cardSummary: 'Ahır ve hayvan geçiş alanları için ölçüye özel çelik kapı ve montaj çözümleri.',
+    cardSummary: 'Ahır kapıları, hayvan geçiş kapıları ve modüler padok bölmeleri için ölçüye özel metal ekipman çözümleri.',
     image: '/images/hayvancilik/he-01-tr/ahir-kapisi-uygulama-ornegi.png',
     imageAlt: 'Büyükbaş ahır girişinde yatay borulu metal kapı, örnek uygulama fotoğrafı',
-    imageNotice: 'Örnek uygulama görselleri: farklı gerçek ürün ve uygulama örnekleridir; MEKANİKYA tarafından tamamlanmış imalat veya birebir HE-01-TR olarak sunulmaz.',
-    galleryImages: ['/images/hayvancilik/he-01-tr/ahir-kapisi-urun-ornegi.png'],
+    imageNotice: 'Örnek uygulama görselleri: farklı gerçek ürün ve uygulama örnekleridir; MEKANİKYA tarafından tamamlanmış imalat veya birebir HE-01-TR / HE-02-TR olarak sunulmaz.',
+    galleryImages: [
+      '/images/hayvancilik/he-01-tr/ahir-kapisi-urun-ornegi.png',
+      '/images/hayvancilik/he-02-tr/padok-bolme-uygulama.webp',
+      '/images/hayvancilik/he-02-tr/buyukbas-padok-uygulama.webp',
+    ],
     paragraphs: [
       "Mekanikya olarak ahırlar, besi tesisleri ve hayvancılık işletmeleri için ihtiyaçlarınıza, bütçenize, hayvan türüne ve işletmenizin çalışma düzenine uygun metal ekipman çözümleri geliştiriyoruz.",
       "Talebiniz doğrultusunda yerinde keşif ve ölçülendirme yaparak işletmenize uygun çözümü belirliyoruz. Projenin gereksinimlerine göre teknik hesaplamalar, üç boyutlu tasarımlar ve teknik çizimler hazırlıyor, imalat öncesinde uygulama detaylarını sizinle birlikte netleştiriyoruz.",

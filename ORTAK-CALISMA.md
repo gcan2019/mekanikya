@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** ChatGPT (çit hizmet kartı saha fotoğrafı)
+- **Aktif ajan:** ChatGPT (Endüstriyel hizmet içerik standardı)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** Demir kapı hizmet galerisine DK-03-TR referans fotoğrafları ve teknik PDF revizyonlarını ekle.
-- **Son devir teslim kaydı:** 2026-12-13 — ChatGPT, demir kapı hizmet galerisi.
+- **Aktif görev:** Demir kapı ve korkuluk hizmeti çözümler listesi; ortak hizmet içerik standardı.
+- **Son devir teslim kaydı:** 2026-12-13 — ChatGPT, endüstriyel hizmet içerik standardı.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -2330,3 +2330,8 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 
 ### 2026-12-13 — DK-02-TR ürün kataloğu değişimi
 - Kullanıcının son yüklediği iki sayfalık MEKANIKYA_DK02_TR_Urun_Katalogu.pdf orijinal haliyle DK-02-TR kartına bağlandı. Git blob SHA yüklenen dosyayla birebir eşleşiyor. Eski CAD60 çizim paketi güncel public dizininden kaldırıldı; Git geçmişinde korunuyor. Yeni PDF bir teknik hizmet kataloğu olup nihai imalat onayı veya test edilmiş ürün beyanı değildir; belge içindeki güvenlik notları aynen korunmuştur. Beş katalog kartı, altı fotoğraf, metin, SEO ve WhatsApp sistemi değişmedi.
+
+### 2026-12-13 — Mekanikya Endüstriyel hizmet içerik standardı (kullanıcı onayı)
+- Gelecek hizmet sayfalarında sıra: H1 hizmet başlığı, SEO uyumlu kurumsal tanıtım, yeterli sayıda temsilî uygulama görseli, H2 altında gerçek HTML ul/li çözümler listesi, fiyat teklifi/WhatsApp iletişim alanı. Mevcut teknik kataloglar varsa teklif alanının altında isteğe bağlı ek bölüm olarak korunabilir. Her çözüm için ayrı CAD, fotoğraf, ikon, kart, teknik açıklama veya ürün sayfası zorunlu değildir. Görseller tamamlanmış müşteri işi olarak sunulmaz.
+- Ortak ServiceSolutions bileşeni (components/service-solutions.tsx ve CSS modülü) masaüstü 3, tablet 2, mobil 1 sütun; 1024 ve 640 px kırılma noktaları, kompakt boşluklar. Demir kapı hizmetinde kullanıcının verdiği 18 ifade aynen eklendi. Diğer mevcut sayfalara uygulanmadı. Altı fotoğraf, beş PDF, tanıtım, SEO metadata ve WhatsApp korunuyor.
+- SEO iç arşivinde konumu doğrulanmış Merzifon aramaları, destekleyici aramalar ve henüz doğrulanmamış hizmet ifadeleri ayrı tutulur. Doğrulanmamış terimlere yerel arama hacmi atanmaz; ham veriler ve araştırma dönemi mümkün olduğunda saklanır. İç veriler public siteye eklenmez.

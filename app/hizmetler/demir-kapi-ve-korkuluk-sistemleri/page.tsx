@@ -42,11 +42,14 @@ export default function DoorRailingPage() {
       <div className="service-detail-copy">
         {service.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
       </div>
-      <div className={`service-detail-gallery ${applicationPhotos.length === 5 ? 'service-detail-gallery-five' : styles.gallery}`} aria-label="Demir kapı ve korkuluk uygulama görselleri">
+      <div className={`service-detail-gallery ${applicationPhotos.length === 5 ? styles.galleryFive : styles.gallery}`} aria-label="Demir kapı ve korkuluk uygulama görselleri">
         {applicationPhotos.map((photo, index) => (
-          <div className="service-detail-photo" key={photo.src}>
-            <img src={photo.src} alt={photo.alt} loading={index === 0 ? 'eager' : 'lazy'} />
-          </div>
+          <figure className={styles.photoFigure} key={photo.src}>
+            <div className="service-detail-photo">
+              <img src={photo.src} alt={photo.alt} loading={index === 0 ? 'eager' : 'lazy'} />
+            </div>
+            <figcaption className={styles.photoCaption}>{photo.caption}</figcaption>
+          </figure>
         ))}
       </div>
       <p className="service-detail-notice">Görseller uygulama referansı niteliğindedir.</p>

@@ -35,6 +35,11 @@ export const applicationPhotos = [
     caption: 'DK-06-TR (Merdiven Korkuluk ve Küpeşte Sistemi)',
     alt: 'Dış mekân merdiveninde dikey profilli çelik korkuluk ve yuvarlak küpeşte, uygulama referansı',
   },
+  {
+    src: '/images/demir-kapi/dk-07-tr/pencere-korkulugu.png',
+    caption: 'DK-07-TR (Modern Dikey Profilli Pencere Korkuluk Sistemi)',
+    alt: 'Dış cephede dikey çubuklu siyah metal pencere korkulukları, uygulama referansı',
+  },
 ];
 
 // Document identifiers are taken from existing PDFs, not new product codes.
@@ -73,6 +78,12 @@ export const technicalDocuments = [
     code: 'DK-06-TR',
     name: 'Merdiven Korkuluk ve Küpeşte Sistemi',
     href: '/images/demir-kapi/dk-06-tr/MEKANIKYA_DK06_TR_Urun_Katalogu.pdf',
+    draft: true,
+  },
+  {
+    code: 'DK-07-TR',
+    name: 'Modern Dikey Profilli Pencere Korkuluk Sistemi',
+    href: '/images/demir-kapi/dk-07-tr/MEKANIKYA_DK07_TR_Urun_Katalogu.pdf',
     draft: true,
   },
 ];

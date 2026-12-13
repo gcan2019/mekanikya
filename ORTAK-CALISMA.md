@@ -2365,3 +2365,6 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 
 ### 2026-12-13 — DK-06-TR merdiven korkuluk ve küpeşte sistemi
 - Kullanıcının gönderdiği fotoğraf ve iki sayfalık MEKANIKYA_DK06_TR_Urun_Katalogu.pdf orijinal dosyalarıyla eklendi; Git blob özetleri yerel yüklenen dosyalarla doğrulandı. Fotoğraf altında DK-06-TR (Merdiven Korkuluk ve Küpeşte Sistemi) etiketi yer alır; uygulama referansı olarak gösterilir. PDF imalat onayı içermediği için taslak kart uyarısı korunur. Toplam yedi fotoğraf ve altı katalog. Mevcut galeri, çözümler listesi, tanıtım, SEO, WhatsApp ve diğer sayfalar değişmedi.
+
+### 2026-12-13 — DK-07-TR pencere korkuluk sistemi
+- Kullanıcı tarafından gönderilen pencere korkuluğu fotoğrafı ve iki sayfalık MEKANIKYA_DK07_TR_Urun_Katalogu.pdf orijinal baytlarıyla eklendi; iki Git blob özeti yüklenen dosyalarla eşleşti. Fotoğraf uygulama referansı olarak, DK-07-TR (Modern Dikey Profilli Pencere Korkuluk Sistemi) etiketiyle gösterilir. Üçüncü taraf fotoğrafın kullanım izni bağımsız doğrulanmadı. PDF imalat onayı içermediği için taslak uyarısı korunur. Sekiz fotoğraf, yedi PDF kartı. SEO, çözümler listesi, tanıtım, WhatsApp ve Analytics altyapısı değişmedi. Otomatik main yayını; manuel deploy veya Analytics testi yapılmaz. Yerel Antigravity kopyası bir sonraki görevde origin/main ile senkronize edilmelidir.

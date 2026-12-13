@@ -4,7 +4,7 @@
 
 - **Aktif ajan:** ChatGPT (çit hizmet kartı saha fotoğrafı)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** Demir kapı ve korkuluk hizmetini tel örgü sayfası düzenine dönüştür.
+- **Aktif görev:** Demir kapı hizmet galerisine DK-03-TR referans fotoğrafları ve teknik PDF revizyonlarını ekle.
 - **Son devir teslim kaydı:** 2026-12-13 — ChatGPT, demir kapı hizmet galerisi.
 
 ## Çok Ajanlı Çalışma Esasları
@@ -2308,3 +2308,7 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - Önceki DK katalog yayını başarılı (Worker sürümü 7081d170-72ac-47ef-8e2d-c99bbe87457f). Kullanıcı talebiyle ayrı model bölümleri, açılır kartlar, özellik tabloları, görünür model kodları (PDF belgeleri hariç), fotoğraf açıklamaları ve uygulama seçenekleri listesi kaldırıldı. Dört tanıtım paragrafı, metadata, Service JSON-LD, canonical, sitemap ve genel WhatsApp teklif mesajı aynen korundu.
 - İki uygulama fotoğrafı tek galeride, ayrı açıklama olmaksızın gösteriliyor; genel referans notu tamamlanmış iş iddiasını önlüyor. Yeni fotoğraf ve PDF orijinal halleriyle eklendi, önceki CAD dosyaları arşivde. Fotoğraf ve PDF listeleri gallery-data.ts içinde bağımsız genişletilebilir.
 - DK-01-TR PDF korunuyor. Kullanıcıdan gelen 13 sayfalık ikinci PDF mevcut DK-02-TR koduyla teknik belgeler alanına eklendi. Çizimlerdeki DRAFT ONLY — NOT FOR FABRICATION uyarısı nedeniyle belge kartında taslak/imalata onaylı değil uyarısı var; PDF değiştirilmedi. Başka hizmet ve ürün sayfaları veya bekleyen PR #5 değiştirilmedi.
+
+### 2026-12-13 — DK-03-TR uygulama görselleri ve teknik referanslar
+- Önceki sade galeri yayını başarılı (Worker sürümü 0d21ba52-0cba-4234-8b8a-15a282549779). İki yeni raysız kayar kapı fotoğrafı orijinal kadrajda WebP olarak eklendi; toplam dört uygulama görseli, 2×2 galeri. Ayrı fotoğraf açıklaması, model bölümü veya özellik tablosu yok.
+- İki PDF mevcut belge bölümünde farklı revizyonlarla gösterilir: Rev.01 motorlu teknik referans (iç teknik taslak) ve Rev.00 önceki çizim revizyonu. Her ikisi imalat onayı olmayan taslak olarak işaretlendi; orijinal PDF'lere müdahale edilmedi. Teknik katalog kartlarının sayısı dört. SEO, tanıtım metni, WhatsApp, sitemap ve diğer hizmetler korunuyor.

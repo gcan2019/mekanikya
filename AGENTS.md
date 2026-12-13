@@ -5,9 +5,10 @@ Bu klasör mevcut Mekanikya sitesinin tek ana çalışma kopyasıdır.
 
 Bu proje ana geliştiriciler (**ChatGPT ajanı** ve **Antigravity**) ile OpenCode yardımcı uzman ajanları tarafından ortak geliştirilmektedir. Amaç: Bir ajan çalışmayı bıraktığında diğerinin aynı klasör ve aynı Git çalışma alanı üzerinden güvenli biçimde kaldığı yerden devam edebilmesidir.
 
-### Ajan Rolleri ve Görev Dağılımı:
-- **ChatGPT:** Ana geliştirici / koordinatör. Mimari kararlar, koordinasyon ve genel kod geliştirme.
-- **Antigravity:** Ana geliştirici / yerel uygulama / görsel QA. Yerel çalıştırma, tarayıcı/görsel denetimleri, doğrudan dosya işlemleri.
+### Ajan Rolleri ve Yetki Esasları:
+- **Tek Güncel ve Yetkili Kaynak:** GitHub `main` dalı projenin tek güncel ve yetkili kaynak kodudur.
+- **ChatGPT:** Ana geliştirici / koordinatör. GitHub üzerinden doğrudan dosya ekleyebilir, düzenleyebilir ve kaldırabilir. ChatGPT'nin bağımsız olarak geliştirme yapmasını engelleyecek gereksiz onay ve yetki kısıtlamaları kaldırılmıştır; ChatGPT'nin yaptığı değişikliklere müdahale edilmez ve eski yerel dosyalarla üzerine yazılmaz.
+- **Antigravity:** Ana geliştirici / yerel uygulama / görsel QA. Yerel çalıştırma, tarayıcı/görsel denetimleri, doğrudan dosya işlemleri; her yeni görev öncesinde GitHub `origin/main` ile senkronize olur, tamamlanan ve test edilen görevleri yerel çalışma alanında bekletmeden commit/push eder.
 - **OpenCode researcher:** Salt-okunur araştırma uzmanı. Web, ürün kataloğu ve teknik kaynak incelemesi.
 - **OpenCode reviewer:** Salt-okunur kod inceleme, git diff ve regresyon denetim uzmanı.
 - **OpenCode developer:** Gerektiğinde devreye giren yardımcı geliştirici. Yalnızca açık talimatla kod değişikliği yapar.
@@ -36,12 +37,11 @@ Her ajan yeni bir göreve başlamadan önce sırasıyla:
 - `git checkout`, `git restore`, `git reset`, `clean`, zorlayıcı silme veya geri alma komutları kullanıcı açıkça istemedikçe kesinlikle çalıştırılmaz.
 - Bir dosyada önceden mevcut değişiklik varsa önce diff incelenir, önceki işlev bozulmadan ilerlenir.
 
-## 4. Eşzamanlı Çalışma Yapmama (Çakışma Önleme)
-- Diğer ajanın aktif çalıştığı bilinen bir dosyayı değiştirmeden önce `ORTAK-CALISMA.md` içindeki durum kontrol edilir.
-- Bir ajan aktif görev yürütürken diğer ajan aynı dosyaları paralel olarak değiştirmez.
-- Salt-okunur yardımcı ajanlar (`OpenCode researcher` ve `OpenCode reviewer`), dosya değiştirmedikleri için yazan ana ajanlarla (ChatGPT veya Antigravity) paralel olarak çalışabilir.
-- Kod yazabilen yardımcı ajan (`OpenCode developer`), ana geliştiricilerle (ChatGPT veya Antigravity) aynı anda veya aynı dosya üzerinde eşzamanlı çalıştırılamaz.
-- Çakışma ihtimali varsa önce kullanıcı koordinasyonuna veya ortak çalışma kaydına göre hareket edilir.
+## 4. Eşzamanlı Çalışma ve Çakışma Önleme
+- ChatGPT, GitHub üzerinden bağımsız geliştirme yapar (doğrudan dosya ekleyebilir, düzenleyebilir ve kaldırabilir); bu akışı engelleyecek gereksiz onay veya yetki kısıtlamaları uygulanmaz.
+- Antigravity ve yerel ajanlar yeni bir göreve başlamadan önce `ORTAK-CALISMA.md` içindeki durumu ve `origin/main` güncelliğini kontrol eder; ChatGPT'nin GitHub'da yaptığı değişikliklere müdahale etmez ve eski yerel dosyalarla üzerine yazmaz.
+- Salt-okunur yardımcı ajanlar (`OpenCode researcher` ve `OpenCode reviewer`), dosya değiştirmedikleri için ana ajanlarla paralel olarak çalışabilir.
+- Kod yazabilen yardımcı ajan (`OpenCode developer`), yerel ana ajan (`Antigravity`) ile aynı anda aynı dosya üzerinde eşzamanlı çalıştırılmaz.
 
 ## 5. Çalışma Sahipliği ve Durum Bildirimi
 - Göreve başlayan ajan `ORTAK-CALISMA.md` içindeki **"AKTİF ÇALIŞMA DURUMU"** bölümüne kendini (ChatGPT, Antigravity veya OpenCode developer), başladığı görevi ve durumunu (`çalışıyor`) yazar.
@@ -67,19 +67,17 @@ Her görev sonunda `ORTAK-CALISMA.md` dosyasının altındaki "Görev teslim kay
 - Eski kayıtlar sebepsiz yere silinmez.
 - Yeni başlayan ajan yalnızca bu dosyayı, `AGENTS.md`'yi ve Git durumunu okuyarak tüm bağlamı kavrayabilmelidir.
 
-## 8. Yayınlama, Commit ve Deploy Kısıtı
-- Kullanıcı açıkça istemedikçe:
-  - `git commit` yapılmaz.
-  - `git push` yapılmaz.
-  - Deploy veya hosting yayını yapılmaz.
-  - Canlı/production ortamına dokunulmaz.
-- **Zorunlu Senkronizasyon ve Deploy Engeli:**
-  - Yerel çalışma kopyası güncel GitHub `origin/main` dalındaki değişiklikleri içermiyorsa **deploy kesinlikle engellenir**.
-  - Deploy öncesinde otomatik sürüm kontrolü (`node scripts/check-origin-main.mjs` / `npm run check:sync`) çalıştırılır; kontrol başarısızsa (`exit 1`) yayın yapılmaz.
-  - GitHub otomatik yayını ile manuel Wrangler yayınının birbirinin üzerine yazmasını önlemek için: **GitHub `main` dalı tek ana yayın kaynağıdır**. Manuel `wrangler deploy` yalnızca kullanıcının açıkça onayladığı istisnai durumlarda ve yerel kopya `origin/main` ile tamamen senkronize olduktan sonra yapılır; commit/push yetkisi verildiğinde değişiklikler `main` ile eşitlenir.
-- Kullanıcı “canlıya al” dediğinde, önce `node scripts/check-origin-main.mjs` doğrulamasını yapıp onaylanan değişiklikleri üretim ortamına yayınlayın. Önceki yerel değişikliklerin de yayına dahil olacağı durumlarda yayın kapsamını doğrulayın.
-- Yayından sonra ilgili canlı sayfaların açıldığını ve onaylanan değişikliklerin göründüğünü kontrol edin. Güncellemeyi ve doğrulama sonucunu ortak çalışma kaydına yazın.
-- “Canlıya al” talimatı commit veya push yetkisi vermez. Bunlar için ayrı talimat gerekir.
+## 8. GitHub `main`, Commit, Push ve Otomatik Yayın Kuralları
+- **Tek Yetkili Kaynak:** GitHub `main` dalı projenin tek güncel ve yetkili kaynak kodudur.
+- **Tamamlanmış İşlerin Akışı:** Tamamlanmış ve test edilmiş görevler yerel çalışma alanında bekletilmez; `origin/main` ile senkronizasyon doğrulandıktan sonra commit ve push işlemleri gerçekleştirilir.
+- **ChatGPT Bağımsızlığı:** ChatGPT, GitHub üzerinden doğrudan dosya ekleyebilir, düzenleyebilir ve kaldırabilir; ChatGPT'nin yaptığı değişikliklere müdahale edilmez ve eski yerel dosyalarla üzerine yazılmaz.
+- **Otomatik Cloudflare Yayını:** GitHub `main` dalı üzerinden otomatik Cloudflare Workers yayın sistemi (`auto_build_enabled: true`) kullanılmaya devam eder.
+- **Doğrulama Şartı:** Tamamlanmamış veya doğrulanmamış değişiklikler canlıya (`main` dalına veya üretim ortamına) gönderilmez.
+- **Zorunlu Senkronizasyon ve Veri Kaybını Önleme:**
+  - Yerel çalışma kopyası güncel GitHub `origin/main` dalındaki değişiklikleri içermiyorsa push ve deploy kesinlikle engellenir.
+  - Push ve deploy öncesinde otomatik sürüm kontrolü (`node scripts/check-origin-main.mjs` / `npm run check:sync`) çalıştırılır; kontrol başarısızsa (`exit 1`) işlem yapılmaz, önce yerel değişiklikler korunarak `origin/main` ile birleştirilir.
+  - Manuel `wrangler deploy` yalnızca kullanıcının açıkça onayladığı istisnai durumlarda ve yerel kopya `origin/main` ile tamamen senkronize olduktan sonra yapılır.
+  - Yayından sonra ilgili canlı sayfaların açıldığı ve onaylanan değişikliklerin göründüğü kontrol edilir; sonuç ortak çalışma kaydına yazılır.
 
 ## 9. Yerel Build ve Geliştirme Sunucuları
 - Yerel build (`vinext build`) ve dev sunucusu (`vinext dev`) gerektiğinde doğrulamak için kullanılabilir.

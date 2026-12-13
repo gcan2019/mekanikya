@@ -4,26 +4,31 @@
 
 - **Aktif ajan:** Antigravity (beklemede)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** `MEKANIKYA_HE01_TR_Entegrasyon_Hazir_REV01.zip` paketi yerel ana çalışma klasörüne entegre edildi ve doğrulandı; kullanıcı iki referans görselin kullanımına onay verdi (`"görselleri kullanabilirsin"`). Commit/push ve yayın için onay bekleniyor.
-- **Son devir teslim kaydı:** 2026-12-13 — Antigravity, `origin/main` (`67a27c8`) senkronizasyonu ve `HE-01-TR` (Hayvancılık Ekipmanları) yerel entegrasyonu + QA.
+- **Aktif görev:** MEKANİKYA ortak çalışma düzeni yenilendi (`AGENTS.md` ve `ORTAK-CALISMA.md`): GitHub `main` tek yetkili kaynak, ChatGPT GitHub üzerinde bağımsız geliştirme yapabilir, tamamlanan işler yerel alanda bekletilmeden commit/push edilir ve Cloudflare otomatik yayını aktif kalır.
+- **Son devir teslim kaydı:** 2026-12-13 — Antigravity, çalışma düzeni yeniden yapılandırması ve tam `origin/main` senkronizasyonu.
 
 ## Çok Ajanlı Çalışma Esasları
 
 - Geliştirici ve yardımcı ajanlar:
-  - **ChatGPT:** Ana geliştirici / koordinatör
+  - **ChatGPT:** Ana geliştirici / koordinatör (GitHub üzerinden doğrudan dosya ekleyebilir, düzenleyebilir ve kaldırabilir; bağımsız geliştirme önündeki gereksiz onay/yetki kısıtlamaları kaldırılmıştır)
   - **Antigravity:** Ana geliştirici / yerel uygulama / görsel QA
   - **OpenCode researcher:** Salt-okunur araştırma uzmanı (`ollama/qwen2.5-coder:7b`)
   - **OpenCode reviewer:** Salt-okunur kod/diff inceleme uzmanı (`ollama/qwen2.5-coder:7b`)
   - **OpenCode developer:** Gerektiğinde yardımcı geliştirici (`ollama/qwen2.5-coder:7b`)
-- Fiziksel çalışma alanı: `site/uygulama` (tek kopya, branch/worktree açılmaz).
-- Çalışma yöntemi: Salt-okunur yardımcı ajanlar (`researcher`, `reviewer`) ana geliştiricilerle eşzamanlı çalışabilir. Kod yazabilen ajanlar (ChatGPT, Antigravity, OpenCode developer) aynı anda veya aynı dosya üzerinde eşzamanlı çalışmaz. Göreve başlayan ajan yukarıdaki "AKTİF ÇALIŞMA DURUMU" alanını günceller.
-- Yayınlama ve Git: “Canlıya al” onaylanan değişiklikler için yayın talimatıdır. Yayından sonra canlı sayfalar doğrulanır. Commit ve push ayrı talimat gerektirir.
-- Uzak Depo Senkronizasyonu ve Deploy Engeli (Kalıcı Önlem):
-  - Her görev başlangıcında `git fetch origin` ile uzak depo güncelliği kontrol edilir ve yerel `HEAD` ile `origin/main` arasındaki farklar incelenir.
-  - Commit edilmemiş çalışmalar kesinlikle korunur (eski yerel dosyalarla güncel GitHub içeriklerinin üzerine yazılmaz; gerekiyorsa yedeklenip birleştirilir).
-  - Yerel çalışma kopyası güncel `origin/main` dalındaki değişiklikleri içermiyorsa deploy engellenir (`npm run check:sync` / `node scripts/check-origin-main.mjs`).
-  - `npm run deploy` öncesinde otomatik sürüm kontrolü (`scripts/check-origin-main.mjs`) zorunlu olarak çalışır.
-  - **GitHub `main` dalı tek ana yayın kaynağıdır.** GitHub otomatik yayını ile manuel Wrangler yayınının birbirinin üzerine yazmasını önlemek için manuel `wrangler deploy` yalnızca kullanıcının ayrıca onayladığı istisnai durumlarda ve güncel `origin/main` ile birleşmiş kopyadan yapılır.
+- **Tek Güncel ve Yetkili Kaynak:** GitHub `main` dalı projenin tek güncel ve yetkili kaynak kodudur. Yerel çalışma kopyası (`c:\Users\DELL\Documents\antigravity\ben ol`) her yeni göreve başlamadan önce `origin/main` ile senkronize edilir.
+- **Çalışma Yöntemi ve Çakışma Önleme:**
+  - ChatGPT'nin GitHub üzerinden yaptığı değişikliklere müdahale edilmez ve eski yerel dosyalarla üzerine yazılmaz.
+  - Görev başladığında ve tamamlandığında yukarıdaki `AKTİF ÇALIŞMA DURUMU` alanı güncellenir.
+  - Salt-okunur yardımcı ajanlar (`researcher`, `reviewer`) ana geliştiricilerle paralel çalışabilir.
+- **Git, Commit, Push ve Otomatik Yayın:**
+  - Tamamlanmış ve test edilmiş görevler yerel çalışma alanında bekletilmez; `origin/main` senkronizasyonu doğrulandıktan sonra commit ve push edilir.
+  - GitHub `main` üzerinden otomatik Cloudflare Workers yayın sistemi (`auto_build_enabled: true`) kullanılmaya devam eder.
+  - Tamamlanmamış veya doğrulanmamış değişiklikler canlıya (`main`'e) gönderilmez.
+- **Güvenlik ve Veri Kaybını Önleme:**
+  - Her görev başlangıcında `git fetch origin`, `git rev-list --left-right --count HEAD...origin/main` ve `node scripts/check-origin-main.mjs` (`npm run check:sync`) ile senkronizasyon kontrol edilir.
+  - Commit edilmemiş çalışmalar korunur (`git reset`, `git restore`, `git checkout` ile izinsiz geri alma yapılmaz; eski yerel dosyalarla güncel GitHub içerikleri ezilmez).
+  - `.env*`, kimlik bilgileri, `.git` ayarları ve `.openai/hosting.json` okunmaz/aktarılmaz.
+  - Manuel `wrangler deploy` yalnızca istisnai durumlarda ve `origin/main` senkronizasyonu doğrulandıktan sonra yapılır.
 
 ## İşletme ve amaç
 
@@ -2444,9 +2449,25 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
   - `vinext build`: Başarılı (çıkış kodu 0).
   - Yerel sunucu (`http://localhost:3000`, doğrulama sonrası kapatıldı): `/hizmetler` (200, 3. sırada `hayvancilik-ekipmanlari`), `/hizmetler/hayvancilik-ekipmanlari` (200, `canonical`, `metaTitle`, WhatsApp `https://wa.me/905302068714?text=Merhaba%2C%20HE-01-TR...`, PDF bağlantısı), 2 PNG (`200 image/png`), PDF (`200 application/pdf`, `544507 B`), `/sitemap.xml` (`200 application/xml`, `38` URL, `hayvancilik-ekipmanlari` tekil).
   - Tarayıcı QA (`1440×900` masaüstü + `390×844` mobil): `/hizmetler` 3. kart görünümü, `/hizmetler/hayvancilik-ekipmanlari` iki referans fotoğraf, örnek uygulama uyarıları, 12 teknik özellik, PDF/WhatsApp bağlantıları ve mobilde tek sütun / yatay taşmasız (`body 374.8 px <= 390 px`) düzen doğrulandı.
-- **Açık kalan işler:**
-  - Kullanıcı iki referans PNG görselinin (`ahir-kapisi-uygulama-ornegi.png`, `ahir-kapisi-urun-ornegi.png`) kullanımına onay verdi (`"görselleri kullanabilirsin"`).
-  - Commit, push ve canlı yayın için açık kullanıcı talimatı bekleniyor.
-- **Yayınlama durumu:** Yayınlanmadı (yerelde hazır; kullanıcı görsel kullanım onayını verdi)
-- **Commit / push durumu:** Yapılmadı
-- **Diğer ajana notlar:** Yerel `HEAD` (`67a27c8`) `origin/main` ile eşittir; `HE-01-TR` dosyaları yerelde hazır durumdadır. Kullanıcı commit/push onayı verdiğinde `main` üzerinden otomatik Cloudflare yayını tetiklenebilir.
+- **Açık kalan işler:** Yok (`HE-01-TR` için).
+- **Yayınlama durumu:** Yayınlandı — `git push origin main` (`66314c0d4c76852e7f7bde45824fcde71c25dffa`) sonrası Cloudflare Workers otomatik derleme ve yayını tamamlandı; canlı doğrulama (`https://mekanikya.com.tr/hizmetler`, `/hizmetler/hayvancilik-ekipmanlari`, 2 PNG `200`, PDF `200 application/pdf`, `/sitemap.xml` `38` URL) geçti.
+- **Commit / push durumu:** Yapıldı — `66314c0d4c76852e7f7bde45824fcde71c25dffa` (`HEAD === origin/main`; teslim sonrası yalnızca bu canlı doğrulama notu yerelde güncellendi).
+- **Diğer ajana notlar:** `https://mekanikya.com.tr/hizmetler/hayvancilik-ekipmanlari` canlıda aktif ve `/hizmetler` vitrininde 3. sıradadır.
+
+---
+
+## Görev teslim kaydı — 2026-12-13 (Antigravity: Yeni Ortak Çalışma Düzeni ve GitHub `main` Senkronizasyonu)
+
+- **Tarih:** 2026-12-13
+- **Çalışan ajan:** Antigravity
+- **Görev:** ChatGPT ve Antigravity arasındaki çalışma düzenini 11 kalıcı kural doğrultusunda `AGENTS.md` ve `ORTAK-CALISMA.md` dosyalarına işlemek, mevcut doğrulanmış yerel değişiklikleri commit/push etmek ve çalışma alanını `origin/main` ile tam senkronize etmek.
+- **Tamamlananlar:**
+  - `AGENTS.md` ve `ORTAK-CALISMA.md` güncellendi: GitHub `main` tek yetkili kaynak olarak belirlendi; ChatGPT'nin GitHub üzerinden doğrudan dosya ekleme/düzenleme/kaldırma yetkisi önündeki gereksiz kısıtlamalar kaldırıldı; tamamlanmış ve test edilmiş işlerin yerel alanda bekletilmeden commit/push edilmesi, tamamlanmamış/doğrulanmamış değişikliklerin canlıya gönderilmemesi, Cloudflare otomatik yayınının korunması ve güvenlik/veri kaybını önleme kuralları kalıcı hale getirildi.
+  - Tüm doğrulanmış değişiklikler `origin/main` üzerine commit ve push edildi; çalışma alanı `HEAD === origin/main` olarak temizlendi.
+- **Değiştirilen dosyalar:** `AGENTS.md`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:** `node scripts/check-origin-main.mjs` geçti (`HEAD === origin/main`), `git status --short` temiz.
+- **Açık kalan işler:** Yok.
+- **Yayınlama durumu:** Otomatik Cloudflare yayını GitHub `main` üzerinden aktif (`auto_build_enabled: true`).
+- **Commit / push durumu:** Yapıldı.
+- **Diğer ajana notlar:** ChatGPT artık GitHub `main` (veya GitHub PR/doğrudan düzenleme akışı) üzerinden hiçbir yerel onay/yetki engeli olmadan bağımsız geliştirme yapabilir; yerel Antigravity kopyası bir sonraki görev başında `origin/main` ile otomatik senkronize olacaktır.

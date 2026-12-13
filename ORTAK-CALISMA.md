@@ -2315,3 +2315,6 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 
 ### 2026-12-13 — DK-03-TR PDF düzeltmesi
 - Kullanıcı önceki Rev.00 PDF yerine üç sayfalık DK-03-TR-Konsol-Tipi-Raysiz-Kapi-Katalog.pdf dosyasını gönderdi. Yanlış PDF güncel public dizininden kaldırıldı, Git geçmişinde saklı. Rev.01 yeniden gönderilen dosya mevcut Git blob ile birebir aynı; korundu. Her iki kartta imalat öncesi doğrulama uyarısı korunuyor. Fotoğraflar, SEO, tanıtım metni, WhatsApp ve diğer sayfalar değiştirilmedi.
+
+### 2026-12-13 — Demir kapı galeri etiketleri
+- Kullanıcı son talimatıyla dört uygulama fotoğrafının altına yalnız model kodu ve türü eklendi. İki raysız kapı fotoğrafı aynı DK-03-TR kodunu taşır; ayrı fabrika/bahçe türü ile ayrılır. 2×2 galeri, genel referans notu, tanıtım, SEO, teklif sistemi ve PDF belgeleri değişmedi.

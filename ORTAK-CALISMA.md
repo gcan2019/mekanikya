@@ -4,8 +4,8 @@
 
 - **Aktif ajan:** ChatGPT (beklemede)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** Abkant kalıp taşıma arabası ve tüp taşıma kafesi pasife alındı; otomatik yayın doğrulaması bekleniyor.
-- **Son devir teslim kaydı:** 2026-12-13 — ChatGPT, iki ürünün pasife alınması.
+- **Aktif görev:** D28 kilitleme pimi pasife alındı; otomatik yayın doğrulaması bekleniyor.
+- **Son devir teslim kaydı:** 2026-12-13 — ChatGPT, D28 kilitleme piminin pasife alınması.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -2547,3 +2547,12 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - **Değiştirilen dosyalar:** `lib/additional-products.ts`, `lib/presentation.ts`, `ORTAK-CALISMA.md`.
 - **Doğrulama:** İki kayıt ve aktif sıra kaynak düzeyinde kontrol edildi. D1 verileri değiştirilmedi; mevcut kod koruması pasif ürünleri D1 kayıtlarından bağımsız gizler. Yerel build yapılmadı; otomatik Cloudflare test/build ve canlı doğrulama bekleniyor.
 - **Commit/push:** GitHub main üzerinden atomik güncelleme; manuel deploy yok.
+
+
+### 2026-12-13 — ChatGPT: D28 kilitleme piminin pasife alınması
+
+- **Görev:** `d28-kilitleme-pimi` ürününü pasife almak.
+- **Tamamlananlar:** Kaynak ürün durumu inactive yapıldı, aktif katalog sırasından çıkarıldı ve kategori açıklaması güncellendi. Mevcut ürün erişim koruması doğrudan URL'yi kapatır. Ürün verileri ve görselleri korunmuştur.
+- **Değiştirilen dosyalar:** `lib/additional-products.ts`, `lib/presentation.ts`, `ORTAK-CALISMA.md`.
+- **Doğrulama:** Kaynak düzeyinde durum ve aktif liste kontrol edildi; yerel build yapılmadı, Cloudflare otomatik test/build ve canlı doğrulama bekleniyor.
+- **Commit/push:** GitHub main üzerinden atomik güncelleme; manuel deploy yok. Yerel ajan işe başlamadan önce senkronize olmalıdır.

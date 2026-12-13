@@ -12,7 +12,7 @@ export const categories = [
     id: 'atolye-ekipman',
     title: 'Atölye Tezgâhları ve Kaynak Ekipmanları',
     description:
-      'D28 / D16 delikli kaynak ve fikstür masaları, hızlı kilitleme pimleri, ağır hizmet çalışma tezgâhları ve profil dayama sehpaları.',
+      'D28 / D16 delikli kaynak ve fikstür masaları, ağır hizmet çalışma tezgâhları ve profil dayama sehpaları.',
   },
   {
     id: 'fabrika-tasima',
@@ -52,10 +52,9 @@ export const priorityOrder: string[] = [
   'manuel-profil-ve-boru-kivirma-makinesi',
   'manuel-ferforje-spiral-bukme-makinesi',
 
-  // 2. Atölye Tezgâhları ve Kaynak Ekipmanları (5)
+  // 2. Atölye Tezgâhları ve Kaynak Ekipmanları (4)
   'kaynak-masasi',
   'delikli-kaynak-pleyti',
-  'd28-kilitleme-pimi',
   'calisma-tezgahi',
   'rulolu-destek-sehpasi',
 

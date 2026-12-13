@@ -1710,7 +1710,7 @@ export const additionalProducts:InquiryProduct[] = [
   ],
   "note": "Atölyemizde CNC tornada hassas toleranslarla işlenip ısıl işlemden geçirilerek üretilir.",
   "source": "",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "cnc-torna-yumusak-ayak",

@@ -20,6 +20,11 @@ export const applicationPhotos = [
     caption: 'DK-03-TR (Konsol Tipi Raysız Bahçe Kapısı)',
     alt: 'Bahçe girişinde konsol tipi raysız kayar çelik kapı çerçevesi, uygulama referansı',
   },
+  {
+    src: '/images/demir-kapi/dk-05a-tr/balkon-korkulugu.png',
+    caption: 'DK-05A-TR (Modern Dikey Profilli Balkon Korkuluk Sistemi)',
+    alt: 'Modern dikey profilli siyah çelik balkon korkuluğu, uygulama referansı',
+  },
 ];
 
 // Document identifiers are taken from existing PDFs, not new product codes.
@@ -40,6 +45,12 @@ export const technicalDocuments = [
     code: 'DK-03-TR',
     name: 'Konsol Tipi Raysız Kayar Kapı Sistemi',
     href: '/images/demir-kapi/dk-03-tr/DK-03-TR-Urun-Katalogu.pdf',
+    draft: false,
+  },
+  {
+    code: 'DK-05A-TR',
+    name: 'Modern Dikey Profilli Balkon Korkuluk Sistemi',
+    href: '/images/demir-kapi/dk-05a-tr/DK-05A-TR-Urun-Katalogu.pdf',
     draft: false,
   },
 ];

@@ -43,8 +43,8 @@ export const technicalDocuments = [
   {
     code: 'DK-02-TR',
     name: 'Çift Kanatlı Demir Bahçe Kapısı',
-    href: '/images/demir-kapi/ornamental-double-swing-gate-drawing.pdf',
-    draft: true,
+    href: '/images/demir-kapi/dk-02-tr/MEKANIKYA_DK02_TR_Urun_Katalogu.pdf',
+    draft: false,
   },
   {
     code: 'DK-03-TR',

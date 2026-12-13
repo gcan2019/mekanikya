@@ -2321,3 +2321,6 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 
 ### 2026-12-13 — DK-03-TR tek ürün kataloğu
 - Kullanıcının gönderdiği iki sayfalık DK-03-TR-Urun-Katalogu.pdf (manuel ve motorlu seçenekler) tek DK-03-TR katalog kartı olarak eklendi. Rev.00 katalog ve Rev.01 iç teknik referans dosyaları güncel public dizininden kaldırıldı, Git geçmişinde korunuyor. Yeni PDF değiştirilmedi; referans teknik değerlerin saha ve mühendislik kontrolüyle kesinleşeceği notu PDF içinde korunuyor. Toplam üç katalog kartı, mevcut dört fotoğraf ve alt yazıları, SEO, tanıtım ve teklif sistemi değişmedi.
+
+### 2026-12-13 — DK-05A-TR balkon korkuluğu
+- Kullanıcı tarafından gönderilen uygulama referans fotoğrafı ve tek sayfalık DK-05A-TR-Urun-Katalogu.pdf orijinal dosyalarıyla eklendi. Galeri alt yazısı DK-05A-TR (Modern Dikey Profilli Balkon Korkuluk Sistemi). Mevcut beşli galeri yerleşimi kullanılır; toplam beş fotoğraf ve dört PDF kartı. Model numarası aynen korundu. Teknik ölçüler referans olup saha ve güvenlik değerlendirmesi gerekir. Diğer içerikler ve SEO değiştirilmedi.

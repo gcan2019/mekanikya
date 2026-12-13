@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
 import FloatingWhatsapp from '@/components/floating-whatsapp';
+import ConversionTracker from '@/components/conversion-tracker';
 import { getBusinessContent, getCatalogItems } from '@/lib/site-content';
 import './globals.css';
 export const metadata: Metadata = {
   verification: {
-    google: ['kqT1RXH6_ZG9K497UMbgxj2umvveSEn1Jw9qG4Pwb4U', '4q0hDEWOkboHBKmIY6d8em_TexBtgi54wM6kZgy5BFI'],
+    google: 'kqT1RXH6_ZG9K497UMbgxj2umvveSEn1Jw9qG4Pwb4U',
   },
   title: 'Mekanikya | Endüstriyel Ekipmanlar',
   description: 'Konveyör, taşıma ve depolama ekipmanları için ürün kataloğu, teknik bilgiler ve teklif talepleri.',
@@ -31,6 +32,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {children}
         <FloatingWhatsapp whatsapp={business.whatsapp} />
         <SiteFooter business={business} items={items} />
+        <ConversionTracker />
       </body>
     </html>
   );

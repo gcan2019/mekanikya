@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getCatalogItems, getBusinessContent } from '@/lib/site-content';
+import { getActiveIndustrialServices } from '@/lib/industrial-services-data';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [, catalog] = await Promise.all([
@@ -9,23 +10,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const base = 'https://mekanikya.com.tr';
 
-  const fixed = [
-    '',
-    '/fabrika-ici-tasima',
-    '/kurumsal',
-    '/urunler',
-    '/metal-sekillendirme-makineleri',
-    '/hizmetler',
-    '/hizmetler/tel-orgu-ve-panel-cit-sistemleri',
-    '/hizmetler/demir-kapi-ve-korkuluk-sistemleri',
-    '/hizmetler/sundurma-ve-celik-cati-garaj-sistemleri',
-    '/hizmetler/makine-restorasyonu',
-    '/hizmetler/tersine-muhendislik-ve-teknik-cizim',
-    '/ornek-calismalar',
-    '/ornek-calismalar/sebze-dograma-bicaklari',
-    '/iletisim',
-    '/iade-politikasi',
-  ];
+  const activeServicePaths = getActiveIndustrialServices().map((service) => service.href);
+
+  const fixed = Array.from(
+    new Set([
+      '',
+      '/fabrika-ici-tasima',
+      '/kurumsal',
+      '/urunler',
+      '/metal-sekillendirme-makineleri',
+      '/hizmetler',
+      ...activeServicePaths,
+      '/hizmetler/makine-restorasyonu',
+      '/hizmetler/tersine-muhendislik-ve-teknik-cizim',
+      '/ornek-calismalar',
+      '/ornek-calismalar/sebze-dograma-bicaklari',
+      '/iletisim',
+      '/iade-politikasi',
+    ]),
+  );
 
   const now = new Date();
 

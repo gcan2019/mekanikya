@@ -22,6 +22,7 @@ export default function ProductInquiry({product}:{product:InquiryProduct}){
    event.preventDefault();let message:string;
    try{message=productInquiryMessage(product,new FormData(event.currentTarget));}catch(error){setError(error instanceof Error?error.message:'Bilgileri kontrol edin.');setDraft('');return;}
    setError('');setDraft(message);setCopied('');
+   window.dispatchEvent(new CustomEvent('mekanikya:quote_form_submit',{detail:{form_name:product.id}}));
    window.open('https://wa.me/'+business.whatsapp+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
  }
  async function copy(){try{await navigator.clipboard.writeText(draft);setCopied('Mesaj kopyalandı.');}catch{setCopied('Mesajı seçerek kopyalayabilirsiniz.');}}
@@ -37,6 +38,6 @@ export default function ProductInquiry({product}:{product:InquiryProduct}){
  <Button type="submit" className="submit-button"><MessageCircle size={19}/> WhatsApp’ta teklif iste <ArrowUpRight size={20}/></Button>
  <p className="privacy-note">Bilgileriniz bu sitede kaydedilmez. Mesajı WhatsApp’ta siz gönderirsiniz.</p>
  {error && <p className="form-status" role="alert">{error}</p>}
- {draft && <section className="quote-success" aria-label="Hazırlanan ürün talebi"><h3>Teklif mesajınız hazır</h3><p>Henüz gönderilmedi. WhatsApp açılmadıysa aşağıdaki bağlantıyı kullanın.</p><pre>{draft}</pre><a className="cta" href={'https://wa.me/'+business.whatsapp+'?text='+encodeURIComponent(draft)} target="_blank" rel="noopener noreferrer">WhatsApp’ta devam et <ArrowUpRight size={18}/></a><Button type="button" variant="link" className="text-link" onClick={copy}><Copy size={16}/> Mesajı kopyala</Button><p role="status">{copied}</p></section>}
+ {draft && <section className="quote-success" aria-label="Hazırlanan ürün talebi"><h3>Teklif mesajınız hazır</h3><p>Henüz gönderilmedi. WhatsApp açılmadıysa aşağıdaki düğmeyi kullanın.</p><pre>{draft}</pre><button type="button" className="cta" onClick={() => window.open('https://wa.me/' + business.whatsapp + '?text=' + encodeURIComponent(draft), '_blank', 'noopener,noreferrer')}>WhatsApp’ta devam et <ArrowUpRight size={18}/></button><Button type="button" variant="link" className="text-link" onClick={copy}><Copy size={16}/> Mesajı kopyala</Button><p role="status">{copied}</p></section>}
  </form>;
 }

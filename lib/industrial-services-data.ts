@@ -55,21 +55,33 @@ export const industrialServicesOverview = {
     'Merhaba, Mekanikya hizmetleriniz hakkında bilgi ve teklif almak istiyorum. İhtiyacımız: … / İş yeri konumu: … / Uygun görüşme zamanı: … . Varsa ilgili fotoğraf ve ölçüleri paylaşabilirim.',
 };
 
+export const activeIndustrialServiceSlugs: readonly IndustrialServiceSlug[] = [
+  'tel-orgu-ve-panel-cit-sistemleri',
+  'demir-kapi-ve-korkuluk-sistemleri',
+  'imalat-montaj',
+  'bakim-onarim',
+  'metal-dograma',
+  'sundurma-ve-celik-cati-garaj-sistemleri',
+  'celik-merdiven-ve-platformlar',
+  'tersine-muhendislik-ve-talasli-imalat',
+  'calisma-tezgahlari',
+  'ozel-raf-ve-depo-sistemleri',
+] as const;
+
 export const industrialServices: IndustrialServiceItem[] = [
   {
     "slug": "demir-kapi-ve-korkuluk-sistemleri",
     "href": "/hizmetler/demir-kapi-ve-korkuluk-sistemleri",
     "title": "Demir Kapı ve Korkuluk Sistemleri",
-    "metaTitle": "Demir Kapı ve Korkuluk İmalatı ve Montajı | Merzifon – Mekanikya",
-    "metaDescription": "Merzifon, Amasya ve çevresinde ölçüye özel demir bahçe kapısı, sürgülü ve otomatik kapı, ferforje ve korkuluk tasarımı, imalatı ve montajı. Mekanikya'dan teklif alın.",
-    "cardSummary": "Ölçüye özel demir bahçe kapısı, sürgülü kapı ve korkuluk sistemleri için tasarım, imalat ve montaj.",
+    "metaTitle": "Merzifon Demir Kapı, Bahçe Kapısı ve Korkuluk | Mekanikya",
+    "metaDescription": "Merzifon ve Amasya'da demir kapı, sürgülü ve çift kanat bahçe kapısı, ferforje ve lazer kesim balkon, pencere ve merdiven korkuluğu imalatı. WhatsApp'tan fiyat teklifi alın.",
+    "cardSummary": "Ölçüye özel demir bahçe kapısı, sürgülü ve çift kanat kapı, ferforje, krom ve lazer kesim korkuluk çözümleri.",
     "image": "/images/demir-kapi/dk-01-tr/uygulama.webp",
     "imageAlt": "Modern yatay profilli antrasit sürgülü demir bahçe kapısı, uygulama referansı",
     "paragraphs": [
-      "Mekanikya Endüstriyel olarak konutlar, bahçeler, iş yerleri ve sanayi tesisleri için müşteriye özel demir kapı ve korkuluk çözümleri geliştiriyoruz.",
-      "Kullanım amacınıza, estetik beklentilerinize ve bütçenize uygun tasarımlar hazırlıyor, gerektiğinde yerinde keşif ve ölçülendirme yapıyoruz. Üç boyutlu tasarım altyapımız sayesinde önerilen çözümü imalat öncesinde değerlendirme imkânı sunuyoruz.",
-      "Manuel ve otomatik bahçe kapıları, balkon ve pencere korkulukları, fabrika ve depo kapıları gibi uygulamalarda malzeme tedarikinden imalat ve montaj organizasyonuna kadar tüm süreci tek elden yürütüyoruz. Otomasyon gerektiren uygulamaları ilgili uzmanlarla birlikte projelendiriyoruz.",
-      "Merzifon, Amasya ve çevresindeki demir kapı ve korkuluk ihtiyaçlarınız için bizimle iletişime geçebilirsiniz."
+      "Mekanikya Endüstriyel olarak konutlar, apartmanlar, müstakil bahçeler, depolar ve sanayi tesisleri için ölçüye özel demir kapı, demir bahçe kapıları ve metal bahçe kapısı çözümleri geliştiriyoruz. İhtiyaca göre sürgülü kapı ve sürgülü bahçe kapısı, çift kanat bahçe kapısı, otomatik bahçe kapısı altyapısına uygun otomatik kapılar, apartman giriş kapıları, ferforje kapılar ve lazer kesim dekoratif kapılar dahil lazer kesim demir kapı uygulamalarını; ticari ve endüstriyel alanlar için ise dayanıklı depo kapısı, fabrika kapısı ve güvenlik kapısı imalatlarını planlıyoruz.",
+      "Kapı sistemlerinin yanında yapı güvenliğini ve mimari uyumu tamamlayan demir korkuluk ve metal korkuluk imalatları sunuyoruz. Balkon korkuluğu ve balkon korkulukları, ferforje korkuluk, ferforje balkon korkuluğu ve lazer kesim balkon korkuluk dahil lazer kesim korkuluklar; ayrıca demir pencere korkuluğu, pencere ferforje, pencere korkuluk, bahçe duvar üstü korkuluk ve duvar korkuluk çözümleri ile merdiven korkuluğu, merdiven küpeştesi, krom korkuluklar ve merdiven korkulukları ve küpeşte sistemlerini müşteriye özel tasarım, fason imalat, malzeme tedariki ve montaj organizasyonuyla hazırlıyoruz.",
+      "Sunduğumuz tüm işler talebe özel çözümlerdir; stokta hazır ürün, tamamlanmış müşteri projesi veya doğrulanmamış kapasite iddiası sunmadan üç boyutlu tasarım, saha ölçülendirmesi, nihai teknik uygunluk, imalat ve montaj koşullarını projenize göre değerlendiriyoruz. Apartman demir kapı fiyatları, sürgülü demir bahçe kapı fiyatları, korkuluk fiyatları, demir korkuluk metre fiyatı ve lazer kesim korkuluk fiyatları; ölçü, profil/sac kalınlığı, tasarım, boya ve montaj şartlarına göre belirlenir. WhatsApp üzerinden ölçü ve konumunuzu paylaşarak özel fiyat teklifi alabilirsiniz."
     ],
     "listTitle": "Sunduğumuz Demir Kapı ve Korkuluk Çözümlerinden Bazıları",
     "items": [
@@ -345,37 +357,34 @@ export const industrialServices: IndustrialServiceItem[] = [
     slug: 'metal-dograma',
     href: '/hizmetler/metal-dograma',
     title: 'Çelik Konstrüksiyon ve Metal Doğrama',
-    metaTitle: 'Merzifon Demirci, Demir Kapı, Ferforje ve Metal Doğrama | Mekanikya',
+    metaTitle: 'Merzifon Çelik Konstrüksiyon ve Metal Doğrama | Mekanikya',
     metaDescription:
-      "Merzifon ve Amasya'da demir doğrama, demir kapı, ferforje, korkuluk ve çelik konstrüksiyon işleri için yerinde keşif ve fiyat teklifi alın.",
+      "Merzifon ve Amasya'da çelik konstrüksiyon, metal bölme sistemleri, özel metal çerçeve, taşıyıcı profil işçiliği ve kaynaklı doğrama uygulamaları için teklif alın.",
     cardSummary:
-      'Atölye, depo ve üretim alanları için ölçüye özel çelik konstrüksiyon, metal doğrama, kapı, korkuluk ve sundurma imalatları.',
-    image: '/images/e001/e001-hero.jpg',
-    imageAlt: 'Mekanikya ölçüye özel metal doğrama ve çelik korkuluk işleri',
+      'Atölye, depo ve üretim alanları için ölçüye özel çelik konstrüksiyon, metal bölme panelleri, çerçeve ve yapısal doğrama imalatları.',
+    image: '/images/fason-kaynak-isleri.png',
+    imageAlt: 'Merzifon atölyemizde çelik konstrüksiyon ve metal doğrama kaynak işçiliği',
     galleryImages: [
+      '/images/e001/e001-hero.jpg',
       '/images/e002/e002-hero.jpg',
       '/images/e003/e003-hero.jpg',
       '/images/e004/e004-hero.jpg',
-      '/images/fason-kaynak-isleri.png',
     ],
     paragraphs: [
-      'İş yerleri, atölyeler, depolar ve konutlar için ölçüye özel metal doğrama ve demir doğrama işleri gerçekleştiriyoruz. Yerinde ölçü alarak kullanım amacına uygun profil kesiti, sac kalınlığı ve bağlantı detaylarını belirliyoruz.',
-      'Bahçe ve atölye giriş kapıları, merdiven ve balkon korkulukları, sundurma ve kanopiler, pencere koruma demirleri ve metal bölme panelleri gibi işlerde sağlam kaynak işçiliği ve temiz montaj sunuyoruz.',
-      'Merzifon, Amasya ve çevresinde hem tekil doğrama işlerinde hem de tesis geneli metal yenileme ihtiyaçlarında keşiften montaja kadar tek muhatap olarak çalışıyoruz.',
+      'İş yerleri, atölyeler, depolar ve ticari yapılar için ölçüye özel çelik konstrüksiyon ve metal doğrama işleri gerçekleştiriyoruz. Yerinde keşif ve ölçülendirme ile kullanım amacına uygun profil kesiti, sac kalınlığı ve bağlantı detaylarını belirliyoruz.',
+      'İş yeri ve depo içi metal bölme panelleri, tel veya sac seperatör sistemleri, çelik çatı makasları, özel ölçü metal çerçeve, kapak ve menhol imalatları ile mevcut yapısal doğramaların kaynaklı güçlendirme işlerini yürütüyoruz.',
+      'Merzifon, Amasya ve çevresinde yapısal metal doğrama ve çelik konstrüksiyon ihtiyaçlarınızda müşteriye özel tasarım, malzeme tedariki ve montaj organizasyonunu tek muhatap üzerinden planlıyoruz.',
     ],
-    listTitle: 'Sunduğumuz Metal Doğrama İşlerinden Bazıları',
+    listTitle: 'Sunduğumuz Çelik Konstrüksiyon ve Metal Doğrama İşlerinden Bazıları',
     items: [
-      'Ölçüye özel demir ve kutu profil kapı imalatı (sürgülü ve kanatlı)',
-      'Merdiven, balkon, teras ve galeri korkulukları',
-      'Atölye, depo ve garaj girişleri için sundurma ve saçak konstrüksiyonları',
-      'Pencere koruma demirleri ve güvenlik ızgaraları',
       'İş yeri ve depo içi metal bölme ve tel/sac pano sistemleri',
-      'Metal çatı makası, pergole ve taşıyıcı sundurma ayakları',
-      'Özel ölçü metal çerçeve, kapak ve menhol imalatı',
-      'Mevcut metal kapı, menteşe ve doğramaların kaynaklı tamir ve güçlendirmesi',
-      'Astar ve endüstriyel boya uygulamalarıyla saha montajı',
+      'Çelik çatı makası, pergole ve taşıyıcı konstrüksiyon ayakları',
+      'Özel ölçü metal çerçeve, kapak, mazgal ve menhol imalatı',
+      'Atölye ve depo girişleri için yardımcı taşıyıcı doğrama konstrüksiyonları',
+      'Mevcut metal doğrama ve bağlantı elemanlarının kaynaklı tamir ve güçlendirmesi',
+      'Astar ve endüstriyel boya uygulamalarıyla saha montaj organizasyonu',
     ],
-    ctaTitle: 'Metal doğrama işiniz için yerinde ölçü ve teklif alın.',
+    ctaTitle: 'Çelik konstrüksiyon ve metal doğrama işiniz için ölçü paylaşın.',
     ctaText:
       'Yaptırmak istediğiniz doğrama işinin fotoğrafını, yaklaşık ölçülerini ve konumunu paylaşın. Yerinde keşif veya ön ölçülendirme ile uygun profil ve fiyat teklifini hazırlayalım.',
     ctaButton: "WhatsApp'tan Doğrama Teklifi Al",
@@ -686,4 +695,8 @@ export function getIndustrialServiceBySlug(slug: IndustrialServiceSlug): Industr
   const found = industrialServices.find((s) => s.slug === slug);
   if (!found) throw new Error(`Unknown industrial service slug: ${slug}`);
   return found;
+}
+
+export function getActiveIndustrialServices(): IndustrialServiceItem[] {
+  return activeIndustrialServiceSlugs.map((slug) => getIndustrialServiceBySlug(slug));
 }

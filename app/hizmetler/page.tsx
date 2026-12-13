@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { MessageCircle, Phone } from 'lucide-react';
 import { business } from '@/lib/catalog';
-import { industrialServices, industrialServicesOverview } from '@/lib/industrial-services-data';
+import { getActiveIndustrialServices, industrialServicesOverview } from '@/lib/industrial-services-data';
 
 export const metadata: Metadata = {
   alternates: { canonical: business.siteUrl + '/hizmetler' },
@@ -9,28 +9,13 @@ export const metadata: Metadata = {
   description: industrialServicesOverview.metaDescription,
 };
 
-const showcaseOrder = [
-  'tel-orgu-ve-panel-cit-sistemleri',
-  'demir-kapi-ve-korkuluk-sistemleri',
-  'imalat-montaj',
-  'bakim-onarim',
-  'metal-dograma',
-  'sundurma-ve-celik-cati-garaj-sistemleri',
-  'celik-merdiven-ve-platformlar',
-  'tersine-muhendislik-ve-talasli-imalat',
-  'calisma-tezgahlari',
-  'ozel-raf-ve-depo-sistemleri',
-] as const;
-
 export default function ServicesPage() {
   const baseUrl = business.siteUrl || 'https://mekanikya.com.tr';
   const waHref = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(
     industrialServicesOverview.whatsappMessage,
   )}`;
 
-  const orderedServices = showcaseOrder
-    .map((slug) => industrialServices.find((s) => s.slug === slug))
-    .filter((s): s is NonNullable<typeof s> => Boolean(s));
+  const orderedServices = getActiveIndustrialServices();
 
   const servicesSchema = {
     '@context': 'https://schema.org',

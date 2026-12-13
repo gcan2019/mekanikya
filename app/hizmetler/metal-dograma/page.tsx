@@ -15,7 +15,9 @@ export default function MetalDogramaPage() {
   return (
     <IndustrialServiceDetail service={service}>
       <p style={{ marginTop: 32 }}>
-        Araç park alanları, bina girişleri ve yükleme alanlarının üzerini kapatmak için{' '}
+        Demir kapı, bahçe kapısı, balkon ve merdiven korkulukları için{' '}
+        <a href="/hizmetler/demir-kapi-ve-korkuluk-sistemleri">Demir Kapı ve Korkuluk Sistemleri</a> sayfamızı,
+        araç park alanları, bina girişleri ve yükleme alanlarının üzerini kapatmak için{' '}
         <a href="/hizmetler/sundurma-ve-celik-cati-garaj-sistemleri">sundurma, çelik çatı ve garaj sistemlerimizi</a> inceleyebilirsiniz.
       </p>
     </IndustrialServiceDetail>

@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** ChatGPT (Endüstriyel hizmet içerik standardı)
+- **Aktif ajan:** Antigravity (çalışıyor)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** Demir kapı ve korkuluk hizmeti çözümler listesi; ortak hizmet içerik standardı.
-- **Son devir teslim kaydı:** 2026-12-13 — ChatGPT, endüstriyel hizmet içerik standardı.
+- **Aktif görev:** Onaylanan birleştirilmiş sürümün (`90119ff` + GA4/SEO/Sitemap/sürüm koruma) GitHub `main` dalına commit/push edilmesi, GitHub otomatik Cloudflare yayınının takip edilmesi ve canlı doğrulama. Not: `DK-06` merdiven korkuluğu ve küpeşte kataloğu mevcut repoda bulunmamaktadır (eksik olarak raporlanacak).
+- **Son devir teslim kaydı:** 2026-12-13 — Antigravity, `origin/main` (`90119ff`) + GA4/SEO/Sitemap birleşimi ve yerel QA.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -18,6 +18,12 @@
 - Fiziksel çalışma alanı: `site/uygulama` (tek kopya, branch/worktree açılmaz).
 - Çalışma yöntemi: Salt-okunur yardımcı ajanlar (`researcher`, `reviewer`) ana geliştiricilerle eşzamanlı çalışabilir. Kod yazabilen ajanlar (ChatGPT, Antigravity, OpenCode developer) aynı anda veya aynı dosya üzerinde eşzamanlı çalışmaz. Göreve başlayan ajan yukarıdaki "AKTİF ÇALIŞMA DURUMU" alanını günceller.
 - Yayınlama ve Git: “Canlıya al” onaylanan değişiklikler için yayın talimatıdır. Yayından sonra canlı sayfalar doğrulanır. Commit ve push ayrı talimat gerektirir.
+- Uzak Depo Senkronizasyonu ve Deploy Engeli (Kalıcı Önlem):
+  - Her görev başlangıcında `git fetch origin` ile uzak depo güncelliği kontrol edilir ve yerel `HEAD` ile `origin/main` arasındaki farklar incelenir.
+  - Commit edilmemiş çalışmalar kesinlikle korunur (eski yerel dosyalarla güncel GitHub içeriklerinin üzerine yazılmaz; gerekiyorsa yedeklenip birleştirilir).
+  - Yerel çalışma kopyası güncel `origin/main` dalındaki değişiklikleri içermiyorsa deploy engellenir (`npm run check:sync` / `node scripts/check-origin-main.mjs`).
+  - `npm run deploy` öncesinde otomatik sürüm kontrolü (`scripts/check-origin-main.mjs`) zorunlu olarak çalışır.
+  - **GitHub `main` dalı tek ana yayın kaynağıdır.** GitHub otomatik yayını ile manuel Wrangler yayınının birbirinin üzerine yazmasını önlemek için manuel `wrangler deploy` yalnızca kullanıcının ayrıca onayladığı istisnai durumlarda ve güncel `origin/main` ile birleşmiş kopyadan yapılır.
 
 ## İşletme ve amaç
 
@@ -68,6 +74,27 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
 `output/` ve `tsconfig.tsbuildinfo` mevcut yerel dosyalardır; site kaynak teslimine dahil edilmedi. `node_modules`, ortam dosyaları ve derleme çıktıları yedeğe dahil edilmez.
 
 ## Görev teslim kaydı
+
+### 2026-12-13 — Antigravity: GitHub `origin/main` (`90119ff` / 19 PR) Kurtarma Birleştirmesi, Kalıcı Senkronizasyon Koruması ve Yerel QA
+
+- **Tarih:** 2026-12-13
+- **Çalışan ajan:** Antigravity
+- **Görev:** Eski `553f7a5` yerel tabanından yapılan deploy sonrası canlıda kaybolan GitHub `origin/main` (`90119ff`, `PR #1–#4` ve `PR #6–#20`) içeriklerini kayıpsız geri kazanmak; GA4 (`G-KERY2Y4BP1`), PII koruması, 17 hizmet kapsamlı Demir Kapı SEO, Metal Doğrama kapsam ayrımı, otomatik `sitemap.xml` ve 2 tekil GSC etiketini bunun üzerine birleştirmek; `AGENTS.md`/`ORTAK-CALISMA.md` ve `scripts/check-origin-main.mjs` kalıcı korumasını ekleyip yerelde doğrulamak (deploy, commit, push ve D1 yazımı yapmadan).
+- **Tamamlananlar:**
+  - Yerel değişiklikler yedeklendi (`git stash` + scratch yedek klasörü) ve `git merge --ff-only origin/main` ile `90119ff` tabanına geçildi; yeni ana sayfa, Tel Örgü gerçek saha fotoğrafları (`saha-fotografi.jpeg`, `cim-cit-saha.webp`), Kamelya pasif durumu (`notFound()`), ortak hizmet detay tasarımı (`ServiceDetailHeader`, `ServiceSolutions`, `ServiceDetailActions`), Demir Kapı 6 uygulama fotoğrafı ve 5 DK PDF kataloğu (`DK-01-TR..DK-05C-TR`) eksiksiz korundu (`public/` içinde `.step`/`.stp`/`.dxf`/`.dwg` yok).
+  - `components/conversion-tracker.tsx`, `app/layout.tsx`, `app/quote-form.tsx`, `components/product-inquiry.tsx`: `G-KERY2Y4BP1` izin kapılı GA4, mobil `bottom: 78px`, `sessionStorage` ile `contact_page_click`, `quote_form_submit` (`quote_draft_prepared` / `draft_prepared_not_sent`), PII korumalı `<button>` WhatsApp taslağı ve 2 tekil GSC etiketi geri uygulandı.
+  - `lib/industrial-services-data.ts`, `app/hizmetler/demir-kapi-ve-korkuluk-sistemleri/page.tsx`, `app/hizmetler/metal-dograma/page.tsx`, `app/hizmetler/page.tsx`, `app/sitemap.ts`: Demir Kapı sayfasına 17 hizmet kapsamlı SEO metni, yerel iç bağlantılar ve `LocalBusiness` + `Service` (`OfferCatalog`) + `BreadcrumbList` JSON-LD eklendi; `Metal Doğrama` kapsamı ayrıştırıldı; `activeIndustrialServiceSlugs` (10 aktif vitrin hizmeti — Kamelya hariç) ve otomatik `sitemap.ts` (37 tekil URL) oluşturuldu.
+  - `scripts/check-origin-main.mjs`, `package.json` (`check:sync` ve korumalı `deploy`), `AGENTS.md`, `ORTAK-CALISMA.md`: Kalıcı uzak depo senkronizasyonu ve deploy engeli kuralları eklendi.
+  - `docs/seo-takip/demir-kapi-ve-korkuluk-sistemleri.md`: 15 sütunlu SEO takip arşivi 6 fotoğraf ve 5 DK PDF kataloğuna göre güncellendi.
+- **Değiştirilen dosyalar:** `AGENTS.md`, `ORTAK-CALISMA.md`, `package.json`, `app/layout.tsx`, `app/quote-form.tsx`, `components/product-inquiry.tsx`, `lib/industrial-services-data.ts`, `app/hizmetler/demir-kapi-ve-korkuluk-sistemleri/page.tsx`, `app/hizmetler/metal-dograma/page.tsx`, `app/hizmetler/page.tsx`, `app/sitemap.ts`
+- **Oluşturulan yeni dosyalar:** `scripts/check-origin-main.mjs`, `components/conversion-tracker.tsx`, `docs/seo-takip/demir-kapi-ve-korkuluk-sistemleri.md`
+- **Doğrulama / build sonucu:**
+  - `node scripts/check-origin-main.mjs` (exit code 0), `tsc.cmd --noEmit` (0 hata), `vinext build` (exit code 0).
+  - Yerel sunucu ve tarayıcı QA (`1280×800` masaüstü + `390×844` mobil): Yeni ana sayfa (2 iş alanı + 3 ürün grubu / 15 aktif ürün), Tel Örgü (5 görsel HTTP 200), Demir Kapı (6 fotoğraf + 5 DK PDF HTTP 200, 18 çözümler listesi, mobil banner `bottom: 766px < fab.top: 778px`), Kamelya (`HTTP 404`), `/hizmetler` (10 kart), `/sitemap.xml` (37 tekil URL), 2 tekil GSC etiketi ve 4 GA4 olayı + 0 PII + reddet/geri çekme akışları doğrulandı; dev sunucusu kapatıldı.
+- **Açık kalan işler:** Kullanıcının onayıyla Cloudflare Workers canlı yayını ve canlı doğrulama yapılabilir (ayrıca `vite.config.ts` / `lib/cf-env.ts` D1 binding çalışma zamanı sorunu hakkında kullanıcı kararı gerekir).
+- **Yayınlama durumu:** Yayınlanmadı (yerelde hazır)
+- **Commit / push durumu:** Yapılmadı
+- **Diğer ajana notlar:** Yerel `HEAD` artık `origin/main` (`90119ff`) ile eşittir; birleştirilmiş çalışmalar çalışma ağacında (commit edilmemiş) durmaktadır. `pre-origin-main-sync-2026-12-13` stash kaydı ve scratch yedeği korunmaktadır.
 
 ### 2026-12-09 — Antigravity: Google Ads Verisine Göre 6 Düşük Aramalı Sayfanın Pasife Alınması (Canlıya Alındı)
 

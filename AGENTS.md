@@ -18,9 +18,12 @@ Tüm ajanlar aşağıdaki kalıcı kurallara istisnasız uymak zorundadır:
 Her ajan yeni bir göreve başlamadan önce sırasıyla:
 - `AGENTS.md` dosyasını okur.
 - `ORTAK-CALISMA.md` dosyasını okur ve güncel bağlamı anlar.
+- `git fetch origin` çalıştırarak uzak depo (`origin/main`) güncelliğini kontrol eder.
+- Yerel `HEAD` ile `origin/main` arasındaki farkları (`git rev-list --left-right --count HEAD...origin/main` ve `node scripts/check-origin-main.mjs`) inceler.
 - `git status --short` çalıştırarak çalışma alanındaki dosya durumunu kontrol eder.
 - Gerekliyse ilgili dosyalardaki mevcut `git diff` çıktısını inceler.
-- Önceki ajanın commit edilmemiş değişikliklerini kendi çalışması sanmaz; bu değişiklikleri korur ve üzerine inşa eder.
+- Önceki ajanın commit edilmemiş değişikliklerini kendi çalışması sanmaz; commit edilmemiş çalışmaları kesinlikle korur ve üzerine inşa eder.
+- Yerel çalışma kopyası güncel `origin/main` değişikliklerini içermiyorsa eski yerel dosyalarla güncel GitHub içeriklerinin üzerine yazılmaz; önce mevcut yerel değişiklikler yedeklenip `origin/main` ile birleştirilir.
 
 ## 2. Tek Fiziksel Klasör Kullanımı
 - Tüm ajanlar aynı fiziksel proje klasörünü (`c:\Users\DELL\Documents\antigravity\ben ol`) kullanır.
@@ -70,7 +73,11 @@ Her görev sonunda `ORTAK-CALISMA.md` dosyasının altındaki "Görev teslim kay
   - `git push` yapılmaz.
   - Deploy veya hosting yayını yapılmaz.
   - Canlı/production ortamına dokunulmaz.
-- Kullanıcı “canlıya al” dediğinde, onaylanan değişiklikleri doğrulayıp üretim ortamına yayınlayın. Önceki yerel değişikliklerin de yayına dahil olacağı durumlarda yayın kapsamını doğrulayın.
+- **Zorunlu Senkronizasyon ve Deploy Engeli:**
+  - Yerel çalışma kopyası güncel GitHub `origin/main` dalındaki değişiklikleri içermiyorsa **deploy kesinlikle engellenir**.
+  - Deploy öncesinde otomatik sürüm kontrolü (`node scripts/check-origin-main.mjs` / `npm run check:sync`) çalıştırılır; kontrol başarısızsa (`exit 1`) yayın yapılmaz.
+  - GitHub otomatik yayını ile manuel Wrangler yayınının birbirinin üzerine yazmasını önlemek için: **GitHub `main` dalı tek ana yayın kaynağıdır**. Manuel `wrangler deploy` yalnızca kullanıcının açıkça onayladığı istisnai durumlarda ve yerel kopya `origin/main` ile tamamen senkronize olduktan sonra yapılır; commit/push yetkisi verildiğinde değişiklikler `main` ile eşitlenir.
+- Kullanıcı “canlıya al” dediğinde, önce `node scripts/check-origin-main.mjs` doğrulamasını yapıp onaylanan değişiklikleri üretim ortamına yayınlayın. Önceki yerel değişikliklerin de yayına dahil olacağı durumlarda yayın kapsamını doğrulayın.
 - Yayından sonra ilgili canlı sayfaların açıldığını ve onaylanan değişikliklerin göründüğünü kontrol edin. Güncellemeyi ve doğrulama sonucunu ortak çalışma kaydına yazın.
 - “Canlıya al” talimatı commit veya push yetkisi vermez. Bunlar için ayrı talimat gerekir.
 

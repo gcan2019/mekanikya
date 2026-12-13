@@ -49,6 +49,7 @@ export default function QuoteForm(){
     let message:string;
     try {message=currentMessage(event.currentTarget);} catch(error){setDraft('');setStatus(error instanceof Error?error.message:'Bilgileri kontrol edin.');return;}
     setDraft(message);setStatus('');setCopyStatus('');
+    window.dispatchEvent(new CustomEvent('mekanikya:quote_form_submit',{detail:{form_name:'konveyor-rulosu'}}));
     window.open('https://wa.me/'+business.whatsapp+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
   }
   async function copyDraft(){
@@ -80,6 +81,6 @@ export default function QuoteForm(){
     <Button type="submit" className="submit-button"><MessageCircle size={19}/> WhatsApp’ta teklif iste <ArrowUpRight size={20}/></Button>
     <p className="privacy-note">Bilgileriniz bu sitede kaydedilmez. Numuneyi kargo ile gönderebilir, fotoğraf veya teknik resmi açılan WhatsApp sohbetine ekleyebilirsiniz.</p>
     {status && <p className="form-status" role="alert">{status}</p>}
-    {draft && <section className="quote-success" aria-label="Hazırlanan teklif mesajı"><h3>Teklif mesajınız hazır</h3><p>WhatsApp açılmadıysa aşağıdaki bağlantıyı kullanın. Mesaj henüz gönderilmedi.</p><pre>{draft}</pre><a className="cta" href={'https://wa.me/'+business.whatsapp+'?text='+encodeURIComponent(draft)} target="_blank" rel="noopener noreferrer">WhatsApp’ta devam et <ArrowUpRight size={18}/></a><Button type="button" variant="link" className="text-link" onClick={copyDraft}><Copy size={16}/> Mesajı kopyala</Button><p role="status">{copyStatus}</p></section>}
+    {draft && <section className="quote-success" aria-label="Hazırlanan teklif mesajı"><h3>Teklif mesajınız hazır</h3><p>WhatsApp açılmadıysa aşağıdaki düğmeyi kullanın. Mesaj henüz gönderilmedi.</p><pre>{draft}</pre><button type="button" className="cta" onClick={() => window.open('https://wa.me/' + business.whatsapp + '?text=' + encodeURIComponent(draft), '_blank', 'noopener,noreferrer')}>WhatsApp’ta devam et <ArrowUpRight size={18}/></button><Button type="button" variant="link" className="text-link" onClick={copyDraft}><Copy size={16}/> Mesajı kopyala</Button><p role="status">{copyStatus}</p></section>}
   </form>;
 }

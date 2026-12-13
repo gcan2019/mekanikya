@@ -1,6 +1,16 @@
 /* Only this service page: shared gallery layout with two balanced columns. */
 .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
-.gallery > div > img { object-fit: contain; }
+.galleryFive { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.photoFigure { margin: 0; min-width: 0; display: flex; flex-direction: column; }
+.gallery .photoFigure img { object-fit: contain; }
+.photoCaption { padding: 8px 6px 13px; text-align: center; color: #214e73; font-size: 14px; line-height: 1.5; font-weight: 600; overflow-wrap: anywhere; }
+.galleryFive .photoFigure:first-child { grid-area: 1/1/3/3; }
+.galleryFive .photoFigure:first-child > div { flex: 1; aspect-ratio: auto; }
+@media (max-width: 640px) {
+  .galleryFive { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .galleryFive .photoFigure:first-child { grid-area: auto / span 2; }
+  .galleryFive .photoFigure:first-child > div { flex: none; aspect-ratio: 3/2; }
+}
 @media (max-width: 480px) {
   .gallery { grid-template-columns: minmax(0,1fr); }
 }

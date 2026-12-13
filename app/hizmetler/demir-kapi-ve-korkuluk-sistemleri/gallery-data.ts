@@ -30,6 +30,11 @@ export const applicationPhotos = [
     caption: 'DK-05C-TR (Dekoratif Ferforje Duvar Üstü Korkuluk)',
     alt: 'Bahçe duvarı üzerinde dekoratif ferforje korkuluk, uygulama referansı',
   },
+  {
+    src: '/images/demir-kapi/dk-06-tr/merdiven-korkulugu.png',
+    caption: 'DK-06-TR (Merdiven Korkuluk ve Küpeşte Sistemi)',
+    alt: 'Dış mekân merdiveninde dikey profilli çelik korkuluk ve yuvarlak küpeşte, uygulama referansı',
+  },
 ];
 
 // Document identifiers are taken from existing PDFs, not new product codes.
@@ -62,6 +67,12 @@ export const technicalDocuments = [
     code: 'DK-05C-TR',
     name: 'Dekoratif Ferforje Duvar Üstü Korkuluk',
     href: '/images/demir-kapi/dk-05c-tr/DK-05C-TR-Urun-Katalogu.pdf',
+    draft: true,
+  },
+  {
+    code: 'DK-06-TR',
+    name: 'Merdiven Korkuluk ve Küpeşte Sistemi',
+    href: '/images/demir-kapi/dk-06-tr/MEKANIKYA_DK06_TR_Urun_Katalogu.pdf',
     draft: true,
   },
 ];

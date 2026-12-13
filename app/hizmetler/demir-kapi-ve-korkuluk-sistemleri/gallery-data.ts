@@ -25,6 +25,11 @@ export const applicationPhotos = [
     caption: 'DK-05A-TR (Modern Dikey Profilli Balkon Korkuluk Sistemi)',
     alt: 'Modern dikey profilli siyah çelik balkon korkuluğu, uygulama referansı',
   },
+  {
+    src: '/images/demir-kapi/dk-05c-tr/duvar-ustu-korkuluk.png',
+    caption: 'DK-05C-TR (Dekoratif Ferforje Duvar Üstü Korkuluk)',
+    alt: 'Bahçe duvarı üzerinde dekoratif ferforje korkuluk, uygulama referansı',
+  },
 ];
 
 // Document identifiers are taken from existing PDFs, not new product codes.
@@ -52,5 +57,11 @@ export const technicalDocuments = [
     name: 'Modern Dikey Profilli Balkon Korkuluk Sistemi',
     href: '/images/demir-kapi/dk-05a-tr/DK-05A-TR-Urun-Katalogu.pdf',
     draft: false,
+  },
+  {
+    code: 'DK-05C-TR',
+    name: 'Dekoratif Ferforje Duvar Üstü Korkuluk',
+    href: '/images/demir-kapi/dk-05c-tr/DK-05C-TR-Urun-Katalogu.pdf',
+    draft: true,
   },
 ];

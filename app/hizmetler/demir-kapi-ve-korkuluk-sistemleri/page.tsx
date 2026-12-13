@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { ArrowUpRight, FileText } from 'lucide-react';
 import { business } from '@/lib/catalog';
-import { getIndustrialServiceBySlug } from '@/lib/industrial-services-data';
+import { getActiveIndustrialServices, getIndustrialServiceBySlug } from '@/lib/industrial-services-data';
 import { ServiceDetailHeader, ServiceDetailActions } from '@/components/industrial-service-detail';
 import ServiceSolutions from '@/components/service-solutions';
 import { applicationPhotos, technicalDocuments } from './gallery-data';
@@ -10,6 +10,10 @@ import styles from './catalog.module.css';
 const service = getIndustrialServiceBySlug('demir-kapi-ve-korkuluk-sistemleri');
 const baseUrl = business.siteUrl || 'https://mekanikya.com.tr';
 const canonicalUrl = baseUrl + service.href;
+const relatedServices = getActiveIndustrialServices().filter(item => [
+  'tel-orgu-ve-panel-cit-sistemleri', 'metal-dograma',
+  'sundurma-ve-celik-cati-garaj-sistemleri', 'celik-merdiven-ve-platformlar',
+].includes(item.slug));
 
 export const metadata: Metadata = {
   title: { absolute: service.metaTitle },
@@ -145,10 +149,12 @@ export default function DoorRailingPage() {
       <div className="service-detail-copy" style={{ marginTop: 28 }}>
         <p>
           Projenizin diğer ihtiyaçları için{' '}
-          <a href="/hizmetler/tel-orgu-ve-panel-cit-sistemleri">tel örgü ve panel çit sistemleri</a>,{' '}
-          <a href="/hizmetler/metal-dograma">çelik konstrüksiyon ve metal doğrama</a>,{' '}
-          <a href="/hizmetler/sundurma-ve-celik-cati-garaj-sistemleri">sundurma ve çelik çatı / garaj sistemleri</a>{' '}
-          ve <a href="/hizmetler/celik-merdiven-ve-platformlar">çelik merdiven ve platformlar</a>{' '}
+          {relatedServices.map((item, index) => (
+            <span key={item.slug}>
+              {index > 0 ? (index === relatedServices.length - 1 ? ' ve ' : ', ') : ''}
+              <a href={item.href}>{item.title}</a>
+            </span>
+          ))}{' '}
           hizmetlerimizi de inceleyebilirsiniz.
         </p>
       </div>

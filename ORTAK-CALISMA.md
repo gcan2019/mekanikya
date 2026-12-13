@@ -4,8 +4,8 @@
 
 - **Aktif ajan:** ChatGPT (beklemede)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** HE-02-TR fotoğrafları ve orijinal PDF katalog eklendi; ikili dosya aktarımı doğrulandı, otomatik yayın sonucu bekleniyor.
-- **Son devir teslim kaydı:** 2026-12-13 — ChatGPT, HE-02-TR medya entegrasyonu.
+- **Aktif görev:** Kullanıcının belirttiği yedi hizmet pasife alındı; dört hizmet aktif, otomatik yayın doğrulaması bekleniyor.
+- **Son devir teslim kaydı:** 2026-12-13 — ChatGPT, yedi hizmetin pasife alınması.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -2525,4 +2525,16 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - **Dosya aktarımı:** Kullanıcının bağlı Google Drive hesabı ara aktarım olarak kullanıldı; orijinal PDF ve optimize WebP dosyalarının Git blob SHA değerleri birebir doğrulandı. Aynı yöntem sonraki ikili dosyalarda kullanılabilir.
 - **Değiştirilen dosyalar:** `app/hizmetler/hayvancilik-ekipmanlari/products.ts`, `app/hizmetler/hayvancilik-ekipmanlari/page.tsx`, `lib/industrial-services-data.ts`, `ORTAK-CALISMA.md` ve `public/images/hayvancilik/he-02-tr/` altında üç yeni medya dosyası.
 - **Doğrulama:** HE-01 dosyaları korunmuştur, yeni medya yolları aynı committe eklenir, iki katalog ve dört fotoğraf hedeflenir. Yerel build çalıştırılmadı; Cloudflare otomatik test/build sonucu henüz doğrulanmadı.
+- **Commit/push:** Atomik GitHub main güncellemesi; manuel deploy yok.
+
+
+### 2026-12-13 — ChatGPT: Yedi hizmetin pasife alınması
+
+- **Görev:** tersine-muhendislik-ve-talasli-imalat, calisma-tezgahlari, ozel-raf-ve-depo-sistemleri, sundurma-ve-celik-cati-garaj-sistemleri, metal-dograma, bakim-onarim, imalat-montaj hizmetlerini pasife almak.
+- **Tamamlananlar:** Aktif hizmet listesi 11'den 4'e indirildi. Pasif hizmetlerin URL'leri mevcut pasif sayfa standardına uygun şekilde notFound ve noindex ile kapatıldı; sayfa içerikleri silinmedi. Sitemap ve Hizmetlerimiz kartları ortak aktif listeden beslendiği için otomatik güncellenir. Demir Kapı sayfasındaki ilgili bağlantılar aktif listeye göre filtrelenir. Hizmetlerimiz giriş metni ve açıklaması aktif hizmetlere uyumlu hale getirildi.
+- **Aktif hizmetler:** tel-orgu-ve-panel-cit-sistemleri, demir-kapi-ve-korkuluk-sistemleri, hayvancilik-ekipmanlari, celik-merdiven-ve-platformlar.
+- **Değiştirilen dosyalar:** `lib/industrial-services-data.ts`, `app/hizmetler/tersine-muhendislik-ve-talasli-imalat/page.tsx`, `app/hizmetler/calisma-tezgahlari/page.tsx`, `app/hizmetler/ozel-raf-ve-depo-sistemleri/page.tsx`, `app/hizmetler/sundurma-ve-celik-cati-garaj-sistemleri/page.tsx`, `app/hizmetler/metal-dograma/page.tsx`, `app/hizmetler/bakim-onarim/page.tsx`, `app/hizmetler/imalat-montaj/page.tsx`, `app/hizmetler/demir-kapi-ve-korkuluk-sistemleri/page.tsx`, `ORTAK-CALISMA.md`.
+- **Yeni dosya:** Yok.
+- **Kapsam:** Ürün kataloğu, ayrı Makine Restorasyonu ve Tersine Mühendislik ve Teknik Çizim sayfaları, ana sayfa genel tanıtımı değiştirilmedi.
+- **Doğrulama:** Aktif liste ve URL korumaları kaynak düzeyinde doğrulandı, sayfaların içerikleri korunmuştur. Yerel build çalıştırılmadı; otomatik Cloudflare test/build ve canlı HTTP doğrulaması henüz tamamlanmadı.
 - **Commit/push:** Atomik GitHub main güncellemesi; manuel deploy yok.

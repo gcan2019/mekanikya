@@ -42,9 +42,9 @@ export const industrialServicesOverview = {
   title: 'Hizmetlerimiz',
   metaTitle: 'Hizmetlerimiz | Metal Doğrama ve Endüstriyel İmalat | Mekanikya',
   metaDescription:
-    'Merzifon, Amasya ve çevresinde metal doğrama, çelik merdiven ve platform, bakım-onarım, kaynaklı imalat, montaj, proje ve talaşlı imalat hizmetleri.',
+    'Merzifon, Amasya ve çevresinde tel örgü ve panel çit, demir kapı ve korkuluk, hayvancılık ekipmanları, çelik merdiven ve platform çözümleri.',
   introParagraphs: [
-    'Mekanikya olarak standart makine ve ekipman satışımızın yanında; atölye ve sahada ölçüye özel metal doğrama, çelik konstrüksiyon, bakım-onarım ve mühendislik hizmetleri de sunuyoruz.',
+    'Mekanikya olarak standart makine ve ekipman satışımızın yanında; konutlar, işletmeler ve hayvancılık tesisleri için ölçüye özel metal çözümleri sunuyoruz.',
     'Yerinde keşiften teknik çizime, kaynaklı imalattan montaja kadar işin kapsamını birlikte belirliyor, Merzifon merkezli olarak Amasya ve çevre illerde tek muhatap üzerinden çalışıyoruz.',
   ],
   cardLinkLabel: 'İNCELE',
@@ -60,14 +60,7 @@ export const activeIndustrialServiceSlugs: readonly IndustrialServiceSlug[] = [
   'tel-orgu-ve-panel-cit-sistemleri',
   'demir-kapi-ve-korkuluk-sistemleri',
   'hayvancilik-ekipmanlari',
-  'imalat-montaj',
-  'bakim-onarim',
-  'metal-dograma',
-  'sundurma-ve-celik-cati-garaj-sistemleri',
   'celik-merdiven-ve-platformlar',
-  'tersine-muhendislik-ve-talasli-imalat',
-  'calisma-tezgahlari',
-  'ozel-raf-ve-depo-sistemleri',
 ] as const;
 
 export const industrialServices: IndustrialServiceItem[] = [

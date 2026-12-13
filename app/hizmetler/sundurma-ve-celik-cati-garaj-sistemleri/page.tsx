@@ -1,10 +1,14 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import IndustrialServiceDetail from '@/components/industrial-service-detail';
 import { business } from '@/lib/catalog';
-import { getIndustrialServiceBySlug } from '@/lib/industrial-services-data';
+import { activeIndustrialServiceSlugs, getIndustrialServiceBySlug } from '@/lib/industrial-services-data';
 
 const service = getIndustrialServiceBySlug('sundurma-ve-celik-cati-garaj-sistemleri');
+const isActive = activeIndustrialServiceSlugs.includes(service.slug);
+
 export const metadata: Metadata = {
+  robots: { index: isActive, follow: isActive },
   title: service.metaTitle,
   description: service.metaDescription,
   alternates: { canonical: business.siteUrl + service.href },
@@ -19,6 +23,7 @@ const photographs = [
 ];
 
 export default function SundurmaPage() {
+  if (!isActive) notFound();
   return (
     <IndustrialServiceDetail service={service}>
       <p style={{ marginTop: 32 }}>

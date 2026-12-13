@@ -12,7 +12,7 @@ export const applicationPhotos = [
   },
   {
     src: '/images/demir-kapi/dk-03-tr/fabrika-raysiz.webp',
-    caption: 'DK-03-TR (Konsol Tipi Raysız Fabrika Kapısı)',
+    caption: 'DK-03-TR (Motorlu Konsol Tipi Raysız Kayar Kapı)',
     alt: 'Fabrika girişinde motorlu konsol tipi raysız kayar kapı, uygulama referansı',
   },
   {

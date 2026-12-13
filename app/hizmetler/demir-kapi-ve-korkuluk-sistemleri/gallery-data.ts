@@ -37,15 +37,9 @@ export const technicalDocuments = [
     draft: true,
   },
   {
-    code: 'DK-03-TR Rev.01',
-    name: 'Motorlu Konsol Tipi Raysız Kayar Kapı — Teknik Referans',
-    href: '/images/demir-kapi/dk-03-tr/MEKANIKYA_DK03TR_Rev01_Motorlu_Teknik_Referans.pdf',
-    draft: true,
-  },
-  {
-    code: 'DK-03-TR Rev.00',
-    name: 'Konsol Tipi Raysız Kapı — Teknik Katalog',
-    href: '/images/demir-kapi/dk-03-tr/DK-03-TR-Konsol-Tipi-Raysiz-Kapi-Katalog.pdf',
-    draft: true,
+    code: 'DK-03-TR',
+    name: 'Konsol Tipi Raysız Kayar Kapı Sistemi',
+    href: '/images/demir-kapi/dk-03-tr/DK-03-TR-Urun-Katalogu.pdf',
+    draft: false,
   },
 ];

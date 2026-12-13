@@ -3,6 +3,7 @@ import { ArrowUpRight, FileText } from 'lucide-react';
 import { business } from '@/lib/catalog';
 import { getIndustrialServiceBySlug } from '@/lib/industrial-services-data';
 import { ServiceDetailHeader, ServiceDetailActions } from '@/components/industrial-service-detail';
+import ServiceSolutions from '@/components/service-solutions';
 import { applicationPhotos, technicalDocuments } from './gallery-data';
 import styles from './catalog.module.css';
 
@@ -53,6 +54,7 @@ export default function DoorRailingPage() {
         ))}
       </div>
       <p className="service-detail-notice">Görseller uygulama referansı niteliğindedir.</p>
+      <ServiceSolutions title={service.listTitle} items={service.items} />
       <ServiceDetailActions service={service} />
       <section className={styles.documents} aria-labelledby="technical-documents">
         <h2 id="technical-documents">Teknik kataloglar ({technicalDocuments.length})</h2>

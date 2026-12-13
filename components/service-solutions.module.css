@@ -1,0 +1,13 @@
+/* Shared industrial-service standard: semantic HTML, no per-item cards. */
+.section { margin: 21px 0 28px; min-width: 0; }
+.section h2 { font-size: clamp(22px, 2.4vw, 32px) !important; line-height: 1.25 !important; letter-spacing: -.4px; margin: 0 0 13px; color: #214e73; }
+.list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 34px; list-style: disc outside; padding: 0 0 0 1.25em; margin: 0; color: #374151; font-size: 16px; line-height: 1.6; }
+.list li { min-width: 0; overflow-wrap: break-word; }
+.list li::marker { color: #526977; }
+@media (max-width: 1024px) {
+  .list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 21px; }
+}
+@media (max-width: 640px) {
+  .section { margin: 21px 0; }
+  .list { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}

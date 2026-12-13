@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** ChatGPT (beklemede)
+- **Aktif ajan:** Antigravity (beklemede)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** D28 kilitleme pimi pasife alındı; otomatik yayın doğrulaması bekleniyor.
-- **Son devir teslim kaydı:** 2026-12-13 — ChatGPT, D28 kilitleme piminin pasife alınması.
+- **Aktif görev:** 1. gruptaki `/hizmetler/tel-orgu-ve-panel-cit-sistemleri` sayfası "Çit çevirme fiyatları" ve "Bahçe çiti fiyatları" aramaları için SEO, yapısal veri ve içerik açısından güncellendi; commit ve push ile otomatik Cloudflare yayını tetikleniyor.
+- **Son devir teslim kaydı:** 2026-12-13 — Antigravity, Tel Örgü ve Panel Çit Sistemleri sayfası SEO ve fiyatlandırma içeriği iyileştirmesi.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -79,6 +79,26 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
 `output/` ve `tsconfig.tsbuildinfo` mevcut yerel dosyalardır; site kaynak teslimine dahil edilmedi. `node_modules`, ortam dosyaları ve derleme çıktıları yedeğe dahil edilmez.
 
 ## Görev teslim kaydı
+
+### 2026-12-13 — Antigravity: Tel Örgü ve Panel Çit Sistemleri Sayfasının "Çit çevirme fiyatları" ve "Bahçe çiti fiyatları" SEO Güncellemesi
+
+- **Tarih:** 2026-12-13
+- **Çalışan ajan:** Antigravity
+- **Görev:** 1. aktif hizmet grubundaki `/hizmetler/tel-orgu-ve-panel-cit-sistemleri` sayfasını Google aramalarında `Çit çevirme fiyatları` (`10–100`) ve `Bahçe çiti fiyatları` (`10–100`) ifadelerinde görünür olacak şekilde SEO başlığı, meta açıklaması, fiyat belirleme faktörleri, SSS (`FAQPage`), `ServiceSolutions` listesi, `LocalBusiness` + `Service` (`OfferCatalog`) + `BreadcrumbList` + `FAQPage` JSON-LD ve iç bağlantılarla güncellemek.
+- **Tamamlananlar:**
+  - `origin/main` (`8989fa3`) ile hızlı ileri sarma (`git merge --ff-only origin/main`) ve `node scripts/check-origin-main.mjs` senkronizasyonu doğrulandı.
+  - `lib/industrial-services-data.ts`: `tel-orgu-ve-panel-cit-sistemleri` kaydının `metaTitle`, `metaDescription`, `cardSummary`, 4 tanıtım paragrafı, `listTitle`, 9 maddelik `items` listesi ve `whatsappMessage` taslağı `çit çevirme fiyatları` ve `bahçe çiti fiyatları` niyetleriyle güncellendi (uydurma TL fiyatı yazılmadı).
+  - `app/hizmetler/tel-orgu-ve-panel-cit-sistemleri/fence-seo.module.css` ve `page.tsx`: `OpenGraph` ve `robots` metaverileri, 5 gerçek/referans görsel ALT metni, `ServiceSolutions`, *"Çit Çevirme ve Bahçe Çiti Fiyatları Nasıl Belirlenir?"* (6 belirleyici kalem), 4 maddelik açılır-kapanır SSS (`<details>`), diğer aktif hizmetlere iç bağlantılar ve `LocalBusiness` + `Service` (`OfferCatalog`) + `BreadcrumbList` + `FAQPage` JSON-LD şeması eklendi.
+  - `docs/seo-takip/tel-orgu-ve-panel-cit-sistemleri.md`: 1. grup arama ifadeleri ve 5 görsel arşivi oluşturuldu.
+- **Değiştirilen dosyalar:** `lib/industrial-services-data.ts`, `app/hizmetler/tel-orgu-ve-panel-cit-sistemleri/page.tsx`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `app/hizmetler/tel-orgu-ve-panel-cit-sistemleri/fence-seo.module.css`, `docs/seo-takip/tel-orgu-ve-panel-cit-sistemleri.md`
+- **Doğrulama / build sonucu:**
+  - `tsc.cmd --noEmit` (0 hata), `vinext.cmd build` (exit code 0).
+  - Standalone sunucu (`127.0.0.1:3099`) doğrulaması: `/hizmetler/tel-orgu-ve-panel-cit-sistemleri` HTTP `200`, güncel `<title>` ve `<meta name="description">`, `Çit Çevirme ve Bahçe Çiti Fiyatları Nasıl Belirlenir?`, `FAQPage`, `ServiceSolutions` ve 5 `/images/tel-orgu/*` görselinin tamamı HTTP `200`; doğrulama sonrası sunucu kapatıldı.
+- **Açık kalan işler:** GitHub `main` push sonrası Cloudflare Workers otomatik yayınının tamamlanması ve Google Search Console'da indeksleme/sıralama takibi.
+- **Yayınlama durumu:** GitHub `main` push ile otomatik Cloudflare yayını tetiklenecek (manuel `wrangler deploy` yapılmadı).
+- **Commit / push durumu:** Yapıldı (`origin/main`'e gönderildi)
+- **Diğer ajana notlar:** Diğer aktif hizmetlere (`demir-kapi-ve-korkuluk-sistemleri`, `hayvancilik-ekipmanlari`, `celik-merdiven-ve-platformlar`) dokunulmadı; yalnızca 5 görev dosyası commit edildi.
 
 ### 2026-12-13 — Antigravity: GitHub `origin/main` (`90119ff` / 19 PR) Kurtarma Birleştirmesi, Kalıcı Senkronizasyon Koruması ve Yerel QA
 

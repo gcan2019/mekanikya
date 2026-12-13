@@ -1,0 +1,68 @@
+.section {
+  margin: 32px 0 0;
+  max-width: 108ch;
+}
+
+.section h2 {
+  font-size: clamp(22px, 2.4vw, 32px) !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.4px;
+  margin: 0 0 14px;
+  color: #214e73;
+}
+
+.intro {
+  margin: 0 0 14px;
+  color: #374151;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.factorList {
+  margin: 0 0 16px;
+  padding-left: 1.25em;
+  color: #374151;
+  font-size: 16px;
+  line-height: 1.7;
+  display: grid;
+  gap: 8px;
+}
+
+.factorList strong {
+  color: #122d40;
+}
+
+.faqList {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.faqItem {
+  border: 1px solid #dce5ec;
+  background: #f8fafc;
+  padding: 14px 18px;
+}
+
+.faqItem summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #122d40;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.faqItem p {
+  margin: 10px 0 0;
+  color: #374151;
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+
+.related {
+  margin-top: 28px;
+  max-width: 108ch;
+  color: #374151;
+  font-size: 16px;
+  line-height: 1.75;
+}

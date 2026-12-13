@@ -110,9 +110,9 @@ export const industrialServices: IndustrialServiceItem[] = [
   "slug": "tel-orgu-ve-panel-cit-sistemleri",
   "href": "/hizmetler/tel-orgu-ve-panel-cit-sistemleri",
   "title": "Tel Örgü ve Panel Çit Sistemleri",
-  "metaTitle": "Merzifon Tel Örgü ve Panel Çit Montajı | Mekanikya",
-  "metaDescription": "Merzifon ve Amasya’da bahçe çiti, galvaniz panel çit ve tel örgü montajı için keşif, direk seçimi ve uygulama planlaması. Çevre çitiniz için fiyat teklifi alın.",
-  "cardSummary": "Bahçe, tarım arazisi ve işletmeler için tel örgü ve panel çit çözümleri.",
+  "metaTitle": "Merzifon Çit Çevirme, Bahçe Çiti ve Panel Çit Fiyatları | Mekanikya",
+  "metaDescription": "Merzifon ve Amasya'da bahçe çiti fiyatları ve çit çevirme fiyatları için tel örgü, galvaniz panel çit ve çim çit keşif, montaj ve özel fiyat teklifi alın.",
+  "cardSummary": "Bahçe çiti, arazi çit çevirme, tel örgü, panel çit ve çim çit çözümleri; yerinde keşif ve projeye özel fiyat teklifi.",
   "image": "/images/tel-orgu/saha-fotografi.jpeg",
   "imageAlt": "Panel çit ve yeşil çim çit rulolarının bulunduğu saha fotoğrafı",
   "galleryImages": [
@@ -122,17 +122,27 @@ export const industrialServices: IndustrialServiceItem[] = [
     "/images/tel-orgu/baglanti.webp"
   ],
   "paragraphs": [
-    "Mekanikya Endüstriyel olarak bahçeler, tarım arazileri, müstakil konutlar ve sanayi tesisleri için kullanım amacına ve bütçeye uygun çevre çit çözümleri geliştiriyoruz. Çevrilecek alanın özelliklerini ve güvenlik ihtiyacınızı belirleyerek tel örgü, panel çit ve galvaniz panel çit seçenekleri arasından sahanıza uygun sistemi seçiyoruz.",
-    "Gerektiğinde yerinde keşif ve ölçülendirme yapıyoruz. Arazi eğimi, mevcut duvarlar ve araç geçişleri gibi sahaya özgü koşulları dikkate alarak çit hattını, direk yerleşimini ve montaj yöntemini belirliyoruz. Teknik çizim gereken uygulamalarda önerdiğimiz çözümü teklifimizle birlikte sunuyoruz.",
-    "Projeye özel teklifimizde kullanılacak malzemeleri, montaj kapsamını ve teslim koşullarını açıkça belirtiyoruz. Malzeme tedarikinden montaj ve uygulama kontrolüne kadar işi tek elden organize ediyoruz.",
-    "Merzifon, Amasya ve çevresindeki tel örgü ve panel çit ihtiyaçlarınız için konumunuzu, yaklaşık çit uzunluğunu ve varsa alanın fotoğraflarını WhatsApp üzerinden paylaşabilirsiniz."
+    "Mekanikya Endüstriyel olarak bahçeler, tarım arazileri, müstakil konutlar ve sanayi tesisleri için kullanım amacına ve bütçeye uygun bahçe çiti ve çevre çit çevirme çözümleri geliştiriyoruz. Çevrilecek alanın özelliklerini ve güvenlik ihtiyacınızı belirleyerek tel örgü, galvaniz panel çit ve çim çit seçenekleri arasından sahanıza uygun sistemi seçiyoruz.",
+    "Gerektiğinde yerinde keşif ve ölçülendirme yapıyoruz. Arazi eğimi, mevcut beton duvarlar, direk yerleşimi ve araç geçişleri gibi sahaya özgü koşulları dikkate alarak çit hattını ve montaj yöntemini belirliyoruz. Teknik çizim gereken uygulamalarda önerdiğimiz çözümü teklifimizle birlikte sunuyoruz.",
+    "Bahçe çiti fiyatları ve çit çevirme fiyatları; toplam hat uzunluğu, istenen yükseklik, seçilen tel örgü veya panel çit tipi, zemin ya da duvar üstü montaj durumu ve kapı ihtiyacına göre projeye özel hesaplanır. Teklifimizde kullanılacak malzemeleri, montaj kapsamını ve teslim koşullarını açıkça belirtir; malzeme tedarikinden montaj ve uygulama kontrolüne kadar işi tek elden organize ederiz.",
+    "Merzifon merkezli olarak Amasya, Suluova, Havza, Gümüşhacıköy ve çevresindeki tel örgü, panel çit ve bahçe çiti ihtiyaçlarınız için konumunuzu, yaklaşık çit uzunluğunu ve varsa alanın fotoğraflarını WhatsApp üzerinden paylaşarak güncel fiyat teklifi alabilirsiniz."
   ],
-  "listTitle": "",
-  "items": [],
+  "listTitle": "Sunduğumuz Tel Örgü, Panel Çit ve Bahçe Çiti Çözümlerinden Bazıları",
+  "items": [
+    "Bahçe çiti ve müstakil konut çevre çiti uygulamaları",
+    "Arazi, tarla ve bağ-bahçe çit çevirme sistemleri",
+    "Galvaniz ve PVC kaplı tel örgü montajı",
+    "Galvaniz panel çit sistemleri",
+    "Beton bahçe duvarı üstü panel çit uygulamaları",
+    "Yeşil çim çit (dekoratif çit) uygulamaları",
+    "Fabrika, depo ve sanayi tesisi çevre güvenliği çitleri",
+    "Çit direği, gergi teli, payanda ve kelepçe montajı",
+    "Çit hattına uyumlu bahçe ve araç giriş kapısı entegrasyonu"
+  ],
   "ctaTitle": "",
   "ctaText": "",
   "ctaButton": "Fiyat Teklifi Al",
-  "whatsappMessage": "Merhaba, tel örgü ve panel çit için fiyat teklifi almak istiyorum.\nKonum:\nYaklaşık hat uzunluğu:\nİstenen yükseklik:"
+  "whatsappMessage": "Merhaba, bahçe çiti ve çit çevirme fiyatları hakkında teklif almak istiyorum.\nÇit türü (tel örgü / panel çit / çim çit):\nKonum (il/ilçe):\nYaklaşık hat uzunluğu (metre):\nİstenen yükseklik:\nZemin durumu (toprak / beton duvar üstü):"
 },
   {
     slug: 'kamelya-ve-metal-bahce-mobilyalari',

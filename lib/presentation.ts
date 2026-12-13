@@ -18,7 +18,7 @@ export const categories = [
     id: 'fabrika-tasima',
     title: 'Atölye ve Fabrika Taşıma Ekipmanları',
     description:
-      'Devirmeli talaş ve hurda arabaları, istiflenebilir metal kasalar, sac/levha, profil, abkant kalıp ve tüp taşıma sistemleri.',
+      'Devirmeli talaş ve hurda arabaları, istiflenebilir metal kasalar, sac/levha ve profil taşıma sistemleri.',
   },
 ];
 
@@ -59,13 +59,11 @@ export const priorityOrder: string[] = [
   'calisma-tezgahi',
   'rulolu-destek-sehpasi',
 
-  // 3. Atölye ve Fabrika Taşıma Ekipmanları (6)
+  // 3. Atölye ve Fabrika Taşıma Ekipmanları (4)
   'talas-hurda-arabasi',
   'metal-tasima-kasasi',
   'sac-levha-tasima-arabasi',
   'profil-tasima-arabasi',
-  'abkant-kalip-arabasi',
-  'tup-tasima-kafesi',
 ];
 
 const allItems = [...products, ...additionalProducts];

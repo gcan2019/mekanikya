@@ -4,8 +4,8 @@
 
 - **Aktif ajan:** ChatGPT (beklemede)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** Kullanıcının belirttiği yedi hizmet pasife alındı; dört hizmet aktif, otomatik yayın doğrulaması bekleniyor.
-- **Son devir teslim kaydı:** 2026-12-13 — ChatGPT, yedi hizmetin pasife alınması.
+- **Aktif görev:** Abkant kalıp taşıma arabası ve tüp taşıma kafesi pasife alındı; otomatik yayın doğrulaması bekleniyor.
+- **Son devir teslim kaydı:** 2026-12-13 — ChatGPT, iki ürünün pasife alınması.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -2538,3 +2538,12 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - **Kapsam:** Ürün kataloğu, ayrı Makine Restorasyonu ve Tersine Mühendislik ve Teknik Çizim sayfaları, ana sayfa genel tanıtımı değiştirilmedi.
 - **Doğrulama:** Aktif liste ve URL korumaları kaynak düzeyinde doğrulandı, sayfaların içerikleri korunmuştur. Yerel build çalıştırılmadı; otomatik Cloudflare test/build ve canlı HTTP doğrulaması henüz tamamlanmadı.
 - **Commit/push:** Atomik GitHub main güncellemesi; manuel deploy yok.
+
+
+### 2026-12-13 — ChatGPT: İki ürünün pasife alınması
+
+- **Görev:** Abkant kalıp taşıma ve saklama arabaları (`abkant-kalip-arabasi`) ve tüp taşıma arabaları ve sabit depolama kafesleri (`tup-tasima-kafesi`) pasife alınması.
+- **Tamamlananlar:** İki ürünün kaynak durumları inactive yapıldı, aktif katalog sırasından çıkarıldı. Mevcut getProductContent koruması doğrudan ürün URL'lerini kapatır; katalog, sitemap ve statik ürün parametreleri pasif ürünleri dışlar. Taşıma kategorisi açıklaması güncellendi. Ürün verileri ve görselleri korunmuştur.
+- **Değiştirilen dosyalar:** `lib/additional-products.ts`, `lib/presentation.ts`, `ORTAK-CALISMA.md`.
+- **Doğrulama:** İki kayıt ve aktif sıra kaynak düzeyinde kontrol edildi. D1 verileri değiştirilmedi; mevcut kod koruması pasif ürünleri D1 kayıtlarından bağımsız gizler. Yerel build yapılmadı; otomatik Cloudflare test/build ve canlı doğrulama bekleniyor.
+- **Commit/push:** GitHub main üzerinden atomik güncelleme; manuel deploy yok.

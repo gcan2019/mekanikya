@@ -561,7 +561,7 @@ export const additionalProducts:InquiryProduct[] = [
   ],
   "note": "Kalıp yerleşimi ve taşıma uygunluğu teknik resim ve yük bilgisiyle netleştirilir.",
   "source": "https://www.fersametal.com.tr/products/abkant-kalip-tasima-arabasi",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "sac-stoklama-rafi",
@@ -864,7 +864,7 @@ export const additionalProducts:InquiryProduct[] = [
   ],
   "note": "Depolama kafesi otomatik olarak kaldırma ekipmanı sayılmaz. Kaldırma talebi varsa bağlantılar, yük ve uygunluk ayrıca değerlendirilir.",
   "source": "https://emapro-metal.com/products",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "microtrac-mini-bahce-traktoru",

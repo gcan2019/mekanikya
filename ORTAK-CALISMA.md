@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** Antigravity (beklemede)
+- **Aktif ajan:** ChatGPT (beklemede)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** MEKANİKYA ortak çalışma düzeni yenilendi (`AGENTS.md` ve `ORTAK-CALISMA.md`): GitHub `main` tek yetkili kaynak, ChatGPT GitHub üzerinde bağımsız geliştirme yapabilir, tamamlanan işler yerel alanda bekletilmeden commit/push edilir ve Cloudflare otomatik yayını aktif kalır.
-- **Son devir teslim kaydı:** 2026-12-13 — Antigravity, çalışma düzeni yeniden yapılandırması ve tam `origin/main` senkronizasyonu.
+- **Aktif görev:** Demir Kapı ve Korkuluk Sistemleri sayfasının onaylı beş paragraflık tanıtım metni ve alt bölümde ilgili hizmet bağlantıları; kaynak kapsam kontrolü tamamlandı.
+- **Son devir teslim kaydı:** 2026-12-13 — ChatGPT, Demir Kapı ve Korkuluk Sistemleri tanıtım metni.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -2471,3 +2471,18 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - **Yayınlama durumu:** Otomatik Cloudflare yayını GitHub `main` üzerinden aktif (`auto_build_enabled: true`).
 - **Commit / push durumu:** Yapıldı.
 - **Diğer ajana notlar:** ChatGPT artık GitHub `main` (veya GitHub PR/doğrudan düzenleme akışı) üzerinden hiçbir yerel onay/yetki engeli olmadan bağımsız geliştirme yapabilir; yerel Antigravity kopyası bir sonraki görev başında `origin/main` ile otomatik senkronize olacaktır.
+
+
+### 2026-12-13 — ChatGPT: Demir Kapı ve Korkuluk Sistemleri tanıtım metni
+
+- **Tarih:** 2026-12-13
+- **Çalışan ajan:** ChatGPT (GitHub)
+- **Görev:** Kullanıcının onayladığı beş paragraflık tanıtım metnini uygulamak.
+- **Tamamlananlar:** Eski tekrar içeren metin değiştirildi; dört ilgili hizmet bağlantısı sayfa altına alındı. 18 maddelik çözüm listesi, fotoğraflar, kataloglar, teklif butonu ve metadata korundu.
+- **Değiştirilen dosyalar:** `lib/industrial-services-data.ts`, `app/hizmetler/demir-kapi-ve-korkuluk-sistemleri/page.tsx`, `ORTAK-CALISMA.md`.
+- **Oluşturulan yeni dosyalar:** Yok.
+- **Doğrulama / build sonucu:** Onaylı metin, 18 maddelik liste, mevcut bağlantılar ve değişiklik kapsamı kaynak düzeyinde doğrulandı. Yerel build çalıştırılmadı; Cloudflare otomatik test/build sonucu bu kayıt oluşturulduğunda henüz mevcut değil.
+- **Açık kalan işler:** Otomatik yayın ve canlı görünüm doğrulaması.
+- **Yayınlama durumu:** GitHub main otomatik Cloudflare akışı kullanılacak; bu kayıtta canlı yayın doğrulanmış değildir.
+- **Commit / push durumu:** Bu kayıt değişikliklerle aynı atomik commit kapsamında hazırlanmıştır.
+- **Diğer ajana notlar:** Yeni göreve başlamadan önce origin/main ile senkronize olun. HE-01 dahil diğer hizmetler ve Hizmetlerimiz giriş tasarımı bu görevin dışındadır.

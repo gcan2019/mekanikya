@@ -108,20 +108,6 @@ export default function DoorRailingPage() {
       <ServiceDetailHeader title={service.title} />
       <div className="service-detail-copy">
         {service.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-        <p>
-          Merzifon merkezli atölyemizden Amasya, Suluova, Havza ve Gümüşhacıköy çevresindeki talepler için
-          yerinde keşif, fason imalat ve montaj organizasyonu sunuyoruz. Bahçe çevresi uygulamalarında{' '}
-          <a href="/hizmetler/tel-orgu-ve-panel-cit-sistemleri">tel örgü ve panel çit sistemleri</a>,
-          yapısal çelik işlerinde{' '}
-          <a href="/hizmetler/metal-dograma">çelik konstrüksiyon ve metal doğrama</a>, araç ve bina
-          girişlerinde{' '}
-          <a href="/hizmetler/sundurma-ve-celik-cati-garaj-sistemleri">
-            sundurma ve çelik çatı / garaj sistemleri
-          </a>
-          , kat erişimlerinde ise{' '}
-          <a href="/hizmetler/celik-merdiven-ve-platformlar">çelik merdiven ve platformlar</a>{' '}
-          sayfalarımızı da inceleyebilirsiniz.
-        </p>
       </div>
       <div className={`service-detail-gallery ${applicationPhotos.length === 5 ? styles.galleryFive : styles.gallery}`} aria-label="Demir kapı ve korkuluk uygulama görselleri">
         {applicationPhotos.map((photo, index) => (
@@ -156,6 +142,16 @@ export default function DoorRailingPage() {
           ))}
         </div>
       </section>
+      <div className="service-detail-copy" style={{ marginTop: 28 }}>
+        <p>
+          Projenizin diğer ihtiyaçları için{' '}
+          <a href="/hizmetler/tel-orgu-ve-panel-cit-sistemleri">tel örgü ve panel çit sistemleri</a>,{' '}
+          <a href="/hizmetler/metal-dograma">çelik konstrüksiyon ve metal doğrama</a>,{' '}
+          <a href="/hizmetler/sundurma-ve-celik-cati-garaj-sistemleri">sundurma ve çelik çatı / garaj sistemleri</a>{' '}
+          ve <a href="/hizmetler/celik-merdiven-ve-platformlar">çelik merdiven ve platformlar</a>{' '}
+          hizmetlerimizi de inceleyebilirsiniz.
+        </p>
+      </div>
     </main>
   );
 }

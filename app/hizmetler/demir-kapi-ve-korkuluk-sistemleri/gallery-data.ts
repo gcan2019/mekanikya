@@ -40,8 +40,8 @@ export const technicalDocuments = [
   },
   {
     code: 'DK-03-TR Rev.00',
-    name: 'Konsol Tipi Raysız Kapı — Önceki Revizyon',
-    href: '/images/demir-kapi/dk-03-tr/DK-03-TR-Rev00.pdf',
+    name: 'Konsol Tipi Raysız Kapı — Teknik Katalog',
+    href: '/images/demir-kapi/dk-03-tr/DK-03-TR-Konsol-Tipi-Raysiz-Kapi-Katalog.pdf',
     draft: true,
   },
 ];

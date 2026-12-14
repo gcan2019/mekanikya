@@ -61,6 +61,7 @@ export const activeIndustrialServiceSlugs: readonly IndustrialServiceSlug[] = [
   'demir-kapi-ve-korkuluk-sistemleri',
   'hayvancilik-ekipmanlari',
   'celik-merdiven-ve-platformlar',
+  'metal-dograma',
 ] as const;
 
 export const industrialServices: IndustrialServiceItem[] = [
@@ -366,7 +367,7 @@ export const industrialServices: IndustrialServiceItem[] = [
     title: 'Çelik Konstrüksiyon ve Metal Doğrama',
     metaTitle: 'Merzifon Çelik Konstrüksiyon ve Metal Doğrama | Mekanikya',
     metaDescription:
-      "Merzifon ve Amasya'da çelik konstrüksiyon, metal bölme sistemleri, özel metal çerçeve, taşıyıcı profil işçiliği ve kaynaklı doğrama uygulamaları için teklif alın.",
+      "Merzifon ve Amasya'da çelik konstrüksiyon, metal sera kapısı, özel metal çerçeve, metal bölme ve kaynaklı doğrama uygulamaları için teklif alın.",
     cardSummary:
       'Atölye, depo ve üretim alanları için ölçüye özel çelik konstrüksiyon, metal bölme panelleri, çerçeve ve yapısal doğrama imalatları.',
     image: '/images/fason-kaynak-isleri.png',
@@ -380,6 +381,7 @@ export const industrialServices: IndustrialServiceItem[] = [
     paragraphs: [
       'İş yerleri, atölyeler, depolar ve ticari yapılar için ölçüye özel çelik konstrüksiyon ve metal doğrama işleri gerçekleştiriyoruz. Yerinde keşif ve ölçülendirme ile kullanım amacına uygun profil kesiti, sac kalınlığı ve bağlantı detaylarını belirliyoruz.',
       'İş yeri ve depo içi metal bölme panelleri, tel veya sac seperatör sistemleri, çelik çatı makasları, özel ölçü metal çerçeve, kapak ve menhol imalatları ile mevcut yapısal doğramaların kaynaklı güçlendirme işlerini yürütüyoruz.',
+      'Bahçe seraları ve küçük ölçekli tarımsal üretim alanları için mevcut açıklığa göre uyarlanabilir, tek kanatlı menteşeli metal sera kapısı imalat taleplerini değerlendiriyoruz. Kaplama ve montaj detayları ihtiyaca göre belirlenir.',
       'Merzifon, Amasya ve çevresinde yapısal metal doğrama ve çelik konstrüksiyon ihtiyaçlarınızda müşteriye özel tasarım, malzeme tedariki ve montaj organizasyonunu tek muhatap üzerinden planlıyoruz.',
     ],
     listTitle: 'Sunduğumuz Çelik Konstrüksiyon ve Metal Doğrama İşlerinden Bazıları',
@@ -387,6 +389,7 @@ export const industrialServices: IndustrialServiceItem[] = [
       'İş yeri ve depo içi metal bölme ve tel/sac pano sistemleri',
       'Çelik çatı makası, pergole ve taşıyıcı konstrüksiyon ayakları',
       'Özel ölçü metal çerçeve, kapak, mazgal ve menhol imalatı',
+      'Metal sera kapıları ve mevcut sera girişlerinin yenilenmesi',
       'Atölye ve depo girişleri için yardımcı taşıyıcı doğrama konstrüksiyonları',
       'Mevcut metal doğrama ve bağlantı elemanlarının kaynaklı tamir ve güçlendirmesi',
       'Astar ve endüstriyel boya uygulamalarıyla saha montaj organizasyonu',

@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** ChatGPT (CK-04A-TR sayfa düzeni)
-- **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** Çelik Konstrüksiyon ve Metal Doğrama sayfası, Demir Kapı ve Korkuluk Sistemleri ile aynı fotoğraf galerisi, çözüm listesi ve teknik katalog kartı düzenine geçirildi; kaynak kontrolü tamamlandı, otomatik yayın doğrulaması gerekiyor.
-- **Son devir teslim kaydı:** 2026-12-14 — ChatGPT, CK-04A-TR sayfa düzeni.
+- **Aktif ajan:** ChatGPT (Demir Kapı ve Korkuluk hizmet kartı)
+- **Son ek görev:** Kullanıcının gönderdiği saha fotoğrafı yalnızca Hizmetlerimiz ana sayfasındaki Demir Kapı ve Korkuluk Sistemleri kartına bağlandı. WebP optimizasyonu ve kartta alt kısma odaklanma uygulandı; detay sayfası ve diğer kartlar korunuyor.
+- **Aktif görev:** Kaynak değişiklikleri hazır; otomatik yayın ve görsel QA kontrolü gerekiyor. Önceki CK-04A-TR sayfa düzeninin otomatik yayın doğrulaması da bekliyor.
+- **Son devir teslim kaydı:** 2026-12-14 — ChatGPT, Demir Kapı ve Korkuluk hizmet kartı.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -2600,3 +2600,10 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - `app/hizmetler/metal-dograma/page.tsx`: mevcut ortak başlık, çözümler ve CTA bileşenleri; Demir Kapı sayfasının mevcut galeri/katalog CSS modülü; üstte hizmet metni, altında fotoğraf galerisi, çözümler, CTA, PDF katalog kartı. Model bazlı uzun teknik metin kaldırıldı; PDF içeriği değişmedi.
 - `app/hizmetler/metal-dograma/gallery-data.ts`: yalnızca CK-04A-TR fotoğrafı ve PDF, diğer eski stok/ürün görselleri sayfa galerisinde kullanılmıyor; dosyalar silinmedi. Yeni CK uygulamaları aynı veri listesine eklenebilir.
 - Diğer hizmet sayfaları, global CSS, SEO açıklaması ve dosyalar korunuyor. Fotoğraf ticari kullanım izni önceki kayıtta olduğu gibi doğrulanmadı.
+
+
+### 2026-12-14 — ChatGPT: Demir Kapı ve Korkuluk hizmet kartı
+
+- `public/images/demir-kapi/saha-fotografi.webp`: kullanıcı fotoğrafı, 1200 × 1600 WebP, yaklaşık 389 KiB; görsel içeriği değiştirilmedi.
+- `app/hizmetler/page.tsx`: yalnızca ilgili kartın görseli ve alt metni değiştirildi; 16:10 kartta kapıya odaklanmak için object-position 50% 75%. Detay sayfası, kataloglar ve diğer hizmetler değişmedi.
+- Yerel build ve canlı görsel QA bu oturumda doğrulanmadı. Google Analytics trafiği oluşturacak tarayıcı testi yapılmadı. Fotoğraftaki mevcut üçüncü taraf tabela bilgileri korunuyor.

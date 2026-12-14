@@ -145,9 +145,10 @@ export default function ServicesPage() {
               <a key={service.slug} href={service.href} className="service-photo-card">
                 <div className="service-photo-frame">
                   <img
-                    src={service.image}
-                    alt={service.imageAlt}
+                    src={service.slug === 'demir-kapi-ve-korkuluk-sistemleri' ? '/images/demir-kapi/saha-fotografi.webp' : service.image}
+                    alt={service.slug === 'demir-kapi-ve-korkuluk-sistemleri' ? 'Yeşil çim çit kaplamalı metal bahçe kapısı, saha fotoğrafı' : service.imageAlt}
                     className="service-photo-img"
+                    style={service.slug === 'demir-kapi-ve-korkuluk-sistemleri' ? { objectPosition: '50% 75%' } : undefined}
                     loading="lazy"
                   />
                 </div>

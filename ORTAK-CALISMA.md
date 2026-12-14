@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** Antigravity (beklemede)
+- **Aktif ajan:** ChatGPT (beklemede)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** 1. gruptaki `/hizmetler/tel-orgu-ve-panel-cit-sistemleri` sayfası "Çit çevirme fiyatları" ve "Bahçe çiti fiyatları" aramaları için SEO, yapısal veri ve içerik açısından güncellendi; commit ve push ile otomatik Cloudflare yayını tetikleniyor.
-- **Son devir teslim kaydı:** 2026-12-13 — Antigravity, Tel Örgü ve Panel Çit Sistemleri sayfası SEO ve fiyatlandırma içeriği iyileştirmesi.
+- **Aktif görev:** Ahır, Çiftlik ve Hayvan Barınak Sistemleri hizmet başlığı GitHub main üzerinde güncellendi; otomatik Cloudflare yayın doğrulaması bekleniyor.
+- **Son devir teslim kaydı:** 2026-12-14 — ChatGPT, Hayvancılık Ekipmanları hizmet başlığı güncellemesi.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -79,6 +79,13 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
 `output/` ve `tsconfig.tsbuildinfo` mevcut yerel dosyalardır; site kaynak teslimine dahil edilmedi. `node_modules`, ortam dosyaları ve derleme çıktıları yedeğe dahil edilmez.
 
 ## Görev teslim kaydı
+
+### 2026-12-14 — ChatGPT: Ahır, Çiftlik ve Hayvan Barınak Sistemleri
+
+- Kullanıcı talebiyle `lib/industrial-services-data.ts` içindeki hizmet adı, SEO başlığı ve hizmet listesi meta açıklaması güncellendi (`17456cc`).
+- Mevcut slug, URL, ürünler, kataloglar, görseller, hizmet sırası ve içerik korundu.
+- Üç satırlık kaynak değişikliği ve main üzerindeki hizmet kaydı doğrulandı. Yerel build ve canlı yayın doğrulanmadı; otomatik Cloudflare yayını kullanılıyor.
+- Yerel ajan yeni göreve başlamadan önce `origin/main` ile senkronize olmalıdır.
 
 ### 2026-12-13 — Antigravity: Tel Örgü ve Panel Çit Sistemleri Sayfasının "Çit çevirme fiyatları" ve "Bahçe çiti fiyatları" SEO Güncellemesi
 

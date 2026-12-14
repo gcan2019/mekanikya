@@ -14,7 +14,7 @@ const baseUrl = business.siteUrl || 'https://mekanikya.com.tr';
 const canonicalUrl = baseUrl + service.href;
 const relatedServices = getActiveIndustrialServices().filter(item => [
   'tel-orgu-ve-panel-cit-sistemleri', 'demir-kapi-ve-korkuluk-sistemleri',
-  'sundurma-ve-celik-cati-garaj-sistemleri', 'celik-merdiven-ve-platformlar',
+  'celik-merdiven-ve-platformlar',
 ].includes(item.slug));
 
 export const metadata: Metadata = {
@@ -40,6 +40,7 @@ export default function MetalDogramaPage() {
       <ServiceDetailHeader title={service.title} />
       <div className="service-detail-copy">
         {service.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+        <p>Açık garaj, araç sundurması ve çatı kapatma ihtiyaçlarınız için <a href="/hizmetler/sundurma-ve-celik-cati-garaj-sistemleri">Sundurma ve Çelik Çatı / Garaj Sistemleri</a> hizmetimizi inceleyebilirsiniz.</p>
       </div>
       <div className={`service-detail-gallery ${applicationPhotos.length === 5 ? styles.galleryFive : styles.gallery}`} aria-label="Çelik konstrüksiyon ve metal doğrama uygulama görselleri">
         {applicationPhotos.map((photo, index) => (
@@ -51,7 +52,7 @@ export default function MetalDogramaPage() {
           </figure>
         ))}
       </div>
-      <p className="service-detail-notice">Görseller uygulama referansı niteliğindedir.</p>
+      <p className="service-detail-notice">Görseller uygulama referansı niteliğindedir; Mekanikya’nın tamamladığı müşteri projeleri olarak sunulmaz. CK-01A-TR çelik konstrüksiyon modeli ön tasarım niteliğindedir; nihai kesitler, çatı sistemi, bağlantılar ve ankrajlar uygulama koşullarına ve mühendislik hesaplarına göre belirlenir.</p>
       <ServiceSolutions title={service.listTitle} items={service.items} />
       <ServiceDetailActions service={service} />
       <section className={styles.documents} aria-labelledby="technical-documents">

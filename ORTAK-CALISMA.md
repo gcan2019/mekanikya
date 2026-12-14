@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** ChatGPT (Demir Kapı ve Korkuluk hizmet kartı)
-- **Son ek görev:** Kullanıcının gönderdiği saha fotoğrafı yalnızca Hizmetlerimiz ana sayfasındaki Demir Kapı ve Korkuluk Sistemleri kartına bağlandı. WebP optimizasyonu ve kartta alt kısma odaklanma uygulandı; detay sayfası ve diğer kartlar korunuyor.
-- **Aktif görev:** Kaynak değişiklikleri hazır; otomatik yayın ve görsel QA kontrolü gerekiyor. Önceki CK-04A-TR sayfa düzeninin otomatik yayın doğrulaması da bekliyor.
-- **Son devir teslim kaydı:** 2026-12-14 — ChatGPT, Demir Kapı ve Korkuluk hizmet kartı.
+- **Aktif ajan:** ChatGPT (CK-01A-TR çelik konstrüksiyon)
+- **Son ek görev:** CK-01A-TR uygulama referansı, tanıtım metni ve altı çözüm kalemi metal doğrama hizmet sayfasına eklendi. Yeni PDF/CAD yayını veya ürün sayfası yok.
+- **Aktif görev:** Kaynak değişiklikleri hazır; otomatik yayın ve görsel QA kontrolü gerekiyor. Önceki hizmet kartı ve CK-04A-TR yayın doğrulamaları da bekliyor.
+- **Son devir teslim kaydı:** 2026-12-14 — ChatGPT, CK-01A-TR.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -2607,3 +2607,12 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - `public/images/demir-kapi/saha-fotografi.webp`: kullanıcı fotoğrafı, 1200 × 1600 WebP, yaklaşık 389 KiB; görsel içeriği değiştirilmedi.
 - `app/hizmetler/page.tsx`: yalnızca ilgili kartın görseli ve alt metni değiştirildi; 16:10 kartta kapıya odaklanmak için object-position 50% 75%. Detay sayfası, kataloglar ve diğer hizmetler değişmedi.
 - Yerel build ve canlı görsel QA bu oturumda doğrulanmadı. Google Analytics trafiği oluşturacak tarayıcı testi yapılmadı. Fotoğraftaki mevcut üçüncü taraf tabela bilgileri korunuyor.
+
+
+### 2026-12-14 — ChatGPT: CK-01A-TR çelik konstrüksiyon
+
+- Kullanıcı fotoğrafı `public/images/celik-konstruksiyon/ck-01a-tr/celik-konstruksiyon.webp` olarak eklendi (1024 × 728, 73.064 bayt); ticari kullanım hakkı ayrıca doğrulanmadı. Fotoğraf örnek uygulamadır, modelin üretilmiş hali değildir.
+- Galeriye Çelik Konstrüksiyon adıyla eklendi; CK-04A-TR ve mevcut katalog kartı korundu. CK-01A-TR ön tasarım uyarısı eklendi. Kullanıcı tarafından verilen Google Ads ifadeleri (her biri 10–100): çelik konstrüksiyon, demir konstrüksiyon, araç garajı, açık garaj; metinde doğal şekilde kullanıldı. Arama hacimleri kamuya açık metne yazılmadı.
+- PDF ve çizimler Google Drive iç arşivinde saklandı; paylaşılmadı ve kamuya açık GitHub deposuna eklenmedi. Ayrı CAD dosyaları bulunamadığından arşivleme eksik; kullanıcıdan kaynak paket gereklidir.
+- Sundurma sayfası aktif hizmet listesinde değildi ve 404 dönüyordu; doğal iç bağlantının çalışması için doğrudan erişim açıldı, mevcut noindex ve Hizmetlerimiz ana sayfasındaki liste değişmedi.
+- Yerel build ve canlı görsel QA henüz doğrulanmadı.

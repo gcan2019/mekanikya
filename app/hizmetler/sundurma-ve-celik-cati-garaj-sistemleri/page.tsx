@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
 import IndustrialServiceDetail from '@/components/industrial-service-detail';
 import { business } from '@/lib/catalog';
 import { activeIndustrialServiceSlugs, getIndustrialServiceBySlug } from '@/lib/industrial-services-data';
@@ -23,7 +22,7 @@ const photographs = [
 ];
 
 export default function SundurmaPage() {
-  if (!isActive) notFound();
+  // Keep this service reachable from the steel construction page without adding it to the overview.
   return (
     <IndustrialServiceDetail service={service}>
       <p style={{ marginTop: 32 }}>

@@ -1,6 +1,11 @@
 // Add application references and technical catalogs here; no separate model sections.
 export const applicationPhotos = [
   {
+    src: '/images/celik-konstruksiyon/ck-01a-tr/celik-konstruksiyon.webp',
+    caption: 'Çelik Konstrüksiyon',
+    alt: 'Garaj, depo ve atölyeler için çelik konstrüksiyon iskeleti.',
+  },
+  {
     src: '/images/celik-konstruksiyon/ck-04a-tr/sera-kapisi-referans.png',
     caption: 'CK-04A-TR (Metal Sera Kapısı)',
     alt: 'Tek kanatlı, menteşeli metal sera kapısı, uygulama referansı',

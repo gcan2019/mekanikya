@@ -1,43 +1,93 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { ArrowUpRight, FileText } from 'lucide-react';
 import { business } from '@/lib/catalog';
-import IndustrialServiceDetail from '@/components/industrial-service-detail';
-import { activeIndustrialServiceSlugs, getIndustrialServiceBySlug } from '@/lib/industrial-services-data';
+import { activeIndustrialServiceSlugs, getActiveIndustrialServices, getIndustrialServiceBySlug } from '@/lib/industrial-services-data';
+import { ServiceDetailHeader, ServiceDetailActions } from '@/components/industrial-service-detail';
+import ServiceSolutions from '@/components/service-solutions';
+import { applicationPhotos, technicalDocuments } from './gallery-data';
+import styles from '../demir-kapi-ve-korkuluk-sistemleri/catalog.module.css';
 
 const service = getIndustrialServiceBySlug('metal-dograma');
-
 const isActive = activeIndustrialServiceSlugs.includes(service.slug);
+const baseUrl = business.siteUrl || 'https://mekanikya.com.tr';
+const canonicalUrl = baseUrl + service.href;
+const relatedServices = getActiveIndustrialServices().filter(item => [
+  'tel-orgu-ve-panel-cit-sistemleri', 'demir-kapi-ve-korkuluk-sistemleri',
+  'sundurma-ve-celik-cati-garaj-sistemleri', 'celik-merdiven-ve-platformlar',
+].includes(item.slug));
 
 export const metadata: Metadata = {
-  robots: { index: isActive, follow: isActive },
-  title: service.metaTitle,
+  title: { absolute: service.metaTitle },
   description: service.metaDescription,
-  alternates: { canonical: business.siteUrl + service.href },
+  alternates: { canonical: canonicalUrl },
+  robots: { index: isActive, follow: isActive },
+  openGraph: {
+    title: service.metaTitle,
+    description: service.metaDescription,
+    url: canonicalUrl,
+    siteName: business.name,
+    locale: 'tr_TR',
+    images: [{ url: baseUrl + applicationPhotos[0].src, alt: applicationPhotos[0].alt }],
+    type: 'website',
+  },
 };
 
 export default function MetalDogramaPage() {
   if (!isActive) notFound();
   return (
-    <IndustrialServiceDetail service={service}>
-      <section id="ck-04a-tr" className="service-detail-copy" style={{ marginTop: 32 }}>
-        <h2>Metal Sera Kapısı</h2>
-        <p>CK-04A-TR — Bahçe seraları ve küçük ölçekli tarımsal üretim alanları için yerinde ölçüye göre uyarlanabilir tek kanatlı, menteşeli metal kapı iskeleti.</p>
-        <p>Referans ölçüler: dikmeler dahil genişlik 1080 mm, toplam yükseklik 2000 mm, kapı kanadı 977 × 1980 mm. Kanat profili 30 × 30 × 1,5 mm; dikme profili 40 × 40 × 2 mm. Orta yatay kayıt, iki menteşe ve taban plakalı dikme bağlantısı bulunur.</p>
-        <p>Kaplama, kapatma donanımı ve montaj detayları saha koşullarına göre belirlenir. Bu çalışma bir örnek tasarımdır; tamamlanmış Mekanikya uygulaması değildir.</p>
-        <div className="service-detail-gallery service-detail-gallery-standard">
-          <div className="service-detail-photo">
-            <img src="/images/celik-konstruksiyon/ck-04a-tr/sera-kapisi-referans.png" alt="Tek kanatlı metal sera kapısı, örnek sera uygulaması" loading="lazy" style={{ objectFit: 'contain' }} />
-          </div>
+    <main id="main" className="wrap service-detail-wrap service-detail-layout">
+      <ServiceDetailHeader title={service.title} />
+      <div className="service-detail-copy">
+        {service.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+      </div>
+      <div className={`service-detail-gallery ${applicationPhotos.length === 5 ? styles.galleryFive : styles.gallery}`} aria-label="Çelik konstrüksiyon ve metal doğrama uygulama görselleri">
+        {applicationPhotos.map((photo, index) => (
+          <figure className={styles.photoFigure} key={photo.src}>
+            <div className="service-detail-photo">
+              <img src={photo.src} alt={photo.alt} loading={index === 0 ? 'eager' : 'lazy'} />
+            </div>
+            <figcaption className={styles.photoCaption}>{photo.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p className="service-detail-notice">Görseller uygulama referansı niteliğindedir.</p>
+      <ServiceSolutions title={service.listTitle} items={service.items} />
+      <ServiceDetailActions service={service} />
+      <section className={styles.documents} aria-labelledby="technical-documents">
+        <h2 id="technical-documents">Teknik kataloglar ({technicalDocuments.length})</h2>
+        <div className={styles.documentGrid}>
+          {technicalDocuments.map(document => (
+            <a className={styles.documentCard} key={document.code}
+              id={'katalog-' + document.code.toLowerCase()}
+              href={document.href} target="_blank" rel="noopener noreferrer"
+              aria-label={document.code + ' ' + document.name + ' (PDF, yeni sekme)'}>
+              <span className={styles.documentIcon} aria-hidden="true">
+                <FileText size={68} strokeWidth={1.25} />
+                <span className={styles.pdfBadge}>PDF</span>
+              </span>
+              <strong>{document.code}</strong>
+              <span className={styles.documentName}>{document.name}</span>
+              <span className={styles.draft}>Örnek tasarım · Ölçüye göre uyarlanabilir</span>
+              <span className={styles.documentLink}>Teknik Kataloğu İncele <ArrowUpRight size={15} /></span>
+            </a>
+          ))}
         </div>
-        <p className="service-detail-notice">Örnek uygulama fotoğrafı — Mekanikya tarafından tamamlanmış bir iş değildir.</p>
-        <p><a href="/images/celik-konstruksiyon/ck-04a-tr/MEKANIKYA_CK-04A-TR_Katalog.pdf" target="_blank" rel="noopener noreferrer">CK-04A-TR tasarım kataloğunu görüntüle (PDF)</a>{' · '}<a href="/images/celik-konstruksiyon/ck-04a-tr/MEKANIKYA_CK-04A-TR_Katalog.pdf" download>PDF indir</a></p>
       </section>
-      <p style={{ marginTop: 32 }}>
-        Demir kapı, bahçe kapısı, balkon ve merdiven korkulukları için{' '}
-        <a href="/hizmetler/demir-kapi-ve-korkuluk-sistemleri">Demir Kapı ve Korkuluk Sistemleri</a> sayfamızı,
-        araç park alanları, bina girişleri ve yükleme alanlarının üzerini kapatmak için{' '}
-        <a href="/hizmetler/sundurma-ve-celik-cati-garaj-sistemleri">sundurma, çelik çatı ve garaj sistemlerimizi</a> inceleyebilirsiniz.
-      </p>
-    </IndustrialServiceDetail>
+      {relatedServices.length > 0 && (
+        <div className="service-detail-copy" style={{ marginTop: 28 }}>
+          <p>
+            Projenizin diğer ihtiyaçları için{' '}
+            {relatedServices.map((item, index) => (
+              <span key={item.slug}>
+                {index > 0 ? (index === relatedServices.length - 1 ? ' ve ' : ', ') : ''}
+                <a href={item.href}>{item.title}</a>
+              </span>
+            ))}{' '}
+            hizmetlerimizi de inceleyebilirsiniz.
+          </p>
+        </div>
+      )}
+    </main>
   );
 }

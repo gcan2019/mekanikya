@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** ChatGPT (CK-04A-TR dalı; yayınlanmadı)
+- **Aktif ajan:** ChatGPT (CK-04A-TR sayfa düzeni)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** CK-04A-TR Metal Sera Kapısı entegrasyonu `ck-04a-tr-entegrasyon` dalında hazırlandı. Metin, SEO ve hizmet aktivasyonu kaynak düzeyinde doğrulandı. Özgün PDF ve fotoğraf Google Drive üzerinden aktarıldı; Git blob SHA değerleri orijinal dosyalarla eşleşti. Fotoğraf kullanım izni ve build testi henüz doğrulanmadı; main ve canlı site değiştirilmedi.
-- **Son devir teslim kaydı:** 2026-12-14 — ChatGPT, Hayvancılık Ekipmanları hizmet başlığı güncellemesi.
+- **Aktif görev:** Çelik Konstrüksiyon ve Metal Doğrama sayfası, Demir Kapı ve Korkuluk Sistemleri ile aynı fotoğraf galerisi, çözüm listesi ve teknik katalog kartı düzenine geçirildi; kaynak kontrolü tamamlandı, otomatik yayın doğrulaması gerekiyor.
+- **Son devir teslim kaydı:** 2026-12-14 — ChatGPT, CK-04A-TR sayfa düzeni.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -2594,3 +2594,9 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - Google Drive ara aktarımı ile özgün PDF ve PNG Git blob olarak eklendi; SHA değerleri özgün dosyalarla doğrulandı.
 - Hizmet sayfasına örnek fotoğraf, PDF görüntüleme ve indirme bağlantıları eklendi. Fotoğraf üçüncü taraf uygulama örneği olarak etiketlendi.
 - Katalog özgün haliyle korundu; tek sayfalık dosyada 01/02 altbilgisi mevcut. Ticari kullanım izni doğrulanmadı. Build ve canlı yayın kontrolü bekliyor.
+
+### 2026-12-14 — Çelik Konstrüksiyon sayfa düzeni
+- Kullanıcı talebi: Tel Örgü ve Panel Çit ile Demir Kapı ve Korkuluk sayfalarıyla aynı tarz.
+- `app/hizmetler/metal-dograma/page.tsx`: mevcut ortak başlık, çözümler ve CTA bileşenleri; Demir Kapı sayfasının mevcut galeri/katalog CSS modülü; üstte hizmet metni, altında fotoğraf galerisi, çözümler, CTA, PDF katalog kartı. Model bazlı uzun teknik metin kaldırıldı; PDF içeriği değişmedi.
+- `app/hizmetler/metal-dograma/gallery-data.ts`: yalnızca CK-04A-TR fotoğrafı ve PDF, diğer eski stok/ürün görselleri sayfa galerisinde kullanılmıyor; dosyalar silinmedi. Yeni CK uygulamaları aynı veri listesine eklenebilir.
+- Diğer hizmet sayfaları, global CSS, SEO açıklaması ve dosyalar korunuyor. Fotoğraf ticari kullanım izni önceki kayıtta olduğu gibi doğrulanmadı.

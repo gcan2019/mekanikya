@@ -69,7 +69,7 @@ export default function MetalDogramaPage() {
               </span>
               <strong>{document.code}</strong>
               <span className={styles.documentName}>{document.name}</span>
-              <span className={styles.draft}>Örnek tasarım · Ölçüye göre uyarlanabilir</span>
+              <span className={styles.draft}>{document.code === 'CK-01A-TR' ? 'Ön tasarım · İmalat onayı içermez' : 'Örnek tasarım · Ölçüye göre uyarlanabilir'}</span>
               <span className={styles.documentLink}>Teknik Kataloğu İncele <ArrowUpRight size={15} /></span>
             </a>
           ))}

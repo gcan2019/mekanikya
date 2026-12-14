@@ -14,6 +14,11 @@ export const applicationPhotos = [
 
 export const technicalDocuments = [
   {
+    code: 'CK-01A-TR',
+    name: 'Çelik Konstrüksiyon Ön Tasarım Modeli',
+    href: '/images/celik-konstruksiyon/ck-01a-tr/MEKANIKYA_CK-01A-TR_Katalog.pdf',
+  },
+  {
     code: 'CK-04A-TR',
     name: 'Metal Sera Kapısı',
     href: '/images/celik-konstruksiyon/ck-04a-tr/MEKANIKYA_CK-04A-TR_Katalog.pdf',

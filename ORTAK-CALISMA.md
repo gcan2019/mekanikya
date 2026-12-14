@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** ChatGPT (CK-01A-TR çelik konstrüksiyon)
-- **Son ek görev:** CK-01A-TR uygulama referansı, tanıtım metni ve altı çözüm kalemi metal doğrama hizmet sayfasına eklendi. Yeni PDF/CAD yayını veya ürün sayfası yok.
-- **Aktif görev:** Kaynak değişiklikleri hazır; otomatik yayın ve görsel QA kontrolü gerekiyor. Önceki hizmet kartı ve CK-04A-TR yayın doğrulamaları da bekliyor.
-- **Son devir teslim kaydı:** 2026-12-14 — ChatGPT, CK-01A-TR.
+- **Aktif ajan:** ChatGPT (CK-01A-TR teknik katalog)
+- **Son ek görev:** Kullanıcının son talebiyle CK-01A-TR PDF dosyası metal doğrama hizmet sayfasındaki mevcut teknik katalog kartlarına eklendi. Ön tasarım/imalat onayı yok ibaresi korundu; CAD dosyaları kamuya açılmadı.
+- **Aktif görev:** Kaynak değişikliği hazır; otomatik yayın ve görsel QA kontrolü gerekiyor. Önceki yayın doğrulamaları da bekliyor.
+- **Son devir teslim kaydı:** 2026-12-14 — ChatGPT, CK-01A-TR teknik katalog.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -2616,3 +2616,10 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - PDF ve çizimler Google Drive iç arşivinde saklandı; paylaşılmadı ve kamuya açık GitHub deposuna eklenmedi. Ayrı CAD dosyaları bulunamadığından arşivleme eksik; kullanıcıdan kaynak paket gereklidir.
 - Sundurma sayfası aktif hizmet listesinde değildi ve 404 dönüyordu; doğal iç bağlantının çalışması için doğrudan erişim açıldı, mevcut noindex ve Hizmetlerimiz ana sayfasındaki liste değişmedi.
 - Yerel build ve canlı görsel QA henüz doğrulanmadı.
+
+
+### 2026-12-14 — ChatGPT: CK-01A-TR teknik katalog yayını
+
+- Kullanıcının sonraki açık talebi önceki PDF'yi iç arşivle sınırlama kararını değiştirdi. Tam sekiz sayfalık katalog, çizimler ve kesim listesi PDF olarak mevcut teknik katalog bölümüne eklendi; ayrı ürün sayfası yok.
+- Orijinal PDF ve kayıpsız ara kopyanın GitHub aktarımı bağlantı hatası verdi. Yaklaşık 1,08 MB web sürümü, görselleri 200 dpi düzeyinde optimize edilerek aktarıldı; sekiz sayfa ve metinler karşılaştırıldı, görsel düzen kontrol edildi. Orijinal iç arşivde duruyor.
+- CK-01A-TR kartı: Ön tasarım · İmalat onayı içermez. CK-04A-TR kartı ve diğer sayfa içeriği korundu. CAD dosyaları yayımlanmadı. Yerel build ve canlı yayın henüz doğrulanmadı.

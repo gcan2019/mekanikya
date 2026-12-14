@@ -19,6 +19,13 @@ export default function MetalDogramaPage() {
   if (!isActive) notFound();
   return (
     <IndustrialServiceDetail service={service}>
+      <section id="ck-04a-tr" className="service-detail-copy" style={{ marginTop: 32 }}>
+        <h2>Metal Sera Kapısı</h2>
+        <p>CK-04A-TR — Bahçe seraları ve küçük ölçekli tarımsal üretim alanları için yerinde ölçüye göre uyarlanabilir tek kanatlı, menteşeli metal kapı iskeleti.</p>
+        <p>Referans ölçüler: dikmeler dahil genişlik 1080 mm, toplam yükseklik 2000 mm, kapı kanadı 977 × 1980 mm. Kanat profili 30 × 30 × 1,5 mm; dikme profili 40 × 40 × 2 mm. Orta yatay kayıt, iki menteşe ve taban plakalı dikme bağlantısı bulunur.</p>
+        <p>Kaplama, kapatma donanımı ve montaj detayları saha koşullarına göre belirlenir. Bu çalışma bir örnek tasarımdır; tamamlanmış Mekanikya uygulaması değildir.</p>
+        {/* Fotoğraf ve özgün PDF, dosyalar repoya aktarıldıktan sonra bu bölüme eklenir. */}
+      </section>
       <p style={{ marginTop: 32 }}>
         Demir kapı, bahçe kapısı, balkon ve merdiven korkulukları için{' '}
         <a href="/hizmetler/demir-kapi-ve-korkuluk-sistemleri">Demir Kapı ve Korkuluk Sistemleri</a> sayfamızı,

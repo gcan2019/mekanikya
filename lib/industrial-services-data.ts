@@ -42,7 +42,7 @@ export const industrialServicesOverview = {
   title: 'Hizmetlerimiz',
   metaTitle: 'Hizmetlerimiz | Metal Doğrama ve Endüstriyel İmalat | Mekanikya',
   metaDescription:
-    'Merzifon, Amasya ve çevresinde tel örgü ve panel çit, demir kapı ve korkuluk, hayvancılık ekipmanları, çelik merdiven ve platform çözümleri.',
+    'Merzifon, Amasya ve çevresinde tel örgü ve panel çit, demir kapı ve korkuluk, ahır, çiftlik ve hayvan barınak sistemleri, çelik merdiven ve platform çözümleri.',
   introParagraphs: [
     'Mekanikya olarak standart makine ve ekipman satışımızın yanında; konutlar, işletmeler ve hayvancılık tesisleri için ölçüye özel metal çözümleri sunuyoruz.',
     'Yerinde keşiften teknik çizime, kaynaklı imalattan montaja kadar işin kapsamını birlikte belirliyor, Merzifon merkezli olarak Amasya ve çevre illerde tek muhatap üzerinden çalışıyoruz.',
@@ -699,8 +699,8 @@ export const industrialServices: IndustrialServiceItem[] = [
   {
     slug: 'hayvancilik-ekipmanlari',
     href: '/hizmetler/hayvancilik-ekipmanlari',
-    title: 'Hayvancılık Ekipmanları',
-    metaTitle: 'Merzifon Ahır Kapısı ve Hayvancılık Ekipmanları | Mekanikya',
+    title: 'Ahır, Çiftlik ve Hayvan Barınak Sistemleri',
+    metaTitle: 'Ahır, Çiftlik ve Hayvan Barınak Sistemleri | Mekanikya',
     metaDescription: 'Merzifon ve Amasya çevresinde ölçüye özel ahır kapısı, hayvan geçiş kapısı ve çiftlik ekipmanı projelendirme, imalat ve montaj çözümleri.',
     cardSummary: 'Ahır kapıları, hayvan geçiş kapıları ve modüler padok bölmeleri için ölçüye özel metal ekipman çözümleri.',
     image: '/images/hayvancilik/he-01-tr/ahir-kapisi-uygulama-ornegi.png',

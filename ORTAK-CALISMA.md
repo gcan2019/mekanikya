@@ -2,9 +2,9 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** ChatGPT (beklemede)
+- **Aktif ajan:** ChatGPT (CK-04A-TR dalı; yayınlanmadı)
 - **Son ek görev:** ChatGPT Sohbet Aktarıcı v1.0.0, kullanıcı isteğiyle site dışında `../chatgpt-sohbet-aktarici` klasöründe ve ZIP olarak hazırlandı. Chrome kurulumu ve gerçek hesap kabul testi kullanıcıda; site kaynakları değişmedi.
-- **Aktif görev:** Ahır, Çiftlik ve Hayvan Barınak Sistemleri hizmet başlığı GitHub main üzerinde güncellendi; otomatik Cloudflare yayın doğrulaması bekleniyor.
+- **Aktif görev:** CK-04A-TR Metal Sera Kapısı entegrasyonu `ck-04a-tr-entegrasyon` dalında hazırlandı. Metin, SEO ve hizmet aktivasyonu kaynak düzeyinde doğrulandı. Özgün PDF ve fotoğraf dosyalarının aktarımı, fotoğraf kullanım izni ve build testi eksik; main ve canlı site değiştirilmedi.
 - **Son devir teslim kaydı:** 2026-12-14 — ChatGPT, Hayvancılık Ekipmanları hizmet başlığı güncellemesi.
 
 ## Çok Ajanlı Çalışma Esasları
@@ -2583,3 +2583,9 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - **Değiştirilen dosyalar:** `lib/additional-products.ts`, `lib/presentation.ts`, `ORTAK-CALISMA.md`.
 - **Doğrulama:** Kaynak düzeyinde durum ve aktif liste kontrol edildi; yerel build yapılmadı, Cloudflare otomatik test/build ve canlı doğrulama bekleniyor.
 - **Commit/push:** GitHub main üzerinden atomik güncelleme; manuel deploy yok. Yerel ajan işe başlamadan önce senkronize olmalıdır.
+
+### 2026-12-14 — CK-04A-TR Metal Sera Kapısı (ChatGPT, hazırlık dalı)
+- Hedef: `/hizmetler/metal-dograma`; ayrı ürün sayfası oluşturulmadı.
+- Dal: `ck-04a-tr-entegrasyon`. Kaynak değişiklikleri: `lib/industrial-services-data.ts`, `app/hizmetler/metal-dograma/page.tsx`.
+- Katalog referans ölçüleri ve örnek tasarım ibaresi eklendi. Eksik dosyalar için kırık bağlantı eklenmedi.
+- Özgün PDF ve kullanım izni doğrulanmış fotoğraf `public/images/celik-konstruksiyon/ck-04a-tr/` altına eklendikten sonra bağlantılar ve görsel yerleşim tamamlanmalı; npm test/build ve mobil doğrulama yapılmalı. Main'e birleştirme ve Cloudflare yayını bu kontrollerden sonra yapılmalı.

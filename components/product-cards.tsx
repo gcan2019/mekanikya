@@ -29,7 +29,7 @@ export default function ProductCards({ items = catalogItems }: { items?: Editabl
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
                 <span className="tech-badge tech-badge-steel">{product.category}</span>
                 <span className="tech-badge tech-badge-orange" style={{ fontSize: '10px', padding: '2px 6px' }}>
-                  ÖZEL İMALAT
+                  {product.id.startsWith('end-') ? 'REFERANS TASARIM' : 'ÖZEL İMALAT'}
                 </span>
               </div>
               <h3>

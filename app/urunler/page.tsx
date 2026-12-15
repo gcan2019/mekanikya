@@ -23,8 +23,7 @@ export default async function Products() {
           <p className="overline">ANA SAYFA / ÜRÜNLERİMİZ</p>
           <h1>Ürün gruplarımız</h1>
           <p>
-            Metal şekillendirme makineleri, kaynak ve çalışma tezgâhları ile fabrika içi taşıma ekipmanlarımızı üç net grup
-            altında inceleyebilir; her ürün sayfasından doğrudan teknik değerlendirme ve teklif isteyebilirsiniz.
+            Metal şekillendirme makineleri, kaynak ekipmanları, endüstriyel çalışma tezgâhları ve fabrika içi taşıma ekipmanlarını ürün grupları altında inceleyebilir; her ürün sayfasından teknik değerlendirme ve teklif isteyebilirsiniz.
           </p>
         </div>
       </section>

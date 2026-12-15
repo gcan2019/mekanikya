@@ -12,6 +12,15 @@ export type ProductPriceInfo = {
 // Fiyatı kaldırılan / yalnızca özel teklifle sunulan ürünler (fallback 5000 TL uygulanmaz)
 export const NO_PRICE_PRODUCT_IDS = new Set<string>([
   'manuel-ferforje-spiral-bukme-makinesi',
+  'end-001',
+  'end-002',
+  'end-003',
+  'end-004',
+  'end-006',
+  'end-007',
+  'end-008',
+  'end-041',
+  'end-061',
 ]);
 
 // Ürün bazlı varsayılan tahmini başlangıç fiyatları (Google Shopping / Merchant ve Schema için zorunlu)

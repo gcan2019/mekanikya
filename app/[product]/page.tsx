@@ -198,7 +198,7 @@ export default async function ProductPage({ params }: Props) {
                 transition: 'background 0.2s',
               }}
             >
-              <MessageCircle size={20} /> WhatsApp ile Hemen Sipariş Ver
+              <MessageCircle size={20} /> {id.startsWith('end-') ? 'WhatsApp ile Teklif Al' : 'WhatsApp ile Hemen Sipariş Ver'}
             </a>
             <a className="cta" href="#teklif" style={{ margin: 0, textAlign: 'center', justifyContent: 'center' }}>
               Teknik Özelleştirme / Teklif Al <ArrowUpRight size={20} />

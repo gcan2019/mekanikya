@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { categories } from '@/lib/presentation';
+import { workbenchGroupActive } from '@/lib/workbench-products';
 import { business } from '@/lib/catalog';
 import { getCatalogItems } from '@/lib/site-content';
 import ProductCards from '@/components/product-cards';
@@ -23,7 +24,7 @@ export default async function Products() {
           <p className="overline">ANA SAYFA / ÜRÜNLERİMİZ</p>
           <h1>Ürün gruplarımız</h1>
           <p>
-            Metal şekillendirme makineleri, kaynak ekipmanları, endüstriyel çalışma tezgâhları ve fabrika içi taşıma ekipmanlarını ürün grupları altında inceleyebilir; her ürün sayfasından teknik değerlendirme ve teklif isteyebilirsiniz.
+            Metal şekillendirme makineleri, kaynak ve çalışma tezgâhları{workbenchGroupActive ? ', endüstriyel çalışma tezgâhları' : ''} ile fabrika içi taşıma ekipmanlarını ürün grupları altında inceleyebilir; her ürün sayfasından teknik değerlendirme ve teklif isteyebilirsiniz.
           </p>
         </div>
       </section>

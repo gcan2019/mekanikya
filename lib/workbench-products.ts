@@ -1,6 +1,8 @@
 import type { InquiryProduct } from './additional-products';
 
 // END kodları ve öncelikler iç ürün envanteri ile eşleşir.
+// Geçici yayın anahtarı: true yapıldığında ürün grubu yeniden görünür.
+export const workbenchGroupActive = false;
 export const workbenchReferences = [
   [
     "001",
@@ -110,6 +112,6 @@ export const workbenchProducts: (InquiryProduct & { image: { src: string; alt: s
   ],
   note: 'Görsel üçüncü taraf referans modele aittir (' + model + '); Mekanikya tarafından tamamlanmış üretim değildir. Üretim uygunluğu, tasarım hakları, yük kapasitesi, malzeme ve fiyat teknik değerlendirme sonrasında netleştirilir.',
   source,
-  status: 'active',
+  status: workbenchGroupActive ? 'active' : 'inactive',
   image: { src: '/images/endustriyel-calisma-tezgahlari/end-' + number + '.webp', alt: visual + ' — ' + model, verified: false },
 }));

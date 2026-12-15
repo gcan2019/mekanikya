@@ -1,5 +1,6 @@
 import { products } from './catalog';
 import { additionalProducts, type InquiryProduct } from './additional-products';
+import { workbenchGroupActive } from './workbench-products';
 
 export const categories = [
   {
@@ -25,7 +26,7 @@ export const categories = [
     description:
       'Devirmeli talaş ve hurda arabaları, istiflenebilir metal kasalar, sac/levha ve profil taşıma sistemleri.',
   },
-];
+].filter(category => workbenchGroupActive || category.id !== 'endustriyel-calisma-tezgahlari');
 
 export const groups: Record<string, string> = {
   // 1. Metal Şekillendirme Makineleri
@@ -90,7 +91,7 @@ export const priorityOrder: string[] = [
   'metal-tasima-kasasi',
   'sac-levha-tasima-arabasi',
   'profil-tasima-arabasi',
-];
+].filter(id => workbenchGroupActive || groups[id] !== 'endustriyel-calisma-tezgahlari');
 
 const allItems = [...products, ...additionalProducts];
 

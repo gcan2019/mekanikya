@@ -16,7 +16,8 @@ export type IndustrialServiceSlug =
   | 'metal-paletler'
   | 'metal-kasalar-ve-sepetler'
   | 'tasima-arabalari'
-  | 'calisma-tezgahlari';
+  | 'calisma-tezgahlari'
+  | 'ev-ve-is-yeri-tadilati';
 
 export interface IndustrialServiceItem {
   slug: IndustrialServiceSlug;
@@ -28,6 +29,7 @@ export interface IndustrialServiceItem {
   image: string;
   imageAlt: string;
   imageNotice?: string;
+  imagePlaceholders?: string[];
   galleryImages?: string[];
   paragraphs: string[];
   listTitle: string;
@@ -62,9 +64,58 @@ export const activeIndustrialServiceSlugs: readonly IndustrialServiceSlug[] = [
   'hayvancilik-ekipmanlari',
   'celik-merdiven-ve-platformlar',
   'metal-dograma',
+  'ev-ve-is-yeri-tadilati',
 ] as const;
 
 export const industrialServices: IndustrialServiceItem[] = [
+  {
+    "slug": "ev-ve-is-yeri-tadilati",
+    "href": "/hizmetler/ev-ve-is-yeri-tadilati",
+    "title": "Ev ve İş Yeri Tadilatı",
+    "metaTitle": "Merzifon Ev Tadilatı ve Yenileme Hizmetleri | Mekanikya",
+    "metaDescription": "Merzifon'da ev, banyo, mutfak ve köy evi tadilatı. Usta organizasyonu, yerinde iş takibi ve yenileme uygulamalarının koordinasyonu.",
+    "cardSummary": "Ev, daire, banyo, mutfak ve iş yerlerinin yenilenmesinde usta organizasyonu, uygulama koordinasyonu ve yerinde iş takibi.",
+    "image": "/images/ev-ve-is-yeri-tadilati/01-ev-tadilati-saha-takibi.webp",
+    "imageAlt": "Ev tadilatı sırasında saha sorumlusunun uygulamayı takip etmesi",
+    "galleryImages": [
+      "/images/ev-ve-is-yeri-tadilati/02-banyo-yenileme.webp",
+      "/images/ev-ve-is-yeri-tadilati/03-mutfak-yenileme.webp",
+      "/images/ev-ve-is-yeri-tadilati/04-boya-badana-parke.webp",
+      "/images/ev-ve-is-yeri-tadilati/05-koy-evi-yenileme.webp",
+      "/images/ev-ve-is-yeri-tadilati/06-komple-daire-tadilati.webp"
+    ],
+    "imageNotice": "",
+    "imagePlaceholders": [
+      "Ev tadilatı — saha takibi (kapak)",
+      "Banyo yenileme",
+      "Mutfak yenileme",
+      "Boya, badana ve parke uygulaması",
+      "Köy evi yenileme",
+      "Komple daire tadilatı"
+    ],
+    "paragraphs": [
+      "Mekanikya olarak ev, daire, müstakil yapı ve iş yerlerinin tadilat ve yenileme süreçlerinde usta organizasyonu, uygulama koordinasyonu ve yerinde iş takibi hizmeti sunuyoruz.",
+      "Tadilat sürecinde farklı ustalarla ayrı ayrı görüşmek, işlerin başında beklemek ve uygulamaların ilerleyişini takip etmek zaman ve emek gerektirir. İhtiyaçların belirlenmesinden işin teslimine kadar süreci tek elden organize ediyor, uygulamaların ilgili ustalar tarafından gerçekleştirilmesini ve iş programına uygun ilerlemesini takip ediyoruz."
+    ],
+    "listTitle": "Hizmet kapsamımız",
+    "items": [
+      "Ev ve daire tadilatı",
+      "Eski evlerin yenilenmesi",
+      "Banyo ve mutfak tadilatı",
+      "Köy ve müstakil ev tadilatı",
+      "Boya ve badana uygulamaları",
+      "Parke, fayans ve seramik uygulamaları",
+      "Alçıpan ve asma tavan uygulamaları",
+      "Su tesisatı yenileme işleri",
+      "Çatı bakım ve onarım işleri",
+      "Dükkân ve iş yeri yenileme",
+      "Genel ev bakım ve tamirat işleri"
+    ],
+    "ctaTitle": "Tadilatınızın her aşamasında tek muhatap.",
+    "ctaText": "İhtiyaçlarınıza uygun tadilat ve yenileme çözümleri için bizimle iletişime geçebilirsiniz.",
+    "ctaButton": "WhatsApp üzerinden teklif alın",
+    "whatsappMessage": "Merhaba, ev ve iş yeri tadilatı hizmetiniz için teklif almak istiyorum.\nKonum (il/ilçe):\nYapılacak işler:\nVarsa fotoğraf ve yaklaşık ölçüler:"
+  },
   {
     "slug": "demir-kapi-ve-korkuluk-sistemleri",
     "href": "/hizmetler/demir-kapi-ve-korkuluk-sistemleri",

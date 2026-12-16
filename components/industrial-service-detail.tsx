@@ -23,10 +23,11 @@ export function ServiceDetailActions({ service, buttonLabel }: { service: Indust
   );
 }
 
-export default function IndustrialServiceDetail({ service, children, imageAlts, galleryOnly = false }: {
+export default function IndustrialServiceDetail({ service, children, imageAlts, imageCaptions, galleryOnly = false }: {
   service: IndustrialServiceItem;
   children?: React.ReactNode;
   imageAlts?: string[];
+  imageCaptions?: Record<string, string>;
   galleryOnly?: boolean;
 }) {
   const images = [...(galleryOnly ? [] : [service.image]), ...(service.galleryImages ?? [])].filter(
@@ -43,13 +44,22 @@ export default function IndustrialServiceDetail({ service, children, imageAlts, 
       {service.imageNotice && <p className="service-detail-notice">{service.imageNotice}</p>}
       {images.length > 0 && (
         <div className={`service-detail-gallery service-detail-gallery-${images.length === 5 ? 'five' : galleryOnly && images.length === 4 ? 'four' : 'standard'}`}>
-          {images.map((src, idx) => (
-            <div className="service-detail-photo" key={src}>
-              <img src={src}
-                alt={imageAlts?.[idx] ?? (idx === 0 && !galleryOnly ? service.imageAlt : `${service.title} uygulama örneği ${idx + 1}`)}
-                loading={idx === 0 ? 'eager' : 'lazy'} />
-            </div>
-          ))}
+          {images.map((src, idx) => {
+            const photo = (
+              <div className="service-detail-photo" key={src}>
+                <img src={src}
+                  alt={imageAlts?.[idx] ?? (idx === 0 && !galleryOnly ? service.imageAlt : `${service.title} uygulama örneği ${idx + 1}`)}
+                  loading={idx === 0 ? 'eager' : 'lazy'} />
+              </div>
+            );
+            const caption = imageCaptions?.[src];
+            return caption ? (
+              <figure className="service-detail-captioned-photo" key={src}>
+                {photo}
+                <figcaption>{caption}</figcaption>
+              </figure>
+            ) : photo;
+          })}
         </div>
       )}
       {!isFence && <p className="service-detail-notice">Temsili uygulama ve referans görselleri · Merzifon / Amasya — Siparişe ve projeye özel imalat</p>}

@@ -32,6 +32,9 @@ export default function CelikMerdivenVePlatformlarPage() {
         ],
         imageNotice: 'Görseller uygulama ve ürün örnekleridir. Mekanikya’nın tamamladığı projeleri göstermez.',
       }}
+      imageCaptions={{
+        '/images/celik-merdiven-platform/sahanlikli-celik-erisim-platformu.webp': 'END-113 (Çelik Çalışma Platformu)',
+      }}
       imageAlts={[
         service.imageAlt,
         'Sabit çelik erişim merdiveni',
@@ -43,6 +46,8 @@ export default function CelikMerdivenVePlatformlarPage() {
     >
       <style>{`
         .service-detail-wrap img[src^="/images/celik-merdiven-platform/"] { object-fit: contain; }
+        .service-detail-captioned-photo { margin: 0; min-width: 0; }
+        .service-detail-captioned-photo figcaption { padding: 8px 6px 13px; text-align: center; color: #214e73; font-size: 14px; line-height: 1.5; font-weight: 600; overflow-wrap: anywhere; }
       `}</style>
       <section className={styles.documents} aria-labelledby="technical-documents">
         <h2 id="technical-documents">Teknik kataloglar (1)</h2>

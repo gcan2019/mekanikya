@@ -51,13 +51,13 @@ export default function CelikMerdivenVePlatformlarPage() {
             id="katalog-end-113"
             href="/images/celik-merdiven-platform/END-113_Makine_Bakim_Platformu_Teknik_Katalog_TR.pdf"
             target="_blank" rel="noopener noreferrer"
-            aria-label="END-113 Makine bakım ve erişim platformları (PDF, yeni sekme)">
+            aria-label="END-113 Çelik Çalışma Platformu (PDF, yeni sekme)">
             <span className={styles.documentIcon} aria-hidden="true">
               <FileText size={68} strokeWidth={1.25} />
               <span className={styles.pdfBadge}>PDF</span>
             </span>
             <strong>END-113</strong>
-            <span className={styles.documentName}>Makine Bakım ve Erişim Platformları</span>
+            <span className={styles.documentName}>Çelik Çalışma Platformu</span>
             <span className={styles.documentLink}>Teknik Kataloğu İncele <ArrowUpRight size={15} /></span>
           </a>
         </div>

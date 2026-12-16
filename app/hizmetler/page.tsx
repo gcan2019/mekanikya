@@ -38,7 +38,7 @@ export default function ServicesPage() {
       ...orderedServices.map((srv) => ({
         '@type': 'Service',
         name: srv.title,
-        serviceType: 'Metal Doğrama ve Endüstriyel İmalat Hizmeti',
+        serviceType: srv.slug === 'ev-ve-is-yeri-tadilati' ? 'Tadilat organizasyonu ve yerinde iş takibi' : 'Metal Doğrama ve Endüstriyel İmalat Hizmeti',
         description: srv.cardSummary,
         url: `${baseUrl}${srv.href}`,
         provider: {
@@ -144,15 +144,20 @@ export default function ServicesPage() {
             {orderedServices.map((service) => (
               <a key={service.slug} href={service.href} className="service-photo-card">
                 <div className="service-photo-frame">
-                  <img
+                  {service.imagePlaceholders?.length ? (
+                    <div style={{ display: 'grid', placeItems: 'center', height: '100%', padding: 12, color: '#475569', fontWeight: 600 }}>
+                      {service.imagePlaceholders[0]}
+                    </div>
+                  ) : <img
                     src={service.slug === 'demir-kapi-ve-korkuluk-sistemleri' ? '/images/demir-kapi/saha-fotografi.webp' : service.image}
                     alt={service.slug === 'demir-kapi-ve-korkuluk-sistemleri' ? 'Yeşil çim çit kaplamalı metal bahçe kapısı, saha fotoğrafı' : service.imageAlt}
                     className="service-photo-img"
                     style={service.slug === 'demir-kapi-ve-korkuluk-sistemleri' ? { objectPosition: '50% 75%' } : undefined}
                     loading="lazy"
-                  />
+                  />}
                 </div>
                 <h2 className="service-photo-title">{service.title}</h2>
+                {service.slug === 'ev-ve-is-yeri-tadilati' && <p style={{ fontSize: 14, margin: '0 0 10px' }}>{service.cardSummary}</p>}
                 <span className="service-photo-link">{industrialServicesOverview.cardLinkLabel}</span>
               </a>
             ))}

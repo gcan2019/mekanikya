@@ -21,7 +21,24 @@ const photos = [
 
 export default function CelikMerdivenVePlatformlarPage() {
   return (
-    <IndustrialServiceDetail service={service}>
+    <IndustrialServiceDetail
+      service={{
+        ...service,
+        galleryImages: [
+          ...(service.galleryImages ?? []),
+          '/images/celik-merdiven-platform/sahanlikli-celik-erisim-platformu.webp',
+        ],
+        imageNotice: 'Görseller uygulama ve ürün örnekleridir. Mekanikya’nın tamamladığı projeleri göstermez.',
+      }}
+      imageAlts={[
+        service.imageAlt,
+        'Sabit çelik erişim merdiveni',
+        'Konveyör hattı üstü geçiş merdiveni',
+        'Tekerlekli bakım merdiveni',
+        'Kafesli sabit dikey merdiven',
+        'Izgara basamaklı ve korkuluklu sahanlıklı çelik erişim platformu',
+      ]}
+    >
       <style>{`
         .service-detail-wrap img[src^="/images/celik-merdiven-platform/"] { object-fit: contain; }
       `}</style>

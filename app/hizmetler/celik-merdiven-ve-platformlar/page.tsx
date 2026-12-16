@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { ArrowUpRight, FileText } from 'lucide-react';
+import styles from '../demir-kapi-ve-korkuluk-sistemleri/catalog.module.css';
 import { business } from '@/lib/catalog';
 import IndustrialServiceDetail from '@/components/industrial-service-detail';
 import { getIndustrialServiceBySlug } from '@/lib/industrial-services-data';
@@ -42,6 +44,24 @@ export default function CelikMerdivenVePlatformlarPage() {
       <style>{`
         .service-detail-wrap img[src^="/images/celik-merdiven-platform/"] { object-fit: contain; }
       `}</style>
+      <section className={styles.documents} aria-labelledby="technical-documents">
+        <h2 id="technical-documents">Teknik kataloglar (1)</h2>
+        <div className={styles.documentGrid}>
+          <a className={styles.documentCard}
+            id="katalog-end-113"
+            href="/images/celik-merdiven-platform/END-113_Makine_Bakim_Platformu_Teknik_Katalog_TR.pdf"
+            target="_blank" rel="noopener noreferrer"
+            aria-label="END-113 Makine bakım ve erişim platformları (PDF, yeni sekme)">
+            <span className={styles.documentIcon} aria-hidden="true">
+              <FileText size={68} strokeWidth={1.25} />
+              <span className={styles.pdfBadge}>PDF</span>
+            </span>
+            <strong>END-113</strong>
+            <span className={styles.documentName}>Makine Bakım ve Erişim Platformları</span>
+            <span className={styles.documentLink}>Teknik Kataloğu İncele <ArrowUpRight size={15} /></span>
+          </a>
+        </div>
+      </section>
       <details style={{ marginTop: 28 }}>
         <summary>Örnek uygulama fotoğrafları ve lisansları</summary>
         <p>Wikimedia Commons fotoğrafları küçültülerek WebP biçimine dönüştürülmüştür.</p>

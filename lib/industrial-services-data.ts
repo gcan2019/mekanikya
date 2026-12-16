@@ -42,12 +42,12 @@ export interface IndustrialServiceItem {
 
 export const industrialServicesOverview = {
   title: 'Hizmetlerimiz',
-  metaTitle: 'Hizmetlerimiz | Metal Doğrama ve Endüstriyel İmalat | Mekanikya',
+  metaTitle: 'Hizmetlerimiz | Metal İmalat ve Tadilat | Mekanikya',
   metaDescription:
-    'Merzifon, Amasya ve çevresinde tel örgü ve panel çit, demir kapı ve korkuluk, ahır, çiftlik ve hayvan barınak sistemleri, çelik merdiven ve platform çözümleri.',
+    'Merzifon, Amasya ve çevresinde tel örgü ve panel çit, demir kapı ve korkuluk, ahır, çiftlik ve hayvan barınak sistemleri, çelik merdiven ve platform çözümleri ile ev ve iş yeri tadilat organizasyonu.',
   introParagraphs: [
-    'Mekanikya olarak standart makine ve ekipman satışımızın yanında; konutlar, işletmeler ve hayvancılık tesisleri için ölçüye özel metal çözümleri sunuyoruz.',
-    'Yerinde keşiften teknik çizime, kaynaklı imalattan montaja kadar işin kapsamını birlikte belirliyor, Merzifon merkezli olarak Amasya ve çevre illerde tek muhatap üzerinden çalışıyoruz.',
+    'Mekanikya olarak standart makine ve ekipman satışımızın yanında; konutlar, işletmeler ve hayvancılık tesisleri için ölçüye özel metal çözümleri, ev ve iş yerleri için tadilat organizasyonu sunuyoruz.',
+    'Yerinde keşiften teknik çizime, kaynaklı imalattan montaja kadar işin kapsamını birlikte belirliyor, Merzifon merkezli olarak Amasya ve çevresinde tek muhatap üzerinden çalışıyoruz.',
   ],
   cardLinkLabel: 'İNCELE',
   ctaTitle: 'İşinizi birlikte değerlendirelim.',
@@ -84,7 +84,7 @@ export const industrialServices: IndustrialServiceItem[] = [
       "/images/ev-ve-is-yeri-tadilati/05-koy-evi-yenileme.webp",
       "/images/ev-ve-is-yeri-tadilati/06-komple-daire-tadilati.webp"
     ],
-    "imageNotice": "",
+    "imageNotice": "Temsili uygulama görselleridir; Mekanikya tarafından tamamlanmış işler olarak sunulmaz.",
     "imagePlaceholders": [
       "Ev tadilatı — saha takibi (kapak)",
       "Banyo yenileme",

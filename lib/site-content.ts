@@ -61,9 +61,9 @@ export type EditableSiteContent = {
 export const defaultCaseStudies: EditableCaseStudy[] = [
   {
     id: 'sebze-dograma-bicaklari',
-    title: 'Sebze doğrama makinesi bıçak yenileme',
+    title: 'Sebze doğrama makinesi diski ve bıçak imalatı',
     category: 'Makine Restorasyonu',
-    summary: 'Sebze doğrama makinesinin bıçakları değiştirildi. Makine ve kesim disklerine ait gerçek çalışma fotoğraflarını inceleyin.',
+    summary: 'Sebze doğrama makinesi kesim disklerinin numuneden yeniden imalatı ve bıçak yenileme hizmeti. Gerçek çalışma fotoğraflarını inceleyin.',
     problem: 'Gıda işletmesinde kullanılan sebze doğrama makinesinin aşınmış bıçakları ve körelmiş kesim diskleri nedeniyle doğrama kalitesinin düşmesi ve fire oranının artması.',
     solution: 'Makine gövdesi ve kesim diskleri incelenerek ölçülendirildi. Numune disklere uygun yüksek kaliteli paslanmaz çelikten yeni bıçak setleri imal edildi ve montajı tamamlandı.',
     result: 'Makinenin kesim hassasiyeti ve verimi fabrika ayarlarına döndürüldü; yeni makine maliyetinden tasarruf sağlandı.',

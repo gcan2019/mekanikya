@@ -209,7 +209,7 @@ export default async function Home() {
             width={1496}
             height={1496}
             loading="lazy"
-            alt="Sebze doğrama makinesi bıçak yenileme fotoğrafları"
+            alt="Sebze doğrama makinesi kesim diski ve bıçak imalatı fotoğrafları"
           />
           <div>
             <div style={{ marginBottom: '10px' }}>
@@ -218,7 +218,7 @@ export default async function Home() {
             <p className="overline" style={{ marginBottom: '8px' }}>
               GERÇEK UYGULAMA ÖRNEĞİ
             </p>
-            <h2>Sebze doğrama makinesi bıçak yenileme</h2>
+            <h2>Sebze doğrama makinesi diski ve bıçak imalatı</h2>
             <p>
               Yedek parçası piyasada bulunamayan sebze doğrama makinesinin kesim diskleri ve bıçakları atölyemizde
               numuneden yola çıkılarak yeniden imal edildi ve makine üretime kazandırıldı.

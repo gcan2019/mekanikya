@@ -30,8 +30,6 @@ const descriptions = [
   service.imageAlt,
   'Bahçe çiti uygulaması kapsamında yeşil çim çit ve metal kapı saha fotoğrafı',
   'Fabrika ve işletme çevresinde panel çit çevirme uygulaması',
-  'Beton bahçe duvarı üzerinde galvaniz panel çit uygulaması',
-  'Panel çit, direk ve kelepçe bağlantı detayı',
 ];
 
 const pricingFactors = [

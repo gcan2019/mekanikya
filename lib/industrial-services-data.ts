@@ -169,9 +169,7 @@ export const industrialServices: IndustrialServiceItem[] = [
   "imageAlt": "Panel çit ve yeşil çim çit rulolarının bulunduğu saha fotoğrafı",
   "galleryImages": [
     "/images/tel-orgu/cim-cit-saha.webp",
-    "/images/tel-orgu/fabrika.webp",
-    "/images/tel-orgu/duvar.webp",
-    "/images/tel-orgu/baglanti.webp"
+    "/images/tel-orgu/fabrika.webp"
   ],
   "paragraphs": [
     "Mekanikya Endüstriyel olarak bahçeler, tarım arazileri, müstakil konutlar ve sanayi tesisleri için kullanım amacına ve bütçeye uygun bahçe çiti ve çevre çit çevirme çözümleri geliştiriyoruz. Çevrilecek alanın özelliklerini ve güvenlik ihtiyacınızı belirleyerek tel örgü, galvaniz panel çit ve çim çit seçenekleri arasından sahanıza uygun sistemi seçiyoruz.",

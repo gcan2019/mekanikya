@@ -1,0 +1,230 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 20px 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+}
+
+.carousel {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #0f172a;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: manipulation;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    scroll-behavior: smooth;
+  }
+}
+
+.track:focus-visible {
+  outline: 2px solid #214e73;
+  outline-offset: -2px;
+}
+
+.slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.slideImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.controls {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  pointer-events: none;
+}
+
+.navBtn {
+  pointer-events: auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: rgba(18, 45, 64, 0.82);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.28);
+  transition: background-color 150ms ease-out, box-shadow 150ms ease-out, scale 150ms ease-out;
+}
+
+.navBtn:hover {
+  background: rgba(18, 45, 64, 0.96);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.4);
+}
+
+.navBtn:active {
+  scale: 0.95;
+}
+
+.navBtn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px #122d40;
+}
+
+.counter {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(18, 45, 64, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+}
+
+.markers {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.markerBtn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  min-height: 26px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: scale 150ms ease-out;
+}
+
+.markerDot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1.5px solid rgba(18, 45, 64, 0.85);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.35);
+  transition: width 160ms ease-out, background-color 160ms ease-out;
+}
+
+.markerBtn:hover .markerDot {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.markerBtn:active {
+  scale: 0.93;
+}
+
+.markerBtn[aria-current="true"] .markerDot {
+  width: 22px;
+  background: #ffffff;
+  border-color: #122d40;
+}
+
+.markerBtn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 3px #122d40;
+}
+
+.placeholderFrame {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #f4f6f8;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 16px;
+  color: #475569;
+  font-weight: 600;
+}
+
+.captionBar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+}
+
+.groupTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: #122d40;
+  line-height: 1.3;
+}
+
+.slideCaption {
+  font-size: 12.5px;
+  color: #475569;
+  line-height: 1.35;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

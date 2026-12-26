@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** Antigravity (beklemede) — `/hizmetler/ev-ve-is-yeri-tadilati` sayfasındaki eşleşen kutulara (`01` Kapak ve `05` Köy evi yenileme) seçilen 2 gerçek saha fotoğrafı yerleştirildi; diğer 4 kutu yazılı yer tutucu olarak korundu.
-- **Son ek görev:** `01-ev-tadilati-saha-takibi.webp` ve `05-koy-evi-yenileme.webp` optimize edilerek eklendi, kısmi yer tutucu desteği kodlandı, temsili görsel uyarısı kaldırıldı ve yerel derleme/sunucu doğrulaması tamamlandı.
-- **Aktif görev:** Yok (`01` ve `05` gerçek saha fotoğrafları `origin/main` üzerinden yayına gönderildi; ileride Banyo, Mutfak, Boya/Parke ve Komple Daire fotoğrafları geldiğinde kalan 4 yer tutucu kutu açılabilir).
-- **Son devir teslim kaydı:** 2026-12-26 — Antigravity, Ev ve İş Yeri Tadilatı sayfası gerçek saha fotoğrafları (`01` ve `05`) ve kısmi yer tutucu entegrasyonu.
+- **Aktif ajan:** Antigravity (beklemede) — `/hizmetler/ev-ve-is-yeri-tadilati` sayfasında `01 — Duvar ve sıva yenileme` (5 aşamalı) ve `05 — Köy evi yenileme` (2 aşamalı) tıklamalı/kaydırmalı grup karuseli canlıya gönderildi.
+- **Son ek görev:** `RenovationGallery` karusel bileşeni (ok butonları, nokta seçiciler, fotoğrafa tıklama ve dokunmatik kaydırma destekli) ve 5 yeni WebP slayt eklendi; yerel derleme ve sunucu doğrulaması tamamlandı.
+- **Aktif görev:** Yok (diğer 4 grup kutusu yeni fotoğraflar geldiğinde aynı `slides` dizisine eklenerek kolayca etkinleştirilebilir).
+- **Son devir teslim kaydı:** 2026-12-26 — Antigravity, Ev ve İş Yeri Tadilatı sayfası Duvar ve Sıva Yenileme tıklamalı/kaydırmalı grup karuseli.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -79,6 +79,25 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
 `output/` ve `tsconfig.tsbuildinfo` mevcut yerel dosyalardır; site kaynak teslimine dahil edilmedi. `node_modules`, ortam dosyaları ve derleme çıktıları yedeğe dahil edilmez.
 
 ## Görev teslim kaydı
+
+### 2026-12-26 — Antigravity: Ev ve İş Yeri Tadilatı Sayfası "Duvar ve Sıva Yenileme" Tıklamalı/Kaydırmalı Grup Karuseli
+
+- **Tarih:** 2026-12-26
+- **Çalışan ajan:** Antigravity
+- **Görev:** Kullanıcının talebi doğrultusunda duvar yenileme fotoğraflarını `/hizmetler/ev-ve-is-yeri-tadilati` sayfasında uygun bir grupta (`01 — Duvar ve sıva yenileme`) toplayarak tıklamayla ve kaydırmayla görüntülenebilir hale getirmek.
+- **Tamamlananlar:**
+  - Duvar yenileme ve köy evi yenileme aşamalarını gösteren 5 yeni WebP görsel (EXIF temizlenmiş ve kenar fazlalıkları temizlenmiş) `public/images/ev-ve-is-yeri-tadilati/` altına üretildi (`duvar-01-yeni-tugla-duvar.webp`, `duvar-03-hizali-tugla-orme.webp`, `duvar-04-tugla-duvar-cephe.webp`, `duvar-05-sivali-duvar-bitmis.webp`, `koy-evi-02-pencere-montaji.webp`).
+  - `app/hizmetler/ev-ve-is-yeri-tadilati/renovation-gallery.tsx` ve `renovation-gallery.module.css`: Erişilebilir (`aria-roledescription="carousel"`, `aria-live="polite"`, `>= 26px` dokunma alanı, `:focus-visible`, `scroll-snap-type: x mandatory`, `overscroll-behavior-x: contain`) tıklamalı ok butonları, fotoğrafa tıklayarak ilerleme, alt nokta seçiciler, `1 / 5` sayaç ve aşama alt başlığı içeren grup karuseli oluşturuldu.
+  - `app/hizmetler/ev-ve-is-yeri-tadilati/page.tsx` ve `lib/industrial-services-data.ts`: `01 — Duvar ve sıva yenileme` grubu 5 aşamalı, `05 — Köy evi yenileme` grubu 2 aşamalı karusel olarak bağlandı; diğer 4 grup (`02` Banyo, `03` Mutfak, `04` Boya/parke, `06` Komple daire) uyumlu yer tutucu kart olarak korundu; hizmet kapsamı listesine `"Duvar örme ve sıva yenileme işleri"` eklendi.
+- **Değiştirilen dosyalar:** `app/hizmetler/ev-ve-is-yeri-tadilati/page.tsx`, `lib/industrial-services-data.ts`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `app/hizmetler/ev-ve-is-yeri-tadilati/renovation-gallery.tsx`, `app/hizmetler/ev-ve-is-yeri-tadilati/renovation-gallery.module.css`, `public/images/ev-ve-is-yeri-tadilati/duvar-01-yeni-tugla-duvar.webp`, `public/images/ev-ve-is-yeri-tadilati/duvar-03-hizali-tugla-orme.webp`, `public/images/ev-ve-is-yeri-tadilati/duvar-04-tugla-duvar-cephe.webp`, `public/images/ev-ve-is-yeri-tadilati/duvar-05-sivali-duvar-bitmis.webp`, `public/images/ev-ve-is-yeri-tadilati/koy-evi-02-pencere-montaji.webp`
+- **Doğrulama / build sonucu:**
+  - `tsc --noEmit` (`0` hata), `128/128` birim testi ve `vinext build` (`exit code 0`) başarılı.
+  - Standalone sunucu (`127.0.0.1:3099`, doğrulama sonrası kapatıldı): `/hizmetler/ev-ve-is-yeri-tadilati` HTTP `200`, `01 — Duvar ve sıva yenileme` (`1 / 5`) ve `05 — Köy evi yenileme` (`1 / 2`) karuselleri, 4 yer tutucu kart ve 7 WebP görselin tamamı (`HTTP 200 image/webp`) doğrulandı.
+- **Açık kalan işler:** İleride `02`, `03`, `04`, `06` gruplarına ait fotoğraflar geldiğinde `renovationGroups` içindeki ilgili karta `slides` dizisi eklenerek açılması.
+- **Yayınlama durumu:** GitHub `main` push ile otomatik Cloudflare Workers yayını tetiklendi.
+- **Commit / push durumu:** Yapıldı (`origin/main`'e gönderildi)
+- **Diğer ajana notlar:** Önceki `3dad773` yayını canlıda HTTP `200` olarak doğrulandıktan sonra bu karusel güncellemesi üzerine inşa edilmiştir.
 
 ### 2026-12-26 — Antigravity: Ev ve İş Yeri Tadilatı Sayfası Gerçek Saha Fotoğrafları (`01` ve `05`) ve Kısmi Yer Tutucu Entegrasyonu
 

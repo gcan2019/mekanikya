@@ -102,6 +102,7 @@ export const industrialServices: IndustrialServiceItem[] = [
       "Eski evlerin yenilenmesi",
       "Banyo ve mutfak tadilatı",
       "Köy ve müstakil ev tadilatı",
+      "Duvar örme ve sıva yenileme işleri",
       "Boya ve badana uygulamaları",
       "Parke, fayans ve seramik uygulamaları",
       "Alçıpan ve asma tavan uygulamaları",

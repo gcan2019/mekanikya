@@ -2,10 +2,12 @@ import type { Metadata } from 'next';
 import { business } from '@/lib/catalog';
 import { getIndustrialServiceBySlug } from '@/lib/industrial-services-data';
 import { ServiceDetailHeader, ServiceDetailActions } from '@/components/industrial-service-detail';
+import RenovationGallery, { type RenovationGroup } from './renovation-gallery';
 
 const service = getIndustrialServiceBySlug('ev-ve-is-yeri-tadilati');
 const baseUrl = business.siteUrl || 'https://mekanikya.com.tr';
 const canonicalUrl = baseUrl + service.href;
+
 const steps = [
   ['Yerinde keşif', 'Yapılacak işleri ve müşteri beklentilerini belirliyoruz.'],
   ['Planlama', 'İş sırasını, malzeme ihtiyaçlarını ve uygulama kapsamını oluşturuyoruz.'],
@@ -13,25 +15,90 @@ const steps = [
   ['Yerinde iş takibi', 'Uygulama sürecini sahada takip ediyor, işlerin ilerleyişini kontrol ediyoruz.'],
   ['Teslim', 'Kararlaştırılan işlerin tamamlanmasını takip ederek teslim sürecini organize ediyoruz.'],
 ];
+
+const renovationGroups: RenovationGroup[] = [
+  {
+    code: '01',
+    title: 'Duvar ve sıva yenileme',
+    slides: [
+      {
+        src: '/images/ev-ve-is-yeri-tadilati/duvar-01-yeni-tugla-duvar.webp',
+        alt: 'Eski yapı bitişiğinde beton hatıl üzerine yeni örülen tuğla duvar uygulaması',
+        caption: 'Yeni örülen tuğla duvar ve yapı birleşimi',
+      },
+      {
+        src: '/images/ev-ve-is-yeri-tadilati/01-ev-tadilati-saha-takibi.webp',
+        alt: 'Ev ve yapı tadilatı kapsamında tuğla duvar örme uygulaması',
+        caption: 'İskele üzerinde tuğla duvar örme uygulaması',
+      },
+      {
+        src: '/images/ev-ve-is-yeri-tadilati/duvar-03-hizali-tugla-orme.webp',
+        alt: 'İp çekilerek hizalanmış yeni tuğla duvar sıraları ve harç hazırlığı',
+        caption: 'İp çekilmiş tuğla sıraları ve harç hazırlığı',
+      },
+      {
+        src: '/images/ev-ve-is-yeri-tadilati/duvar-04-tugla-duvar-cephe.webp',
+        alt: 'Beton hatıl üzerine tamamlanmış tam boy tuğla duvar cephesi',
+        caption: 'Tamamlanan tuğla duvar cephesi',
+      },
+      {
+        src: '/images/ev-ve-is-yeri-tadilati/duvar-05-sivali-duvar-bitmis.webp',
+        alt: 'Dış cephe çimento sıvası tamamlanmış yeni duvar görünümü',
+        caption: 'Dış cephe sıvası tamamlanmış yeni duvar',
+      },
+    ],
+  },
+  {
+    code: '02',
+    title: 'Banyo yenileme',
+  },
+  {
+    code: '03',
+    title: 'Mutfak yenileme',
+  },
+  {
+    code: '04',
+    title: 'Boya, badana ve parke uygulaması',
+  },
+  {
+    code: '05',
+    title: 'Köy evi yenileme',
+    slides: [
+      {
+        src: '/images/ev-ve-is-yeri-tadilati/05-koy-evi-yenileme.webp',
+        alt: 'Köy evi yenileme kapsamında dış cephe sıva, PVC pencere ve mermer denizlik uygulaması',
+        caption: 'Dış cephe sıva ve yeni PVC pencere görünümü',
+      },
+      {
+        src: '/images/ev-ve-is-yeri-tadilati/koy-evi-02-pencere-montaji.webp',
+        alt: 'Köy evi duvarında sıva öncesi yeni çift kanatlı PVC pencere ve mermer denizlik montajı',
+        caption: 'Sıva öncesi yeni PVC pencere ve denizlik montajı',
+      },
+    ],
+  },
+  {
+    code: '06',
+    title: 'Komple daire tadilatı',
+  },
+];
+
 export const metadata: Metadata = {
   title: { absolute: service.metaTitle },
   description: service.metaDescription,
   alternates: { canonical: canonicalUrl },
   robots: { index: true, follow: true },
   openGraph: {
-    title: service.metaTitle, description: service.metaDescription, url: canonicalUrl,
-    siteName: business.name, locale: 'tr_TR', type: 'website',
+    title: service.metaTitle,
+    description: service.metaDescription,
+    url: canonicalUrl,
+    siteName: business.name,
+    locale: 'tr_TR',
+    type: 'website',
     ...(!service.imagePlaceholders?.[0] ? { images: [{ url: baseUrl + service.image, alt: service.imageAlt }] } : {}),
   },
 };
 
 export default function RenovationPage() {
-  const images = [service.image, ...(service.galleryImages ?? [])];
-  const placeholders = service.imagePlaceholders;
-  const slotAlts: Record<number, string> = {
-    0: service.imageAlt,
-    4: 'Köy evi yenileme kapsamında dış cephe sıva, PVC pencere ve mermer denizlik uygulaması',
-  };
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -48,32 +115,30 @@ export default function RenovationPage() {
       <ServiceDetailHeader title={service.title} />
       <div className="service-detail-copy">
         <p><strong>Merzifon / Amasya</strong></p>
-        {service.paragraphs.map(p => <p key={p}>{p}</p>)}
+        {service.paragraphs.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
         <h2>{service.listTitle}</h2>
         <ul style={{ paddingLeft: 24, listStyleType: 'disc' }}>
-          {service.items.map(item => <li key={item}>{item}</li>)}
+          {service.items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
         </ul>
         <h2>Tadilat sürecinizi nasıl yönetiyoruz?</h2>
-        {steps.map(([title, description]) => <p key={title}><strong>{title}:</strong> {description}</p>)}
-        <p>Merzifon dışında yaşayan veya tadilat sürecine zaman ayıramayan müşterilerimiz için de düzenli bilgilendirme ve fotoğraflı ilerleme takibi sunuyoruz.</p>
+        {steps.map(([title, description]) => (
+          <p key={title}>
+            <strong>{title}:</strong> {description}
+          </p>
+        ))}
+        <p>
+          Merzifon dışında yaşayan veya tadilat sürecine zaman ayıramayan müşterilerimiz için de düzenli bilgilendirme ve
+          fotoğraflı ilerleme takibi sunuyoruz.
+        </p>
         <p><strong>{service.ctaTitle}</strong></p>
         <p>{service.ctaText}</p>
       </div>
-      <div className="service-detail-gallery" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 16 }} aria-label="Tadilat uygulama galerisi">
-        {images.map((src, i) => {
-          const placeholder = placeholders?.[i];
-          return (
-            <div key={src} style={{ aspectRatio: '16 / 10', overflow: 'hidden', background: '#f4f6f8', border: '1px solid #e2e8f0', display: 'grid', placeItems: 'center', textAlign: 'center' }}>
-              {placeholder ? (
-                <span style={{ padding: 16, color: '#475569', fontWeight: 600 }}>{String(i + 1).padStart(2, '0')} — {placeholder}</span>
-              ) : (
-                <img src={src} alt={slotAlts[i] ?? service.title + ' uygulama örneği ' + (i + 1)} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} loading={i === 0 ? 'eager' : 'lazy'} />
-              )}
-            </div>
-          );
-        })}
-      </div>
-      {(!placeholders?.length || placeholders.some(p => !p)) && service.imageNotice && <p className="service-detail-notice">{service.imageNotice}</p>}
+      <RenovationGallery groups={renovationGroups} />
+      {service.imageNotice && <p className="service-detail-notice">{service.imageNotice}</p>}
       <ServiceDetailActions service={service} />
     </main>
   );

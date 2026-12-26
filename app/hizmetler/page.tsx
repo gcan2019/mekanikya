@@ -144,7 +144,7 @@ export default function ServicesPage() {
             {orderedServices.map((service) => (
               <a key={service.slug} href={service.href} className="service-photo-card">
                 <div className="service-photo-frame">
-                  {service.imagePlaceholders?.length ? (
+                  {service.imagePlaceholders?.[0] ? (
                     <div style={{ display: 'grid', placeItems: 'center', height: '100%', padding: 12, color: '#475569', fontWeight: 600 }}>
                       {service.imagePlaceholders[0]}
                     </div>

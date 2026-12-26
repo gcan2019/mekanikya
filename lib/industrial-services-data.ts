@@ -29,7 +29,7 @@ export interface IndustrialServiceItem {
   image: string;
   imageAlt: string;
   imageNotice?: string;
-  imagePlaceholders?: string[];
+  imagePlaceholders?: (string | null)[];
   galleryImages?: string[];
   paragraphs: string[];
   listTitle: string;
@@ -76,7 +76,7 @@ export const industrialServices: IndustrialServiceItem[] = [
     "metaDescription": "Merzifon'da ev, banyo, mutfak ve köy evi tadilatı. Usta organizasyonu, yerinde iş takibi ve yenileme uygulamalarının koordinasyonu.",
     "cardSummary": "Ev, daire, banyo, mutfak ve iş yerlerinin yenilenmesinde usta organizasyonu, uygulama koordinasyonu ve yerinde iş takibi.",
     "image": "/images/ev-ve-is-yeri-tadilati/01-ev-tadilati-saha-takibi.webp",
-    "imageAlt": "Ev tadilatı sırasında saha sorumlusunun uygulamayı takip etmesi",
+    "imageAlt": "Ev ve yapı tadilatı kapsamında tuğla duvar örme uygulaması",
     "galleryImages": [
       "/images/ev-ve-is-yeri-tadilati/02-banyo-yenileme.webp",
       "/images/ev-ve-is-yeri-tadilati/03-mutfak-yenileme.webp",
@@ -84,13 +84,12 @@ export const industrialServices: IndustrialServiceItem[] = [
       "/images/ev-ve-is-yeri-tadilati/05-koy-evi-yenileme.webp",
       "/images/ev-ve-is-yeri-tadilati/06-komple-daire-tadilati.webp"
     ],
-    "imageNotice": "Temsili uygulama görselleridir; Mekanikya tarafından tamamlanmış işler olarak sunulmaz.",
     "imagePlaceholders": [
-      "Ev tadilatı — saha takibi (kapak)",
+      null,
       "Banyo yenileme",
       "Mutfak yenileme",
       "Boya, badana ve parke uygulaması",
-      "Köy evi yenileme",
+      null,
       "Komple daire tadilatı"
     ],
     "paragraphs": [

@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** ChatGPT (CK-01A-TR teknik katalog)
-- **Son ek görev:** Kullanıcının son talebiyle CK-01A-TR PDF dosyası metal doğrama hizmet sayfasındaki mevcut teknik katalog kartlarına eklendi. Ön tasarım/imalat onayı yok ibaresi korundu; CAD dosyaları kamuya açılmadı.
-- **Aktif görev:** Kaynak değişikliği hazır; otomatik yayın ve görsel QA kontrolü gerekiyor. Önceki yayın doğrulamaları da bekliyor.
-- **Son devir teslim kaydı:** 2026-12-14 — ChatGPT, CK-01A-TR teknik katalog.
+- **Aktif ajan:** Antigravity (beklemede) — `/hizmetler/ev-ve-is-yeri-tadilati` sayfasındaki eşleşen kutulara (`01` Kapak ve `05` Köy evi yenileme) seçilen 2 gerçek saha fotoğrafı yerleştirildi; diğer 4 kutu yazılı yer tutucu olarak korundu.
+- **Son ek görev:** `01-ev-tadilati-saha-takibi.webp` ve `05-koy-evi-yenileme.webp` optimize edilerek eklendi, kısmi yer tutucu desteği kodlandı, temsili görsel uyarısı kaldırıldı ve yerel derleme/sunucu doğrulaması tamamlandı.
+- **Aktif görev:** Yok (`01` ve `05` gerçek saha fotoğrafları `origin/main` üzerinden yayına gönderildi; ileride Banyo, Mutfak, Boya/Parke ve Komple Daire fotoğrafları geldiğinde kalan 4 yer tutucu kutu açılabilir).
+- **Son devir teslim kaydı:** 2026-12-26 — Antigravity, Ev ve İş Yeri Tadilatı sayfası gerçek saha fotoğrafları (`01` ve `05`) ve kısmi yer tutucu entegrasyonu.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -79,6 +79,105 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
 `output/` ve `tsconfig.tsbuildinfo` mevcut yerel dosyalardır; site kaynak teslimine dahil edilmedi. `node_modules`, ortam dosyaları ve derleme çıktıları yedeğe dahil edilmez.
 
 ## Görev teslim kaydı
+
+### 2026-12-26 — Antigravity: Ev ve İş Yeri Tadilatı Sayfası Gerçek Saha Fotoğrafları (`01` ve `05`) ve Kısmi Yer Tutucu Entegrasyonu
+
+- **Tarih:** 2026-12-26
+- **Çalışan ajan:** Antigravity
+- **Görev:** Kullanıcının paylaştığı 26 saha fotoğrafı arasından `/hizmetler/ev-ve-is-yeri-tadilati` sayfasındaki boş yerlere uygun olanları seçmek; kullanıcı onayı doğrultusunda eşleşen kutulara (`01` Kapak ve `05` Köy evi yenileme) gerçek saha fotoğraflarını yerleştirmek, fotoğrafı bulunmayan diğer 4 kutuyu (`02` Banyo, `03` Mutfak, `04` Boya/parke, `06` Komple daire) yazılı yer tutucu olarak korumak ve fotoğraflar Mekanikya'nın kendi gerçek uygulaması olduğu için temsili görsel uyarısını kaldırmak.
+- **Tamamlananlar:**
+  - `origin/main` (`31f9b50`) ile kayıpsız senkronizasyon (`node scripts/check-origin-main.mjs` -> `OK`) tamamlandı; mevcut yerel `ORTAK-CALISMA.md` kayıtları korundu.
+  - ZIP arşivindeki 26 fotoğraf tek tek görsel QA'dan geçirildi; moloz, gübre çuvalı, araç plakası, dikey dağınık kadraj ve yazı içeren kareler elenerek en temiz yatay kareler seçildi:
+    - `01` Kapak (`/hizmetler` vitrin kartı + detay 1. kutu): `WhatsApp Image 2026-12-26 at 22.33.20 (3).jpeg` -> `public/images/ev-ve-is-yeri-tadilati/01-ev-tadilati-saha-takibi.webp` (`1599×899`, `244.1 KB`, EXIF temizlenmiş WebP).
+    - `05` Köy evi yenileme (detay 5. kutu): `WhatsApp Image 2026-12-26 at 22.33.23 (7).jpeg` -> `public/images/ev-ve-is-yeri-tadilati/05-koy-evi-yenileme.webp` (`1600×900`, `197.6 KB`, EXIF temizlenmiş WebP).
+  - `lib/industrial-services-data.ts`: `imagePlaceholders` tipi `(string | null)[]` olarak güncellendi; `01` ve `05` indeksleri `null` yapılarak gerçek görseller etkinleştirildi, `02`, `03`, `04`, `06` yazılı yer tutucuları korundu, `imageAlt` gerçek fotoğrafı anlatacak şekilde güncellendi ve `imageNotice` (temsili görsel notu) kaldırıldı.
+  - `app/hizmetler/page.tsx` ve `app/hizmetler/ev-ve-is-yeri-tadilati/page.tsx`: Kutu bazlı kısmi yer tutucu desteği (`placeholders?.[i]` / `imagePlaceholders?.[0]`) eklendi; boş kutular için kırık `<img>` isteği oluşmaması ve kapak görseli için `og:image` üretilmesi sağlandı.
+- **Değiştirilen dosyalar:** `lib/industrial-services-data.ts`, `app/hizmetler/page.tsx`, `app/hizmetler/ev-ve-is-yeri-tadilati/page.tsx`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `public/images/ev-ve-is-yeri-tadilati/01-ev-tadilati-saha-takibi.webp`, `public/images/ev-ve-is-yeri-tadilati/05-koy-evi-yenileme.webp`
+- **Doğrulama / build sonucu:**
+  - `tsc --noEmit`: `0` hata.
+  - `node --import tsx --test tests/*.test.mjs`: `128/128` test geçti.
+  - `vinext build`: Başarılı (`exit code 0`).
+  - Standalone sunucu (`127.0.0.1:3099`, doğrulama sonrası kapatıldı): `/hizmetler` HTTP `200` (kartta `01` kapak fotoğrafı aktif), `/hizmetler/ev-ve-is-yeri-tadilati` HTTP `200` (`01` ve `05` gerçek WebP `<img>` HTTP `200 image/webp`, `02/03/04/06` yazılı yer tutucu `<span>` — kırık görsel isteği `0`, `og:image` aktif, temsili görsel notu kaldırılmış).
+- **Açık kalan işler:** İleride Banyo, Mutfak, Boya/Parke ve Komple Daire fotoğrafları geldiğinde kalan 4 yer tutucu kutunun açılması.
+- **Yayınlama durumu:** GitHub `main` push ile otomatik Cloudflare Workers yayını tetiklendi.
+- **Commit / push durumu:** Yapıldı (`origin/main`'e gönderildi)
+- **Diğer ajana notlar:** `imagePlaceholders` dizisinde görseli eklenen kutular `null` yapılarak diğer kutuların yazılı yer tutucusu bozulmadan tek tek görsel açılabilir.
+
+### 2026-12-24 — Antigravity: Koyun/Kuzu Yemliği Projesi İlk Kurulum ve ChatGPT Tasarım/CAD Promptu (`cad/MEKANIKYA_KY01_V1`)
+
+- **Tarih:** 2026-12-24
+- **Çalışan ajan:** Antigravity
+- **Görev:** Ticari ve seri üretime uygun Koyun/Kuzu Yemliği projesi için `cad/MEKANIKYA_KY01_V1` klasör yapısını kurmak ve ChatGPT'ye verilecek ilk tasarım + CAD promptunu hazırlamak.
+- **Tamamlananlar:**
+  - `origin/main` durumu ve `cad/` altındaki mevcut `MEKANIKYA_*` proje şablonları incelendi.
+  - `cad/MEKANIKYA_KY01_V1/` altında 10 standart mühendislik klasörü (`00_TASARIM_GEREKSINIMLERI` .. `09_KATALOG_PAKETI`) oluşturuldu.
+  - `00_TASARIM_GEREKSINIMLERI/00_PROJE_OZETI_VE_CHATGPT_PROMPTU.md` dosyası oluşturularak ticari seri üretim, minimum parça, standart hazır eleman (SKF, Elesa-Ganter, DIN) ve lazer + abkant + basit torna önceliklerini içeren ChatGPT promptu kaydedildi.
+- **Değiştirilen dosyalar:** `ORTAK-CALISMA.md` (site kaynak kodlarına dokunulmadı).
+- **Oluşturulan yeni dosyalar:** `cad/MEKANIKYA_KY01_V1/` alt klasörleri ve `cad/MEKANIKYA_KY01_V1/00_TASARIM_GEREKSINIMLERI/00_PROJE_OZETI_VE_CHATGPT_PROMPTU.md` (`.gitignore` kapsamında yerel CAD arşivi).
+- **Doğrulama / build sonucu:** `MEKANIKYA_KY01_V1_build.py` (Rev.2) yerel `FreeCADCmd.exe` (1.1.4) ile doğrudan çalıştırıldı. `14/14` parçada `isValid() == True`, kritik montaj çiftlerinde `0.0000 mm^3` çakışma doğrulandı; `MEKANIKYA_KY01_V1_Montaj.FCStd`, `MEKANIKYA_KY01_V1_Montaj.step`, 6 adet parça `STEP`, 6 adet 1:1 lazer `DXF` ve `MEKANIKYA_KY01_V1_BOM.csv` üretildi.
+- **Açık kalan işler:** `09_KATALOG_PAKETI/` altında beyaz arka planlı 4 adet FreeCAD görseli, tek sayfalık A4 yatay `MEKANIKYA_KY01_V1_Katalog.pdf` + `MEKANIKYA_KY01_V1_Katalog.png` ve Google Flow klipleri + Türkçe seslendirmeli (`edge-tts`) 64 saniyelik `MEKANIKYA_KY01_V1_Tanitim_Videosu.mp4` üretildi. V1 paketi tamamlandı.
+- **Yayınlama durumu:** Yayınlanmadı (yerel CAD proje kurulumu)
+- **Commit / push durumu:** Yapılmadı (`GEMINI.md` ve görev kapsamı gereği commit/push/deploy yapılmadı)
+- **Diğer ajana notlar:** `components/site-footer.tsx` üzerinde önceki oturumdan kalan yerel değişikliğe dokunulmamıştır.
+
+### 2026-12-16 — Antigravity: MP-09 Sabit ve Modüler Metal Engelli Rampası Mühendislik CAD, Teknik Katalog ve Montaj Dokümanı Araştırması (`cad/MP-09_Sabit_Engelli_Rampasi`)
+
+- **Tarih:** 2026-12-16
+- **Çalışan ajan:** Antigravity
+- **Görev:** Türkiye'de ekonomik olarak imal edilebilecek sabit ve modüler metal engelli rampalarına ait hazır 3B mühendislik CAD modellerini, üretici teknik dokümanlarını, montaj/imalat kılavuzlarını ve gerçek uygulama fotoğraflarını araştırıp MP-10 filtresiyle doğrulayarak `cad/MP-09_Sabit_Engelli_Rampasi/` altında teslim etmek (yeni CAD modeli oluşturmadan ve site kaynak kodlarına dokunmadan).
+- **Tamamlananlar:**
+  - `origin/main` (`ce12c99`) ile kayıpsız senkronizasyon (`node scripts/check-origin-main.mjs` -> `OK`) tamamlandı; mevcut `cad/` arşivlerine dokunulmadı.
+  - İngilizce, Almanca, Rusça ve Türkçe kaynaklar (Weland AB/GmbH, EZ-ACCESS PATHWAY 3G/HD, American Access PATRIOT, REDD Team, Upside Innovations APEX, National Ramp, PVI, Vestil, McMaster-Carr, TraceParts, 3Dfindit, MISUMI, GrabCAD, Marathon OS, TextoCAD, BIMobject, dwg.ru, vmasshtabe.ru) tarandı.
+  - MP-10 mimari/kama filtresi uygulandı: Açık indirilen Upside `APEX-ADA-Ramp-BIM-files.rfa_.zip` (`ADA Ramps.rfa` — yalnızca Revit mimari ailesi), Marathon OS `6810fc0c...` (kasetli otobüs/araç rampası + OTP duvarı), TextoCAD (`HTTP 401` + AI CadQuery) ve Printables/Thingiverse plastik eşik takozları elendi; sırf dosya koymuş olmak için `01_CAD/` içine mimari BIM veya parça eksiği olan model eklenmedi.
+  - GrabCAD üzerinde tarayıcıyla parça ağaçları ve 3B önizlemeleri incelenen 12 aday arasından gerçek çok parçalı metal yapısal montaj olduğu doğrulanan en iyi 3 model (`JL040110.1-B.STEP` — `wheelchair-ramp-and-platform`, `PANDUS_ALL_S.stp` — `handicapped-ramp-pandus-1`, `Ramp11.IGS` — `ramp-18`) üyelik gerektirdiği için doğrudan bağlantıları ve parça listeleriyle `kaynak.txt` ve `degerlendirme.txt` içine kaydedildi.
+  - `cad/MP-09_Sabit_Engelli_Rampasi/` altında toplam **44 doğrulanmış dosya** (`~100,8 MB`) oluşturuldu: `02_Teknik_Dokumanlar/` (`17` PDF şartname/katalog/onay resmi/TS 9111 + `5` Weland teknik yerleşim/detay görseli), `03_Gercek_Uygulama_Fotograflari/` (görsel QA ile tek tek doğrulanmış `9` gerçek saha kurulum fotoğrafı), `04_Montaj_ve_Imalat/` (`11` üretici montaj ve parça kılavuzu PDF'i), `kaynak.txt` ve `degerlendirme.txt`.
+- **Değiştirilen dosyalar:** `ORTAK-CALISMA.md` (site kaynak kodlarına dokunulmadı).
+- **Oluşturulan yeni dosyalar:** `cad/MP-09_Sabit_Engelli_Rampasi/` ve altındaki `01_CAD/`, `02_Teknik_Dokumanlar/` (22 dosya), `03_Gercek_Uygulama_Fotograflari/` (9 dosya), `04_Montaj_ve_Imalat/` (11 dosya), `kaynak.txt`, `degerlendirme.txt` (`.gitignore` kapsamında yerel arşiv).
+- **Doğrulama / build sonucu:** Tüm PDF dosyalarında `%PDF-` başlığı, tüm görsellerde JPEG/WEBP ikili başlığı + tek tek görsel QA (render/diyagramlar teknik klasöre ayrıldı, saha fotoğrafları doğrulandı) ve tüm 42 medya/PDF dosyasında SHA-256 tekilliği (`0` kopya/bozuk dosya) doğrulandı. Site kodları değişmediği için build çalıştırılmadı.
+- **Açık kalan işler:** Kullanıcı tarayıcıda ücretsiz GrabCAD oturumu açmak isterse, doğrulanmış 3 adet çok parçalı 3B mühendislik CAD montajı (`JL040110.1-B.STEP`, `PANDUS_ALL_S.stp`, `Ramp11.IGS`) orijinal dosya adlarıyla doğrudan `01_CAD/` içine indirilebilir.
+- **Yayınlama durumu:** Yayınlanmadı (yerel mühendislik arşivi teslimi)
+- **Commit / push durumu:** Yapılmadı (`GEMINI.md` ve görev kapsamı gereği commit/push/deploy yapılmadı)
+- **Diğer ajana notlar:** Web uygulaması dosyalarına (`app/`, `components/`, `lib/`, `public/`) ve mevcut `cad/` klasör/ZIP arşivlerine hiçbir müdahalede bulunulmamıştır.
+
+### 2026-12-15 — Antigravity: MEKANİKYA ENDÜSTRİYEL Eksik 28 Ürün İçin Ek CAD / İmalat Dokümanı Araştırması (`MEKANIKYA_EK_CAD.zip`)
+
+- **Tarih:** 2026-12-15
+- **Çalışan ajan:** Antigravity
+- **Görev:** Mevcut `cad/MEKANIKYA_ENDUSTRIYEL_CAD.zip` arşivini koruyarak yalnızca belirtilen 7 birinci öncelik ve 21 ikinci öncelik (toplam 28) ürün için eksik CAD ve gerçek imalat/teknik çizim dokümanlarını toplamak, `CAD_Sonuclari.csv` tablosunu güncellemek ve yeni dosyaları `cad/MEKANIKYA_EK_CAD.zip` olarak teslim etmek.
+- **Tamamlananlar:**
+  - Mevcut `cad/MEKANIKYA_ENDUSTRIYEL_CAD.zip` (`238.061.776` bayt) bozulmadan korundu; önceki arşiv dosyaları tekrar indirilmedi.
+  - Hedeflenen **28 / 28** ürünün tamamı için (`7` birinci öncelik + `21` ikinci öncelik) doğrulanmış yeni dosya indirildi: `2` yeni 3B CAD dosyası (`END-120` için `t_joint_welding_fixture.STEP` + `weld_fixture_321.FCStd`), `56` yeni imalat/onay/spec PDF dokümanı ve `1` adet çelik BOM (`weld_fixture_321_BOM.md`).
+  - `END-112` mevcut kısmi rulo+mil STEP'lerine ek Vestil `CONV` komple motorsuz rulolu konveyör onay çizimleri + Ashland dokümanı ile güncellendi; `END-120` ise komple mekanik kaynak/montaj fikstürü 3B STEP + FCStd + PDF + BOM paketine yükseltildi.
+  - `CAD_Sonuclari.csv` 120 ürün üzerinden güncellendi (`Araştırılan: 120/120`, `Henüz araştırılmadı: 0`, `3B CAD: 29 [22 yeni + 7 mevcut]`, `Yalnızca teknik çizim bulundu: 72`, `Üyelik gerekiyor: 12`, `Uygun model bulunamadı: 7`).
+  - Yeni dosyalar `cad/MEKANIKYA_ENDUSTRIYEL/` ile eşitlendi ve `cad/MEKANIKYA_EK_CAD.zip` (`124.902.779` bayt, `88` üye) oluşturuldu.
+- **Değiştirilen dosyalar:** `ORTAK-CALISMA.md` (site kaynak kodlarına dokunulmadı).
+- **Oluşturulan yeni dosyalar:** `cad/MEKANIKYA_EK_CAD/`, güncellenmiş `CAD_Sonuclari.csv` ve `cad/MEKANIKYA_EK_CAD.zip` (`.gitignore` kapsamında yerel CAD arşivi).
+- **Doğrulama / build sonucu:** Python bütünlük kontrolü (STEP `ISO-10303-21;`..`END-ISO-10303-21;`, FCStd ZIP/`Document.xml`/`.brp`, PDF `%PDF-` ve >5 KB), tüm `MEKANIKYA_EK_CAD` ve `MEKANIKYA_ENDUSTRIYEL` arasında SHA-256 tekillik doğrulaması (`0` kopya/çakışma), `zipfile.ZipFile.testzip()` hatasız (`None`) ve `MEKANIKYA_ENDUSTRIYEL_CAD.zip` boyut kontrolü (`238061776` B) geçti.
+- **Açık kalan işler:** 3B STEP yükseltmesi istenirse üyelik gerektiren harici portallara (`Marathon OS` — `END-005`, `END-011`, `END-013`, `END-020`, `END-033`, `END-036`, `END-067`, `END-077`, `END-082`, `END-084`, `END-112`; `McMaster-Carr` — `END-077`; `GrabCAD` — `END-031`, `END-055`, `END-079`, `END-081`) tarayıcı üzerinden güvenli kullanıcı girişi yapılabilir.
+- **Yayınlama durumu:** Yayınlanmadı (yerel CAD arşiv teslimi)
+- **Commit / push durumu:** Yapılmadı (`GEMINI.md` ve görev kapsamı gereği commit/push/deploy yapılmadı)
+- **Diğer ajana notlar:** Site kaynak dosyalarına (`app/`, `components/`, `lib/`, `public/`) dokunulmamıştır. İki ZIP arşivi (`cad/MEKANIKYA_ENDUSTRIYEL_CAD.zip` ve `cad/MEKANIKYA_EK_CAD.zip`) de `cad/` dizininde yer almaktadır.
+
+### 2026-12-15 — Antigravity: MEKANİKYA ENDÜSTRİYEL 120 Ürün İçin Gerçek Mekanik CAD ve İmalat Dokümanı Araştırması
+
+- **Tarih:** 2026-12-15
+- **Çalışan ajan:** Antigravity
+- **Görev:** MEKANİKYA ENDÜSTRİYEL kapsamındaki 120 ürün (`END-001`..`END-120`, öncelikli 20 ürün başta olmak üzere) için gerçek üretilebilir mekanik CAD modellerinin ve destekleyici 2B imalat çizimlerinin araştırılması, doğrulanması, `cad/MEKANIKYA_ENDUSTRIYEL/` altında düzenlenmesi, `CAD_Sonuclari.csv` tablosunun hazırlanması ve `cad/MEKANIKYA_ENDUSTRIYEL_CAD.zip` arşivinin teslimi.
+- **Tamamlananlar:**
+  - `99` ürün araştırıldı (`21` ürün hızlı tarama sınırı nedeniyle `Henüz araştırılmadı` bırakıldı).
+  - `22` yeni ürün için 3B mekanik CAD dosyası (`26` adet STEP / FreeCAD FCStd) indirildi; önceki yerel arşivde bulunan `7` ürün (`10` adet STEP / SLDPRT) ilgili ürün klasörlerine dahil edilerek toplam `29` ürün (`36` CAD dosyası) arşive alındı.
+  - Yalnızca 2B teknik çizim/spec PDF/DWG bulunan `46` ürünün dokümanları indirildi (toplam `65` ürün klasöründe PDF/DWG/DXF teknik çizim mevcut).
+  - Üyelik duvarına takılan `14` ürün, indirme engelli `1` ürün (`END-083` Printables Cloudflare) ve ücretli `1` ürün (`END-026` JPA Design) ile uygun model bulunamayan `8` ürün `CAD_Sonuclari.csv` içinde kaynak bağlantılarıyla kaydedildi.
+  - Bozuk McMaster `END-003` (`1403N115.STEP` EOF hatası) yerine Strong Hand Tools `TD5-4830Q-F3.STEP` + `TD5-4830Q-F3-DIM.pdf` yerleştirildi; geçersiz `END-055` (`chicken_coop_A1.stp`) ve küçük parça niteliğindeki `END-066` (`UM165-C3.STEP`) arşivden çıkarıldı.
+  - Tüm klasör yapısı ve `120` satırlık `CAD_Sonuclari.csv` oluşturularak `cad/MEKANIKYA_ENDUSTRIYEL_CAD.zip` (`238.061.776` bayt, `233` arşiv üyesi) tek ZIP dosyasında paketlendi.
+- **Değiştirilen dosyalar:** `ORTAK-CALISMA.md` (site kaynak kodlarında hiçbir değişiklik yapılmadı).
+- **Oluşturulan yeni dosyalar:** `cad/MEKANIKYA_ENDUSTRIYEL/` alt klasörleri, `cad/MEKANIKYA_ENDUSTRIYEL/CAD_Sonuclari.csv` ve `cad/MEKANIKYA_ENDUSTRIYEL_CAD.zip` (`.gitignore` kapsamında yerel CAD arşivi).
+- **Doğrulama / build sonucu:** FreeCAD 1.1 (`FreeCADCmd.exe`) ve dosya bütünlüğü doğrulaması sonucunda `156/156` dosya `OK` (`0 FAIL`, çıkış kodu `0`); `zipfile.ZipFile.testzip()` hatasız doğrulandı. Web sitesi kodlarına dokunulmadığı için build/deploy çalıştırılmadı.
+- **Açık kalan işler:** `Üyelik gerekiyor` (`14` ürün: Marathon OS, GrabCAD, McMaster oturum duvarı), `CAD bulundu ancak indirilemedi` (`END-083`), `Ücretli` (`END-026`), `Uygun model bulunamadı` (`8` ürün) ve `Henüz araştırılmadı` (`21` ürün) kalemleri istenirse sonraki fazda kullanıcı oturumu / ek kaynaklarla tamamlanabilir.
+- **Yayınlama durumu:** Yayınlanmadı (yerel CAD arşiv teslimi)
+- **Commit / push durumu:** Yapılmadı (`GEMINI.md` ve görev kapsamı gereği commit/push/deploy yapılmadı)
+- **Diğer ajana notlar:** Site kaynak dosyalarına (`app/`, `components/`, `lib/`, `public/`) dokunulmamıştır. CAD arşivi `.gitignore` altındaki `cad/` dizinindedir.
 
 ### 2026-12-14 — ChatGPT: Ahır, Çiftlik ve Hayvan Barınak Sistemleri
 
@@ -2635,3 +2734,68 @@ Her ajan buraya tarih, görev, değiştirdiği dosyalar, kontrol sonucu ve kalan
 - **Açık kalan işler:** Yerel doğrulama, hizmet kapsamı onayı, görsellerin kullanıcı tarafından eklenmesi. Dosya yolları hizmet verisinde tanımlı; görseller eklendikten sonra `imagePlaceholders` alanını kaldırarak gerçek görselleri etkinleştirin ve temsili görsel notunu kaynaklarına göre ayarlayın.
 - **Yayınlama durumu:** Yayınlanmadı. Main değiştirilmedi.
 - **Commit/push:** `ev-tadilati-yer-tutucular` hazırlık dalında yapıldı; dalın güncel main ile birleştirilmesinden önce build ve QA gerekli.
+
+### Görev teslim kaydı
+- Tarih: 2026-12-16
+- Çalışan ajan: ChatGPT
+- Görev: Yerel CAD arşivini gruplama
+- Tamamlananlar: END-001,002,003,004,006,007,008,041,061 cad/01_Endustriyel_Calisma_Tezgahlari altına taşındı.
+- Değiştirilen dosyalar: ORTAK-CALISMA.md
+- Oluşturulan yeni dosyalar: Yok
+- Doğrulama / build sonucu: 9 klasör, 28 dosya SHA256 eşleşti. Build gereksiz.
+- Açık kalan işler: Yok
+- Yayınlama durumu: Yayınlanmadı
+- Commit / push durumu: Yapılmadı
+- Diğer ajana notlar: Yerel arşiv. FETCH_HEAD yazılamadı, ls-remote main ile HEAD aynı.
+ 
+### Görev teslim kaydı
+- Tarih: 2026-12-16
+- Çalışan ajan: ChatGPT
+- Görev: 06 Hayvancılık ekipmanları
+- Tamamlananlar: END-051, END-055 ve END-097 cad/06_Hayvancilik_Ekipmanlari altına taşındı. 051 ek kaynakları EK_CAD_03 altında.
+- Değiştirilen dosyalar: ORTAK-CALISMA.md
+- Oluşturulan yeni dosyalar: Yok
+- Doğrulama / build sonucu: 28 dosya SHA256 eşleşti. Build gerekmiyor.
+- Açık kalan işler: Yok
+- Yayınlama durumu: Yayınlanmadı
+- Commit / push durumu: Yapılmadı
+- Diğer ajana notlar: FETCH_HEAD yazılamadı. Uzak main yerelden farklı, site çalışmasından önce senkronize edin.
+
+### Görev teslim kaydı
+- Tarih: 2026-12-16
+- Çalışan ajan: ChatGPT
+- Görev: 04 Metal palet, kasa ve kafes sistemleri
+- Tamamlananlar: END-027, END-028, END-077 ve END-079 cad/04_Metal_Palet_Kasa_ve_Kafes_Sistemleri altına taşındı. 077 üç kaynak klasöründe korundu.
+- Değiştirilen dosyalar: ORTAK-CALISMA.md
+- Oluşturulan yeni dosyalar: Yok
+- Doğrulama / build sonucu: 16 dosya SHA256 eşleşti. Build gerekmiyor.
+- Açık kalan işler: Yok
+- Yayınlama durumu: Yayınlanmadı
+- Commit / push durumu: Yapılmadı
+- Diğer ajana notlar: FETCH_HEAD yazılamadı. Uzak main yerelden farklı, site çalışmasından önce senkronize edin.
+
+### Görev teslim kaydı
+- Tarih: 2026-12-16
+- Çalışan ajan: ChatGPT
+- Görev: Üç yerel CAD klasörünü birleştirme
+- Tamamlananlar: cad/MEKANIKYA_CAD altında 91 ürün, 6 kategori, 85 kopya ayrı. Eski boş dizinler kaldırıldı.
+- Değiştirilen dosyalar: ORTAK-CALISMA.md ve taşınan arşiv yolları
+- Oluşturulan yeni dosyalar: 00_Dosya_Envanteri.csv
+- Doğrulama / build sonucu: 363 dosyanın SHA256 değerleri eşleşti. Build gerekmiyor.
+- Açık kalan işler: Yok
+- Yayınlama durumu: Yayınlanmadı
+- Commit / push durumu: Yapılmadı
+- Diğer ajana notlar: FETCH_HEAD yazılamadı. Uzak main farklı. Önceden ayrılan gruplar ve ZIP dosyaları korunuyor.
+
+## Görev teslim kaydı — LinkedIn
+- Tarih: 2026-12-18
+- Çalışan ajan: ChatGPT
+- Görev: Kurumsal LinkedIn bağlantısını alt menüye eklemek.
+- Tamamlananlar: Mekanikya şirket sayfası bağlantısı eklendi ve canlı HTML doğrulandı.
+- Değiştirilen dosyalar: components/site-footer.tsx, ORTAK-CALISMA.md (yerel)
+- Oluşturulan yeni dosyalar: Yok
+- Doğrulama / build sonucu: tsc --noEmit --incremental false ve git diff --check (footer) başarılı. Ana sayfa HTTP 200 ve bağlantı mevcut.
+- Açık kalan işler: Yerel main senkronizasyonu. Logo kullanıcıdan gelecek.
+- Yayınlama durumu: Yayınlandı
+- Commit / push durumu: GitHub main doğrudan c4fee99f8c86a85dea8077ed01baae6661b1e98f. Yerel push yok.
+- Diğer ajana notlar: FETCH_HEAD yazılamıyor. Önceki yerel günlük kayıtlarını koruyarak senkronize edin. Footer yerel blob'u GitHub ile aynı, ikinci kez göndermeyin.

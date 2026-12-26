@@ -2,8 +2,8 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** Antigravity (beklemede) — `/hizmetler/ev-ve-is-yeri-tadilati` sayfasında `01 — Duvar ve sıva yenileme` (5 aşamalı) ve `05 — Köy evi yenileme` (2 aşamalı) tıklamalı/kaydırmalı grup karuseli canlıya gönderildi.
-- **Son ek görev:** `RenovationGallery` karusel bileşeni (ok butonları, nokta seçiciler, fotoğrafa tıklama ve dokunmatik kaydırma destekli) ve 5 yeni WebP slayt eklendi; yerel derleme ve sunucu doğrulaması tamamlandı.
+- **Aktif ajan:** Antigravity (beklemede) — `/hizmetler/ev-ve-is-yeri-tadilati` sayfasında başlık-metin/liste dikey boşlukları ve harf aralığı iyileştirildi.
+- **Son ek görev:** `renovation-gallery.module.css` ve `page.tsx` içinde `h2` başlık boşlukları (`margin: 38px 0 18px`), liste satır aralığı (`gap: 8px`) ve çağrı başlığı boşluğu güncellendi.
 - **Aktif görev:** Yok (diğer 4 grup kutusu yeni fotoğraflar geldiğinde aynı `slides` dizisine eklenerek kolayca etkinleştirilebilir).
 - **Son devir teslim kaydı:** 2026-12-26 — Antigravity, Ev ve İş Yeri Tadilatı sayfası Duvar ve Sıva Yenileme tıklamalı/kaydırmalı grup karuseli.
 
@@ -80,6 +80,21 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
 
 ## Görev teslim kaydı
 
+### 2026-12-26 — Antigravity: Ev ve İş Yeri Tadilatı Sayfası Başlık ve Metin Arası Boşluk Düzenlemesi
+
+- **Tarih:** 2026-12-26
+- **Çalışan ajan:** Antigravity
+- **Görev:** Kullanıcının mobil ekran görüntüsü geri bildirimi doğrultusunda `/hizmetler/ev-ve-is-yeri-tadilati` sayfasındaki `h2` başlıkları ile altındaki madde listesi ve paragraflar arasındaki boşlukları genişletmek.
+- **Tamamlananlar:**
+  - `app/hizmetler/ev-ve-is-yeri-tadilati/renovation-gallery.module.css` ve `page.tsx`: `.copy h2` için `margin: 38px 0 18px`, `line-height: 1.28`, `letter-spacing: -0.3px`; `.scopeList` için `gap: 8px`; `.copy p` için `margin: 0 0 14px`; `.ctaTitle` için `margin: 30px 0 10px` ve galeri için `margin: 34px 0 28px` tanımlandı.
+- **Değiştirilen dosyalar:** `app/hizmetler/ev-ve-is-yeri-tadilati/renovation-gallery.module.css`, `app/hizmetler/ev-ve-is-yeri-tadilati/page.tsx`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:** `tsc --noEmit` (`0` hata), `vinext build` (`exit code 0`) ve `check-origin-main.mjs` (`OK`).
+- **Açık kalan işler:** Yok.
+- **Yayınlama durumu:** GitHub `main` push ile otomatik Cloudflare Workers yayını tetiklendi.
+- **Commit / push durumu:** Yapıldı (`origin/main`'e gönderildi)
+- **Diğer ajana notlar:** Yalnızca `ev-ve-is-yeri-tadilati` CSS modülü kapsamında değişiklik yapıldı; diğer hizmet sayfaları etkilenmedi.
+
 ### 2026-12-26 — Antigravity: Ev ve İş Yeri Tadilatı Sayfası "Duvar ve Sıva Yenileme" Tıklamalı/Kaydırmalı Grup Karuseli
 
 - **Tarih:** 2026-12-26
@@ -95,8 +110,8 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
   - `tsc --noEmit` (`0` hata), `128/128` birim testi ve `vinext build` (`exit code 0`) başarılı.
   - Standalone sunucu (`127.0.0.1:3099`, doğrulama sonrası kapatıldı): `/hizmetler/ev-ve-is-yeri-tadilati` HTTP `200`, `01 — Duvar ve sıva yenileme` (`1 / 5`) ve `05 — Köy evi yenileme` (`1 / 2`) karuselleri, 4 yer tutucu kart ve 7 WebP görselin tamamı (`HTTP 200 image/webp`) doğrulandı.
 - **Açık kalan işler:** İleride `02`, `03`, `04`, `06` gruplarına ait fotoğraflar geldiğinde `renovationGroups` içindeki ilgili karta `slides` dizisi eklenerek açılması.
-- **Yayınlama durumu:** GitHub `main` push ile otomatik Cloudflare Workers yayını tetiklendi.
-- **Commit / push durumu:** Yapıldı (`origin/main`'e gönderildi)
+- **Yayınlama durumu:** Yayınlandı — `ed9682c` sonrası `https://mekanikya.com.tr/hizmetler/ev-ve-is-yeri-tadilati` sayfası, `01 — Duvar ve sıva yenileme` (`1 / 5`) ve `05 — Köy evi yenileme` (`1 / 2`) karuselleri ile 7 WebP görselin tamamı canlıda HTTP `200` olarak doğrulandı.
+- **Commit / push durumu:** Yapıldı — `ed9682c` (`origin/main`; teslim sonrası yalnızca bu canlı doğrulama notu yerelde güncellendi)
 - **Diğer ajana notlar:** Önceki `3dad773` yayını canlıda HTTP `200` olarak doğrulandıktan sonra bu karusel güncellemesi üzerine inşa edilmiştir.
 
 ### 2026-12-26 — Antigravity: Ev ve İş Yeri Tadilatı Sayfası Gerçek Saha Fotoğrafları (`01` ve `05`) ve Kısmi Yer Tutucu Entegrasyonu
@@ -119,8 +134,8 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
   - `vinext build`: Başarılı (`exit code 0`).
   - Standalone sunucu (`127.0.0.1:3099`, doğrulama sonrası kapatıldı): `/hizmetler` HTTP `200` (kartta `01` kapak fotoğrafı aktif), `/hizmetler/ev-ve-is-yeri-tadilati` HTTP `200` (`01` ve `05` gerçek WebP `<img>` HTTP `200 image/webp`, `02/03/04/06` yazılı yer tutucu `<span>` — kırık görsel isteği `0`, `og:image` aktif, temsili görsel notu kaldırılmış).
 - **Açık kalan işler:** İleride Banyo, Mutfak, Boya/Parke ve Komple Daire fotoğrafları geldiğinde kalan 4 yer tutucu kutunun açılması.
-- **Yayınlama durumu:** GitHub `main` push ile otomatik Cloudflare Workers yayını tetiklendi.
-- **Commit / push durumu:** Yapıldı (`origin/main`'e gönderildi)
+- **Yayınlama durumu:** Yayınlandı — `ed9682c` sonrası `https://mekanikya.com.tr/hizmetler/ev-ve-is-yeri-tadilati` sayfası, `01 — Duvar ve sıva yenileme` (`1 / 5`) ve `05 — Köy evi yenileme` (`1 / 2`) karuselleri ile 7 WebP görselin tamamı canlıda HTTP `200` olarak doğrulandı.
+- **Commit / push durumu:** Yapıldı — `ed9682c` (`origin/main`; teslim sonrası yalnızca bu canlı doğrulama notu yerelde güncellendi)
 - **Diğer ajana notlar:** `imagePlaceholders` dizisinde görseli eklenen kutular `null` yapılarak diğer kutuların yazılı yer tutucusu bozulmadan tek tek görsel açılabilir.
 
 ### 2026-12-24 — Antigravity: Koyun/Kuzu Yemliği Projesi İlk Kurulum ve ChatGPT Tasarım/CAD Promptu (`cad/MEKANIKYA_KY01_V1`)

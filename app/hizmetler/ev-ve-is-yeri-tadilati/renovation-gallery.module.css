@@ -1,7 +1,33 @@
+.copy p {
+  margin: 0 0 14px;
+}
+
+.copy h2 {
+  margin: 38px 0 18px;
+  font-size: clamp(23px, 2.5vw, 32px) !important;
+  line-height: 1.28 !important;
+  letter-spacing: -0.3px;
+  color: #162b3b;
+}
+
+.scopeList {
+  margin: 0 0 8px;
+  padding-left: 22px;
+  list-style-type: disc;
+  display: grid;
+  gap: 8px;
+}
+
+.ctaTitle {
+  margin: 30px 0 10px !important;
+  color: #162b3b;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 20px 16px;
+  margin: 34px 0 28px;
 }
 
 .card {

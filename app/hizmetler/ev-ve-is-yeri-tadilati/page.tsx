@@ -3,6 +3,7 @@ import { business } from '@/lib/catalog';
 import { getIndustrialServiceBySlug } from '@/lib/industrial-services-data';
 import { ServiceDetailHeader, ServiceDetailActions } from '@/components/industrial-service-detail';
 import RenovationGallery, { type RenovationGroup } from './renovation-gallery';
+import styles from './renovation-gallery.module.css';
 
 const service = getIndustrialServiceBySlug('ev-ve-is-yeri-tadilati');
 const baseUrl = business.siteUrl || 'https://mekanikya.com.tr';
@@ -113,13 +114,13 @@ export default function RenovationPage() {
     <main id="main" className="wrap service-detail-wrap service-detail-layout">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <ServiceDetailHeader title={service.title} />
-      <div className="service-detail-copy">
+      <div className={`service-detail-copy ${styles.copy}`}>
         <p><strong>Merzifon / Amasya</strong></p>
         {service.paragraphs.map((p) => (
           <p key={p}>{p}</p>
         ))}
         <h2>{service.listTitle}</h2>
-        <ul style={{ paddingLeft: 24, listStyleType: 'disc' }}>
+        <ul className={styles.scopeList}>
           {service.items.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -134,7 +135,7 @@ export default function RenovationPage() {
           Merzifon dışında yaşayan veya tadilat sürecine zaman ayıramayan müşterilerimiz için de düzenli bilgilendirme ve
           fotoğraflı ilerleme takibi sunuyoruz.
         </p>
-        <p><strong>{service.ctaTitle}</strong></p>
+        <p className={styles.ctaTitle}><strong>{service.ctaTitle}</strong></p>
         <p>{service.ctaText}</p>
       </div>
       <RenovationGallery groups={renovationGroups} />

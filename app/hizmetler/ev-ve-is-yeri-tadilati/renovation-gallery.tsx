@@ -7,7 +7,7 @@ import styles from './renovation-gallery.module.css';
 export interface RenovationSlide {
   src: string;
   alt: string;
-  caption: string;
+  caption?: string;
 }
 
 export interface RenovationGroup {
@@ -75,7 +75,11 @@ function RenovationGroupCard({ group, eagerFirst }: { group: RenovationGroup; ea
         lastSettledRef.current = settled;
         const currentSlide = slides[settled];
         if (currentSlide) {
-          setAnnouncement(`${group.title} — ${settled + 1} / ${slides.length}: ${currentSlide.caption}`);
+          setAnnouncement(
+            currentSlide.caption
+              ? `${group.title} — ${settled + 1} / ${slides.length}: ${currentSlide.caption}`
+              : `${group.title} — ${settled + 1} / ${slides.length}`,
+          );
         }
       }
     };
@@ -123,7 +127,6 @@ function RenovationGroupCard({ group, eagerFirst }: { group: RenovationGroup; ea
         </div>
         <div className={styles.captionBar}>
           <span className={styles.groupTitle}>{group.code} — {group.title}</span>
-          <span className={styles.slideCaption}>Uygulama fotoğrafları eklenecek</span>
         </div>
       </div>
     );
@@ -211,7 +214,7 @@ function RenovationGroupCard({ group, eagerFirst }: { group: RenovationGroup; ea
                   key={slide.src}
                   type="button"
                   className={styles.markerBtn}
-                  aria-label={`${idx + 1}. fotoğrafa git: ${slide.caption}`}
+                  aria-label={slide.caption ? `${idx + 1}. fotoğrafa git: ${slide.caption}` : `${idx + 1}. fotoğrafa git`}
                   aria-current={idx === activeIndex ? 'true' : undefined}
                   onClick={() => scrollToSlide(idx)}
                 >
@@ -225,7 +228,7 @@ function RenovationGroupCard({ group, eagerFirst }: { group: RenovationGroup; ea
 
       <div className={styles.captionBar}>
         <span className={styles.groupTitle}>{group.code} — {group.title}</span>
-        <span className={styles.slideCaption}>{currentSlide.caption}</span>
+        {currentSlide.caption ? <span className={styles.slideCaption}>{currentSlide.caption}</span> : null}
       </div>
     </div>
   );

@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** Antigravity (beklemede) — `/hizmetler/ev-ve-is-yeri-tadilati` sayfasında başlık-metin/liste dikey boşlukları ve harf aralığı iyileştirildi.
-- **Son ek görev:** `renovation-gallery.module.css` ve `page.tsx` içinde `h2` başlık boşlukları (`margin: 38px 0 18px`), liste satır aralığı (`gap: 8px`) ve çağrı başlığı boşluğu güncellendi.
-- **Aktif görev:** Yok (diğer 4 grup kutusu yeni fotoğraflar geldiğinde aynı `slides` dizisine eklenerek kolayca etkinleştirilebilir).
-- **Son devir teslim kaydı:** 2026-12-26 — Antigravity, Ev ve İş Yeri Tadilatı sayfası Duvar ve Sıva Yenileme tıklamalı/kaydırmalı grup karuseli.
+- **Aktif ajan:** Antigravity (beklemede) — `/hizmetler/ev-ve-is-yeri-tadilati` sayfasındaki yer tutucu kartlardan `"Uygulama fotoğrafları eklenecek"` alt yazıları kaldırıldı.
+- **Son ek görev:** `renovation-gallery.tsx` içinde yer tutucu kartların alt yazısı kaldırıldı ve `caption` alanı opsiyonel hale getirildi.
+- **Aktif görev:** Yok (fotoğraflar geldikçe ilgili grup kartına fotoğrafla birlikte uygun açıklama yazısı eklenebilir).
+- **Son devir teslim kaydı:** 2026-12-28 — Antigravity, Ev ve İş Yeri Tadilatı yer tutucu kartlardan `"Uygulama fotoğrafları eklenecek"` yazısının kaldırılması.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -80,6 +80,21 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
 
 ## Görev teslim kaydı
 
+### 2026-12-28 — Antigravity: Ev ve İş Yeri Tadilatı Yer Tutucu Kartlardan `"Uygulama fotoğrafları eklenecek"` Yazısının Kaldırılması
+
+- **Tarih:** 2026-12-28
+- **Çalışan ajan:** Antigravity
+- **Görev:** Kullanıcının talebi doğrultusunda `/hizmetler/ev-ve-is-yeri-tadilati` sayfasındaki yer tutucu kartlarda (`02`, `03`, `04`, `06`) görünen `"Uygulama fotoğrafları eklenecek"` alt yazılarını kaldırmak.
+- **Tamamlananlar:**
+  - `app/hizmetler/ev-ve-is-yeri-tadilati/renovation-gallery.tsx`: `slides.length === 0` durumunda gösterilen `"Uygulama fotoğrafları eklenecek"` satırı kaldırıldı; `RenovationSlide.caption` alanı opsiyonel yapılarak fotoğraf eklendiğinde istenen açıklama yazısının gösterilebilmesi korundu.
+- **Değiştirilen dosyalar:** `app/hizmetler/ev-ve-is-yeri-tadilati/renovation-gallery.tsx`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:** `tsc --noEmit` (`0` hata), `vinext build` (`exit code 0`) ve `check-origin-main.mjs` (`OK`).
+- **Açık kalan işler:** Kullanıcı kalan gruplara fotoğraf gönderdiğinde fotoğraflarla birlikte uygun açıklama yazılarının eklenmesi.
+- **Yayınlama durumu:** GitHub `main` push ile otomatik Cloudflare Workers yayını tetiklendi.
+- **Commit / push durumu:** Yapıldı (`origin/main`'e gönderildi)
+- **Diğer ajana notlar:** Yereldeki izlenmeyen `cad_welding_fixture_table/` klasörüne dokunulmamış ve commit kapsamı dışında tutulmuştur.
+
 ### 2026-12-26 — Antigravity: Ev ve İş Yeri Tadilatı Sayfası Başlık ve Metin Arası Boşluk Düzenlemesi
 
 - **Tarih:** 2026-12-26
@@ -91,8 +106,8 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
 - **Oluşturulan yeni dosyalar:** Yok
 - **Doğrulama / build sonucu:** `tsc --noEmit` (`0` hata), `vinext build` (`exit code 0`) ve `check-origin-main.mjs` (`OK`).
 - **Açık kalan işler:** Yok.
-- **Yayınlama durumu:** GitHub `main` push ile otomatik Cloudflare Workers yayını tetiklendi.
-- **Commit / push durumu:** Yapıldı (`origin/main`'e gönderildi)
+- **Yayınlama durumu:** Yayınlandı — `258d9e9` sonrası `https://mekanikya.com.tr/hizmetler/ev-ve-is-yeri-tadilati` canlıda (`_copy_ybwqz_1` stil modülü, HTTP `200`) doğrulandı.
+- **Commit / push durumu:** Yapıldı — `258d9e9` (`origin/main`; teslim sonrası yalnızca bu canlı doğrulama notu yerelde güncellendi)
 - **Diğer ajana notlar:** Yalnızca `ev-ve-is-yeri-tadilati` CSS modülü kapsamında değişiklik yapıldı; diğer hizmet sayfaları etkilenmedi.
 
 ### 2026-12-26 — Antigravity: Ev ve İş Yeri Tadilatı Sayfası "Duvar ve Sıva Yenileme" Tıklamalı/Kaydırmalı Grup Karuseli

@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** Antigravity (beklemede) — `/kaynak-masasi` sayfası `D16 · 12 mm S355JR (ST52) · 1700×1100×860 mm` tam donanımlı iş istasyonu bilgileri, teknik özellikler tablosu, 4 dahil donanım kartı ve `68.500 TL + KDV` fiyatıyla güncellendi.
-- **Son ek görev:** `WeldingTableSpecs` bileşeni eklendi; ürün verisi, fiyatlandırma, teklif formu alanları ve WhatsApp mesaj taslağı güncellendi.
+- **Aktif ajan:** Antigravity (beklemede) — `kaynak-masasi` 1. kapak/galeri görseli (`1-d16-kaynak-masasi.webp`) yeni tam donanımlı D16 iş istasyonu görseliyle değiştirildi.
+- **Son ek görev:** Eski *5 yüzeyli delikli 3D kaynak masası* görseli yerine 2 cüruf tepsisi, alt raf, yan takım panosu ve seviye ayarlı tekerlekli yeni D16 görseli bağlandı.
 - **Aktif görev:** Yok.
-- **Son devir teslim kaydı:** 2026-12-29 — Antigravity, Kaynak Masası (`kaynak-masasi`) tam teknik özellikler, dahil donanımlar ve `68.500 TL + KDV` fiyat güncellemesi.
+- **Son devir teslim kaydı:** 2026-12-29 — Antigravity, Kaynak Masası (`kaynak-masasi`) 1. görselinin yeni D16 iş istasyonu görseliyle değiştirilmesi.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -80,6 +80,22 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
 
 ## Görev teslim kaydı
 
+### 2026-12-29 — Antigravity: Kaynak Masası (`kaynak-masasi`) 1. Görselinin Yeni D16 İş İstasyonu Görseliyle Değiştirilmesi
+
+- **Tarih:** 2026-12-29
+- **Çalışan ajan:** Antigravity
+- **Görev:** `kaynak-masasi` sayfasındaki *Mekanikya örnek ürün düzeni: 5 yüzeyli delikli 3D kaynak ve fikstür masası* görselini kullanıcının paylaştığı yeni tam donanımlı D16 kaynak masası görseliyle değiştirmek.
+- **Tamamlananlar:**
+  - `public/images/kaynak-masasi/1-d16-kaynak-masasi.webp` (`1152×864`, `119.8 KB`, EXIF temizlenmiş WebP) oluşturuldu.
+  - `lib/verified-product-images.ts`: `verifiedProductImages['kaynak-masasi']` ve `verifiedProductGalleries['kaynak-masasi'][0]` yeni `1-d16-kaynak-masasi.webp` görseli, `1. D16 Kaynak Masası` etiketi ve güncel alt/açıklama metniyle değiştirildi. Eski `/images/kaynak-masasi.png` dosyası diğer hizmet/ürün referansları bozulmasın diye diskte korundu.
+- **Değiştirilen dosyalar:** `lib/verified-product-images.ts`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `public/images/kaynak-masasi/1-d16-kaynak-masasi.webp`
+- **Doğrulama / build sonucu:** `tsc --noEmit` (`0` hata), `vinext build` (`exit code 0`) ve `check-origin-main.mjs` (`OK`).
+- **Açık kalan işler:** Yok.
+- **Yayınlama durumu:** GitHub `main` push ile otomatik Cloudflare Workers yayını tetiklendi.
+- **Commit / push durumu:** Yapıldı (`origin/main`'e gönderildi)
+- **Diğer ajana notlar:** Yereldeki izlenmeyen `cad_welding_fixture_table/` klasörüne dokunulmamış ve commit kapsamı dışında tutulmuştur.
+
 ### 2026-12-29 — Antigravity: Kaynak Masası (`kaynak-masasi`) Teknik Özellikler Tablosu, Dahil Donanımlar ve Fiyat Güncellemesi
 
 - **Tarih:** 2026-12-29
@@ -95,8 +111,8 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
 - **Oluşturulan yeni dosyalar:** `components/welding-table-specs.tsx`, `components/welding-table-specs.module.css`
 - **Doğrulama / build sonucu:** `tsc --noEmit` (`0` hata), `128/128` birim testi, `vinext build` (`exit code 0`), yerel standalone sunucu (`/kaynak-masasi` tüm teknik veriler, `68.500`, 4 dahil donanım, `1 / 3` galeri; eski `16.500` kaldırılmış).
 - **Açık kalan işler:** Yok.
-- **Yayınlama durumu:** GitHub `main` push ile otomatik Cloudflare Workers yayını tetiklendi.
-- **Commit / push durumu:** Yapıldı (`origin/main`'e gönderildi)
+- **Yayınlama durumu:** Yayınlandı — `8539a63` sonrası `https://mekanikya.com.tr/kaynak-masasi` ve `https://mekanikya.com.tr/urunler` canlıda (`HTTP 200`, `68.500` fiyat, teknik özellikler tablosu, 4 dahil donanım kartı, `Sevkiyat ili / ilçesi` alanı ve `1 / 3` galeri; eski `16.500` kaldırılmış) doğrulandı.
+- **Commit / push durumu:** Yapıldı — `8539a63` (`origin/main`; teslim sonrası yalnızca bu canlı doğrulama notu yerelde güncellendi)
 - **Diğer ajana notlar:** Yereldeki izlenmeyen `cad_welding_fixture_table/` klasörüne dokunulmamış ve commit kapsamı dışında tutulmuştur.
 
 ### 2026-12-29 — Antigravity: Kaynak Masası (`kaynak-masasi`) Galerisine 3. Görselin (`3-iskence-ve-kaynak-uygulamasi.webp`) Eklenmesi

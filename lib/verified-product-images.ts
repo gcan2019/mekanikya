@@ -7,8 +7,8 @@ export type VerifiedProductImage = {
 export const verifiedProductImages: Record<string, VerifiedProductImage> = {
   // Atölye & Tezgah
   'kaynak-masasi': {
-    src: '/images/kaynak-masasi.png',
-    alt: 'Mekanikya modüler D16 kaynak ve fikstür masası',
+    src: '/images/kaynak-masasi/1-d16-kaynak-masasi.webp',
+    alt: 'Mekanikya modüler D16 kaynak ve fikstür masası (2 cüruf tepsisi, alt raf, yan takım panosu ve seviye ayarlı tekerlekli)',
   },
   'delikli-kaynak-pleyti': {
     src: '/images/delikli-kaynak-pleyti/1-lazer-kesim-buyuk-pleyt-forklift.jpg',
@@ -215,10 +215,10 @@ export type VerifiedGalleryItem = {
 export const verifiedProductGalleries: Record<string, VerifiedGalleryItem[]> = {
   'kaynak-masasi': [
     {
-      src: '/images/kaynak-masasi.png',
-      alt: 'Mekanikya D28 / D16 delikli 3D modüler kaynak ve fikstür masası',
-      label: '1. 3D Kaynak Masası',
-      caption: 'Mekanikya örnek ürün düzeni: 5 yüzeyli delikli 3D kaynak ve fikstür masası.',
+      src: '/images/kaynak-masasi/1-d16-kaynak-masasi.webp',
+      alt: '12 mm S355JR çelik üst tabla, 2 cüruf tepsisi, tam boy alt raf, yan takım panosu ve seviye ayarlı tekerlekli modüler D16 kaynak ve fikstür masası',
+      label: '1. D16 Kaynak Masası',
+      caption: 'Mekanikya örnek ürün düzeni: 2 cüruf tepsisi, tam boy alt raf, yan takım panosu ve 4 seviye ayarlı tekerlekli D16 kaynak ve fikstür masası.',
     },
     {
       src: '/images/kaynak-masasi/2-yan-takim-panolu-duzen.webp',

@@ -62,7 +62,13 @@ export default function LivestockEquipmentPage() {
         ))}
       </div>
       {service.imageNotice && <p className="service-detail-notice">{service.imageNotice}</p>}
-      <ServiceSolutions title={service.listTitle} items={livestockProducts.map(product => product.code + ' (' + product.title + ')')} />
+      <ServiceSolutions
+        title={service.listTitle}
+        items={[
+          ...livestockProducts.map(product => product.code + ' (' + product.title + ')'),
+          ...service.items.filter(item => !item.startsWith('HE-')),
+        ]}
+      />
       <ServiceDetailActions service={service} />
       <section className={styles.documents} aria-labelledby="technical-documents">
         <h2 id="technical-documents">Teknik kataloglar ({catalogProducts.length})</h2>

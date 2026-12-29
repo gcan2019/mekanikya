@@ -3,6 +3,7 @@ import { ArrowUpRight, FileText } from 'lucide-react';
 import styles from '../demir-kapi-ve-korkuluk-sistemleri/catalog.module.css';
 import { business } from '@/lib/catalog';
 import IndustrialServiceDetail from '@/components/industrial-service-detail';
+import ServiceSolutions from '@/components/service-solutions';
 import { getIndustrialServiceBySlug } from '@/lib/industrial-services-data';
 
 const service = getIndustrialServiceBySlug('celik-merdiven-ve-platformlar');
@@ -49,6 +50,7 @@ export default function CelikMerdivenVePlatformlarPage() {
         .service-detail-captioned-photo { margin: 0; min-width: 0; }
         .service-detail-captioned-photo figcaption { padding: 8px 6px 13px; text-align: center; color: #214e73; font-size: 14px; line-height: 1.5; font-weight: 600; overflow-wrap: anywhere; }
       `}</style>
+      <ServiceSolutions title={service.listTitle} items={service.items} />
       <section className={styles.documents} aria-labelledby="technical-documents">
         <h2 id="technical-documents">Teknik kataloglar (1)</h2>
         <div className={styles.documentGrid}>

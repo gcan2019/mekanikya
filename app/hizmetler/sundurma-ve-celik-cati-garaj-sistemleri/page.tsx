@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import IndustrialServiceDetail from '@/components/industrial-service-detail';
+import ServiceSolutions from '@/components/service-solutions';
 import { business } from '@/lib/catalog';
 import { activeIndustrialServiceSlugs, getIndustrialServiceBySlug } from '@/lib/industrial-services-data';
 
@@ -25,6 +26,7 @@ export default function SundurmaPage() {
   // Keep this service reachable from the steel construction page without adding it to the overview.
   return (
     <IndustrialServiceDetail service={service}>
+      <ServiceSolutions title={service.listTitle} items={service.items} />
       <p style={{ marginTop: 32 }}>
         Kapı, korkuluk ve diğer taşıyıcı çelik imalatları için{' '}
         <a href="/hizmetler/metal-dograma">Çelik Konstrüksiyon ve Metal Doğrama</a> hizmetimizi inceleyebilirsiniz.

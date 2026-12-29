@@ -249,9 +249,9 @@ export const industrialServices: IndustrialServiceItem[] = [
     slug: 'bakim-onarim',
     href: '/hizmetler/bakim-onarim',
     title: 'Bakım, Onarım ve Yerinde Tamirat',
-    metaTitle: 'Merzifon Makine Bakım ve Onarım | Mekanikya',
+    metaTitle: 'Merzifon Bakım, Onarım ve Yerinde Kaynak Tamiratı | Mekanikya',
     metaDescription:
-      'Merzifon ve çevresinde endüstriyel makine bakım, mekanik arıza onarımı ve kaynaklı parça yenileme ihtiyaçlarınız için iletişime geçin.',
+      'Merzifon ve çevresinde mekanik bakım, yerinde kaynak tamiri, çatı oluk tamiri, kapı/menteşe onarımı, rulman değişimi ve arıza onarımı için Mekanikya ile iletişime geçin.',
     cardSummary:
       'Yerinde kaynak tamiri, çatı oluk tamiri, mekanik bakım, rulman değişimi ve arıza onarımı.',
     image: '/images/ozel-mil-ve-saftlar.png',
@@ -263,15 +263,19 @@ export const industrialServices: IndustrialServiceItem[] = [
       '/images/rulolu-destek-sehpasi.png',
     ],
     paragraphs: [
-      'Üretim hatlarında ve makinelerde meydana gelen mekanik arızaların giderilmesi, ekipmanların yeniden çalışır duruma getirilmesi ve planlı bakım ihtiyaçları için çözüm sunuyoruz. Gerektiğinde yerinde inceleme yaparak arızanın kaynağını ve müdahale kapsamını belirliyoruz.',
+      'Üretim hatlarında ve makinelerde meydana gelen mekanik arızaların giderilmesi, ekipmanların yeniden çalışır duruma getirilmesi ve planlı mekanik bakım ihtiyaçları için çözüm sunuyoruz. Gerektiğinde yerinde inceleme yaparak arızanın kaynağını ve müdahale kapsamını belirliyoruz.',
+      'Üretim tesislerinin yanında iş yerleri, depolar ve müstakil yapılar için yerinde kaynak tamiri, çatı oluk tamiri, kapı/menteşe onarımı ve rulman değişimi işlerinde hızlı ön değerlendirme ve planlı saha müdahalesi sağlıyoruz.',
       'Onarım, parça değişimi, ölçülendirme ve gerekli imalat çalışmalarını işin ihtiyacına göre planlıyoruz. Bakım çalışmalarını tesisinizin üretim ve duruş programını dikkate alarak yürütmeyi hedefliyoruz.',
-      'Merzifon, Amasya ve çevresinde bakım sürecinin keşif, parça temini ve uygulama aşamalarını tek muhatap üzerinden koordine ediyoruz.',
+      'Merzifon, Amasya ve çevresinde bakım ve tamirat sürecinin keşif, parça temini ve uygulama aşamalarını tek muhatap üzerinden koordine ediyoruz.',
     ],
-    listTitle: 'Sunduğumuz Bakım & Onarım Hizmetlerinden Bazıları',
+    listTitle: 'Sunduğumuz Bakım, Onarım ve Yerinde Tamirat Hizmetlerinden Bazıları',
     items: [
       'Fabrika ve tesis makinelerinde mekanik arıza tespiti ve giderme',
+      'Yerinde kaynak tamiri ve metal aksam güçlendirme',
+      'Çatı oluk tamiri ve sac birleşim noktalarının onarımı',
+      'Kapı/menteşe onarımı, sürgü ve kilit karşılığı ayarlama',
       'Konveyörlerin mekanik bakım ve onarımı',
-      'Rulman, yatak ve burç değişimi',
+      'Rulman değişimi, yatak ve burç yenileme',
       'Mil, kaplin, kasnak ve zincir-dişli mekanizmalarının kontrolü',
       'Aşınmış veya hasarlı mekanik parçaların onarımı ve yenilenmesi',
       'Makine mekanik aksamının sökülmesi, kontrolü ve yeniden montajı',
@@ -416,9 +420,9 @@ export const industrialServices: IndustrialServiceItem[] = [
     slug: 'metal-dograma',
     href: '/hizmetler/metal-dograma',
     title: 'Çelik Konstrüksiyon ve Metal Doğrama',
-    metaTitle: 'Merzifon Çelik Konstrüksiyon ve Metal Doğrama | Mekanikya',
+    metaTitle: 'Merzifon Demir Doğrama, Çelik Konstrüksiyon ve Kaynakçı | Mekanikya',
     metaDescription:
-      "Merzifon ve Amasya'da çelik konstrüksiyon, metal sera kapısı, özel metal çerçeve, metal bölme ve kaynaklı doğrama uygulamaları için teklif alın.",
+      "Merzifon ve Amasya'da demir doğrama, çelik konstrüksiyon, demirci ve kaynakçı hizmetleri; gazaltı kaynak, argon (TIG) kaynak, alüminyum kaynak, sac/lazer kesim ve abkant büküm için teklif alın.",
     cardSummary:
       'Atölye, depo ve üretim alanları için ölçüye özel çelik konstrüksiyon, metal bölme panelleri, çerçeve ve yapısal doğrama imalatları.',
     image: '/images/fason-kaynak-isleri.png',
@@ -431,6 +435,7 @@ export const industrialServices: IndustrialServiceItem[] = [
     ],
     paragraphs: [
       'Mekanikya olarak müşterilerimizin ihtiyaçlarına göre araç garajı, depo, atölye ve yardımcı yapılar için özel ölçülü çelik konstrüksiyon ve metal doğrama çözümleri sunuyoruz. Kullanım amacı, saha koşulları ve müşteri talepleri doğrultusunda yerinde keşif, ölçülendirme ve projelendirme yaparak taşıyıcı sistem, profil kesitleri ve bağlantı detaylarını mühendislik hesaplarına göre belirliyoruz.',
+      'Atölyemizde deneyimli demirci ve kaynakçı ekibimizle demir doğrama, gazaltı kaynak, argon (TIG) kaynak ve alüminyum kaynak işlerinin yanında sac/lazer kesim ve abkant büküm gerektiren özel parça ve gövde imalatlarını tek çatı altında yürütüyoruz.',
       'İş yeri ve depo içi metal bölme panelleri, tel veya sac seperatör sistemleri, çelik çatı makasları, özel ölçü metal çerçeve, kapak ve menhol imalatları ile mevcut yapısal doğramaların kaynaklı güçlendirme işlerini yürütüyoruz.',
       'Bahçe seraları ve küçük ölçekli tarımsal üretim alanları için mevcut açıklığa göre uyarlanabilir, tek kanatlı menteşeli metal sera kapısı imalat taleplerini değerlendiriyoruz. Kaplama ve montaj detayları ihtiyaca göre belirlenir.',
       'Merzifon, Amasya ve çevresinde yapısal metal doğrama ve çelik konstrüksiyon ihtiyaçlarınızda müşteriye özel tasarım, malzeme tedariki ve montaj organizasyonunu tek muhatap üzerinden planlıyoruz.',
@@ -439,6 +444,10 @@ export const industrialServices: IndustrialServiceItem[] = [
     items: [
       'Çelik konstrüksiyon sistemleri',
       'Demir konstrüksiyon sistemleri',
+      'Demir doğrama ve ölçüye özel demirci işleri',
+      'Gazaltı kaynak, argon (TIG) kaynak ve alüminyum kaynak uygulamaları',
+      'Sac/lazer kesim ve abkant büküm parça imalatı',
+      'Deneyimli kaynakçı ekibiyle atölye ve saha kaynak işleri',
       'Çelik garaj konstrüksiyonları',
       'Çelik depo konstrüksiyonları',
       'Çelik atölye konstrüksiyonları',

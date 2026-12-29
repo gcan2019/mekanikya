@@ -935,13 +935,14 @@ export const additionalProducts:InquiryProduct[] = [
 },
 {
   "id": "kaynak-masasi",
-  "title": "Delikli 3D kaynak ve fikstür masaları (D28 / D16)",
+  "title": "Modüler D16 kaynak ve fikstür masası (1700×1100×860 mm)",
   "category": "Atölye Tezgahları ve Kaynak Masaları",
-  "description": "Kabin, şasi, korkuluk ve hassas metal konstrüksiyon imalatı için D28 ve D16 delik sistemli modüler 3D kaynak masası. Ağır hizmet frezelenmiş çelik tabla, lazer ızgara çizgileri ve mengene aparatlarıyla atölye ölçünüze özel teklif alın.",
+  "description": "12 mm kalınlığında ST52 (S355JR) sertifikalı çelik üst tablaya sahip, ~2.000 kg statik taşıma kapasiteli tam donanımlı modüler D16 kaynak ve fikstür iş istasyonu. Dik işleme merkezinde ±0,1 mm hassasiyetle işlenmiş Ø16 mm delikler ve cıvatalı terazi ayarlı 3×3 (9 bölmeli) ağır hizmet şasiyle teslim edilir.",
   "details": [
-    "D28 veya D16 lazer/CNC delik aralığı (50x50 veya 100x100 mm)",
-    "Hassas frezelenmiş düzlemsel yüzey ve yan yanaklar",
-    "Ağır hizmet rijit şasi ve yükseklik ayarlı ayaklar"
+    "12 mm S355JR (ST52) sertifikalı çelik üst tabla · 1700 × 1100 × 860 mm · ~2.000 kg statik kapasite",
+    "Dik işleme merkezinde ±0,1 mm hassasiyetle işlenmiş Ø16 mm (D16) delikler · 100×100 mm ızgara (50×50 mm opsiyonlu)",
+    "4 kenardan 60 mm dışa taşmalı tabla (F-işkence uyumlu) · Alt/üst pahlı, çapaksız delik ağızları",
+    "2 cüruf tepsisi, tam boy alt raf, yan takım asma panosu ve 4 seviye ayarlı tekerlek dahil"
   ],
   "uses": [
     "Çelik konstrüksiyon ve şasi kaynağı",
@@ -950,45 +951,45 @@ export const additionalProducts:InquiryProduct[] = [
   ],
   "checks": [
     {
-      "title": "Masa ölçüsü ve kalınlık",
-      "text": "İstenen tabla ebadını (Örn: 1000x2000 mm, 1200x2400 mm vb.) ve tabla sac kalınlığını (12 mm, 15 mm, 20 mm) belirtin."
+      "title": "Adet ve sevkiyat yeri",
+      "text": "Nakliye bedelini netleştirebilmemiz için kaç adet düşündüğünüzü ve sevkiyatın yapılacağı il / ilçeyi paylaşın."
     },
     {
-      "title": "Delik sistemi (D28 / D16)",
-      "text": "Mevcut aparatlarınıza veya çalışma hassasiyetinize göre D28 (Ø28 mm ağır hizmet) veya D16 (Ø16 mm kompakt) delik çapı tercihini paylaşın."
+      "title": "Tabla ölçüsü ve delik aralığı",
+      "text": "Standart 1700 × 1100 × 860 mm ve D16 (100×100 mm) dışında farklı ölçü, 50×50 mm sık ızgara veya D28 sistemi tercihlerinizi yazabilirsiniz."
     },
     {
-      "title": "Yan yanak ve ayak düzeni",
-      "text": "Masada 5 yüzeyli (yan yanaklı) çalışma alanı veya tekerlekli/sabit ayak tercihinizi belirtin."
+      "title": "Ek ekipman ihtiyacı",
+      "text": "Kilitli pim, eksantrik sıkma, 90° gönye veya F-işkence gibi ek aksesuar ihtiyacınız varsa belirtin."
     }
   ],
   "fields": [
     {
+      "id": "shippingLocation",
+      "label": "Sevkiyat ili / ilçesi",
+      "kind": "text",
+      "hint": "Nakliye bedeli için Örn: Amasya / Merzifon"
+    },
+    {
       "id": "tableDimensions",
       "label": "İstenen tabla ölçüsü",
       "kind": "text",
-      "hint": "Örn: 1000 × 2000 mm veya 1200 × 2400 mm"
+      "hint": "Standart: 1700 × 1100 × 860 mm (farklı ölçü için yazabilirsiniz)"
     },
     {
       "id": "holeSystem",
-      "label": "Delik çapı ve aralığı",
+      "label": "Delik sistemi ve ızgara aralığı",
       "kind": "text",
-      "hint": "D28 (100x100 ızgara) veya D16 (50x50 ızgara)"
+      "hint": "Standart: D16 (100×100 mm) · Opsiyon: 50×50 mm veya D28"
     },
     {
-      "id": "plateThickness",
-      "label": "Tabla sac kalınlığı",
+      "id": "extraAccessories",
+      "label": "Ek aksesuar / özel talep",
       "kind": "text",
-      "hint": "12 mm / 15 mm / 20 mm frezeli çelik"
-    },
-    {
-      "id": "sideFlanges",
-      "label": "Yan yanak (5 yüzey) ihtiyacı",
-      "kind": "text",
-      "hint": "Var / Yok veya sadece üst tabla"
+      "hint": "Kilitli pim, işkence, 90° gönye vb. (opsiyonel)"
     }
   ],
-  "note": "Tüm masalar gerilim giderme ve hassas CNC frezeleme işlemlerinden geçirilerek yüksek düzlemsellik garantisiyle üretilir.",
+  "note": "Tam donanımlı iş istasyonu fiyatı 68.500 TL + KDV’dir. Farklı tabla ölçüsü, 50 × 50 mm delik düzeni veya D28 sistemi için özel teklif hazırlayabiliriz.",
   "source": "",
   "href": "/kaynak-masasi",
   "status": "active"

@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** Antigravity (beklemede) — `kaynak-masasi` galerisine 3. görsel (`3-iskence-ve-kaynak-uygulamasi.webp`) eklendi (`1 / 3`).
-- **Son ek görev:** Geçmeli işkence ve kaynak uygulaması fotoğrafı optimize edilerek `/kaynak-masasi` ve `/urunler` galerilerine 3. slayt olarak eklendi.
+- **Aktif ajan:** Antigravity (beklemede) — `/kaynak-masasi` sayfası `D16 · 12 mm S355JR (ST52) · 1700×1100×860 mm` tam donanımlı iş istasyonu bilgileri, teknik özellikler tablosu, 4 dahil donanım kartı ve `68.500 TL + KDV` fiyatıyla güncellendi.
+- **Son ek görev:** `WeldingTableSpecs` bileşeni eklendi; ürün verisi, fiyatlandırma, teklif formu alanları ve WhatsApp mesaj taslağı güncellendi.
 - **Aktif görev:** Yok.
-- **Son devir teslim kaydı:** 2026-12-29 — Antigravity, Kaynak Masası (`kaynak-masasi`) galerisine 3. görselin eklenmesi.
+- **Son devir teslim kaydı:** 2026-12-29 — Antigravity, Kaynak Masası (`kaynak-masasi`) tam teknik özellikler, dahil donanımlar ve `68.500 TL + KDV` fiyat güncellemesi.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -80,6 +80,25 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
 
 ## Görev teslim kaydı
 
+### 2026-12-29 — Antigravity: Kaynak Masası (`kaynak-masasi`) Teknik Özellikler Tablosu, Dahil Donanımlar ve Fiyat Güncellemesi
+
+- **Tarih:** 2026-12-29
+- **Çalışan ajan:** Antigravity
+- **Görev:** `/kaynak-masasi` sayfasını kullanıcının onayladığı tam donanımlı `D16` model bilgileri (`1700×1100×860 mm`, `12 mm S355JR / ST52`, `~2.000 kg`, `±0,1 mm`, `3×3` şasi, 4 dahil donanım) ve `68.500 TL + KDV` fiyatıyla güncellemek.
+- **Tamamlananlar:**
+  - `lib/product-pricing.ts`: `kaynak-masasi` fiyatı `16500` → `68500` olarak güncellendi; `displayPrice` değeri `68.500 ₺ + KDV` şeklinde ayarlandı.
+  - `lib/additional-products.ts`: Ürün başlığı, açıklaması, 4 özet madde, `Sevkiyat ili / ilçesi` dahil teklif formu alanları ve notu güncellendi.
+  - `components/welding-table-specs.tsx` ve `components/welding-table-specs.module.css`: 9 satırlık teknik özellikler tablosu, 4 kartlı *Pakete Dahil Donanımlar* şeridi ve özel ölçü / nakliye bilgi kutusu oluşturuldu.
+  - `app/[product]/page.tsx`: `kaynak-masasi` için bölüm içi menü bağlantıları (`Teknik özellikler`, `Dahil donanımlar`), `WeldingTableSpecs` yerleşimi, fiyat alt etiketi ve adet + il/ilçe soran WhatsApp taslak mesajı eklendi.
+  - `lib/verified-product-images.ts`: Kapak görsel alt metni `D16` modeline uyarlandı.
+- **Değiştirilen dosyalar:** `lib/product-pricing.ts`, `lib/additional-products.ts`, `app/[product]/page.tsx`, `lib/verified-product-images.ts`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `components/welding-table-specs.tsx`, `components/welding-table-specs.module.css`
+- **Doğrulama / build sonucu:** `tsc --noEmit` (`0` hata), `128/128` birim testi, `vinext build` (`exit code 0`), yerel standalone sunucu (`/kaynak-masasi` tüm teknik veriler, `68.500`, 4 dahil donanım, `1 / 3` galeri; eski `16.500` kaldırılmış).
+- **Açık kalan işler:** Yok.
+- **Yayınlama durumu:** GitHub `main` push ile otomatik Cloudflare Workers yayını tetiklendi.
+- **Commit / push durumu:** Yapıldı (`origin/main`'e gönderildi)
+- **Diğer ajana notlar:** Yereldeki izlenmeyen `cad_welding_fixture_table/` klasörüne dokunulmamış ve commit kapsamı dışında tutulmuştur.
+
 ### 2026-12-29 — Antigravity: Kaynak Masası (`kaynak-masasi`) Galerisine 3. Görselin (`3-iskence-ve-kaynak-uygulamasi.webp`) Eklenmesi
 
 - **Tarih:** 2026-12-29
@@ -92,8 +111,8 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
 - **Oluşturulan yeni dosyalar:** `public/images/kaynak-masasi/3-iskence-ve-kaynak-uygulamasi.webp`
 - **Doğrulama / build sonucu:** `tsc --noEmit` (`0` hata), `vinext build` (`exit code 0`) ve `check-origin-main.mjs` (`OK`).
 - **Açık kalan işler:** Yok.
-- **Yayınlama durumu:** GitHub `main` push ile otomatik Cloudflare Workers yayını tetiklendi.
-- **Commit / push durumu:** Yapıldı (`origin/main`'e gönderildi)
+- **Yayınlama durumu:** Yayınlandı — `119ca9e` sonrası `https://mekanikya.com.tr/kaynak-masasi` (`1 / 3`), `https://mekanikya.com.tr/urunler` (`1 / 3`) ve `3-iskence-ve-kaynak-uygulamasi.webp` canlıda (`HTTP 200 image/webp`) doğrulandı.
+- **Commit / push durumu:** Yapıldı — `119ca9e` (`origin/main`; teslim sonrası yalnızca bu canlı doğrulama notu yerelde güncellendi)
 - **Diğer ajana notlar:** Yereldeki izlenmeyen `cad_welding_fixture_table/` klasörüne dokunulmamış ve commit kapsamı dışında tutulmuştur.
 
 ### 2026-12-29 — Antigravity: Kaynak Masası (`kaynak-masasi`) Görseline Tıklayarak Geçişli İkinci Görsel Eklenmesi

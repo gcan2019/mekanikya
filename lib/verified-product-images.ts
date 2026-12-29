@@ -8,7 +8,7 @@ export const verifiedProductImages: Record<string, VerifiedProductImage> = {
   // Atölye & Tezgah
   'kaynak-masasi': {
     src: '/images/kaynak-masasi.png',
-    alt: 'Mekanikya D28 delikli 3D kaynak ve fikstür masası',
+    alt: 'Mekanikya modüler D16 kaynak ve fikstür masası',
   },
   'delikli-kaynak-pleyti': {
     src: '/images/delikli-kaynak-pleyti/1-lazer-kesim-buyuk-pleyt-forklift.jpg',

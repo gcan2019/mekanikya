@@ -9,6 +9,7 @@ import ProfileCartOptions from '@/components/profile-cart-options';
 import FactoryProductOptions, { hasFactoryGuide } from '@/components/factory-product-options';
 import { hasVerifiedProductImage, verifiedProductGalleries, verifiedProductImages } from '@/lib/verified-product-images';
 import MetalFormingGallery from '@/components/metal-forming-gallery';
+import WeldingTableSpecs from '@/components/welding-table-specs';
 import { getBusinessContent, getProductContent } from '@/lib/site-content';
 import { getProductPriceInfo } from '@/lib/product-pricing';
 import MetalFormingProduct from '@/components/metal-forming-product';
@@ -165,7 +166,11 @@ export default async function ProductPage({ params }: Props) {
             <div className="product-pricing-card" style={{ margin: '18px 0', padding: '14px 16px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>
                 <span style={{ fontSize: '1.35rem', fontWeight: 700, color: '#0f172a' }}>{pricing.displayPrice}</span>
-                <span style={{ fontSize: '0.85rem', color: '#64748b' }}>(KDV hariç / İhtiyaca göre netleşir)</span>
+                <span style={{ fontSize: '0.85rem', color: '#64748b' }}>
+                  {id === 'kaynak-masasi'
+                    ? '(Tam Donanımlı İş İstasyonu · Nakliye adet ve il/ilçeye göre netleşir)'
+                    : '(KDV hariç / İhtiyaca göre netleşir)'}
+                </span>
               </div>
               <div style={{ display: 'flex', gap: '14px', marginTop: '8px', fontSize: '0.85rem', color: '#166534', fontWeight: 500, flexWrap: 'wrap' }}>
                 <span>✓ {pricing.leadTime}</span>
@@ -176,7 +181,9 @@ export default async function ProductPage({ params }: Props) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <a
               href={`https://wa.me/${business.whatsapp}?text=${encodeURIComponent(
-                pricing.hasPrice
+                id === 'kaynak-masasi'
+                  ? `Merhaba Mekanikya, "${product.title}" (${pricing.displayPrice}) için teklif ve nakliye bilgisi almak istiyorum.\nAdet:\nSevkiyat ili / ilçesi:\nFarklı tabla ölçüsü / delik düzeni talebi:`
+                  : pricing.hasPrice
                   ? `Merhaba Mekanikya, sitenizden "${product.title}" (${pricing.displayPrice}) hakkında doğrudan sipariş vermek / satın almak istiyorum.`
                   : `Merhaba Mekanikya, sitenizden "${product.title}" hakkında teknik bilgi ve teklif almak istiyorum.`
               )}`}
@@ -211,11 +218,14 @@ export default async function ProductPage({ params }: Props) {
       </section>
 
       <nav className="product-section-nav wrap" aria-label="Ürün bölümleri">
+        {id === 'kaynak-masasi' && <a href="#teknik-ozellikler">Teknik özellikler</a>}
+        {id === 'kaynak-masasi' && <a href="#dahil-donanimlar">Dahil donanımlar</a>}
         {(id === 'profil-tasima-arabasi' || hasGuide) && <a href="#modeller">Düzen seçenekleri</a>}
         <a href="#kullanim">Kullanım alanları</a>
         <a href="#teklif">Teklif talebi</a>
       </nav>
 
+      {id === 'kaynak-masasi' && <WeldingTableSpecs />}
       {id === 'profil-tasima-arabasi' && (!originalProduct.options || originalProduct.options.length === 0) && <ProfileCartOptions />}
       <FactoryProductOptions id={id} customOptions={originalProduct.options} />
 

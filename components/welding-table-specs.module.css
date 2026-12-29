@@ -1,0 +1,150 @@
+.section {
+  padding: 56px 0 8px;
+}
+
+.header {
+  max-width: 720px;
+  margin-bottom: 24px;
+}
+
+.header h2 {
+  font-size: clamp(24px, 2.6vw, 34px) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.6px;
+  margin: 0 0 10px;
+  color: #122d40;
+}
+
+.header p:not(.overline) {
+  margin: 0;
+  color: #526977;
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+
+.tableWrap {
+  border: 1px solid #d5dfe6;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.specTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.specTable tr {
+  border-bottom: 1px solid #e4ebf0;
+}
+
+.specTable tr:last-child {
+  border-bottom: 0;
+}
+
+.specTable th {
+  width: 32%;
+  padding: 15px 20px;
+  text-align: left;
+  vertical-align: top;
+  background: #f4f7f9;
+  color: #122d40;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.specTable td {
+  padding: 15px 20px;
+  color: #334155;
+  vertical-align: top;
+}
+
+.specTable td strong {
+  color: #122d40;
+}
+
+.includedWrap {
+  margin-top: 40px;
+}
+
+.includedGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.includedCard {
+  background: #f8fafc;
+  border: 1px solid #d8e2e8;
+  border-top: 3px solid #c64823;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.iconBox {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff0e9;
+  color: #c64823;
+  border-radius: 4px;
+}
+
+.includedCard h3 {
+  margin: 4px 0 0;
+  font-size: 16px !important;
+  line-height: 1.3 !important;
+  color: #122d40;
+  font-weight: 700;
+}
+
+.includedCard p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #526977;
+}
+
+.customNote {
+  margin-top: 22px;
+  padding: 16px 20px;
+  background: #edf2f6;
+  border-left: 3px solid #214e73;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #243b4d;
+}
+
+@media (max-width: 960px) {
+  .includedGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-top: 40px;
+  }
+  .specTable th,
+  .specTable td {
+    display: block;
+    width: 100%;
+    padding: 11px 16px;
+  }
+  .specTable th {
+    padding-bottom: 4px;
+    border-bottom: 0;
+  }
+  .specTable td {
+    padding-top: 2px;
+  }
+  .includedGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

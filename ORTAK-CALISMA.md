@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** Antigravity (beklemede) — `/hizmetler/ev-ve-is-yeri-tadilati` sayfasındaki yer tutucu kartlardan `"Uygulama fotoğrafları eklenecek"` alt yazıları kaldırıldı.
-- **Son ek görev:** `renovation-gallery.tsx` içinde yer tutucu kartların alt yazısı kaldırıldı ve `caption` alanı opsiyonel hale getirildi.
-- **Aktif görev:** Yok (fotoğraflar geldikçe ilgili grup kartına fotoğrafla birlikte uygun açıklama yazısı eklenebilir).
-- **Son devir teslim kaydı:** 2026-12-28 — Antigravity, Ev ve İş Yeri Tadilatı yer tutucu kartlardan `"Uygulama fotoğrafları eklenecek"` yazısının kaldırılması.
+- **Aktif ajan:** Antigravity (beklemede) — `kaynak-masasi` ürününe tıklayarak değiştirilebilen ikinci görsel (`2-yan-takim-panolu-duzen.webp`) hem `/kaynak-masasi` ürün detayında hem `/urunler` vitrin kartında etkinleştirildi.
+- **Son ek görev:** `verifiedProductGalleries['kaynak-masasi']`, `MetalFormingGallery` görsele tıklayarak geçiş desteği ve `ProductCardGallery` vitrin kartı geçiş bileşeni eklendi.
+- **Aktif görev:** Yok.
+- **Son devir teslim kaydı:** 2026-12-29 — Antigravity, Kaynak Masası (`kaynak-masasi`) görseline tıklayarak geçişli ikinci görsel eklenmesi.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -80,6 +80,24 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
 
 ## Görev teslim kaydı
 
+### 2026-12-29 — Antigravity: Kaynak Masası (`kaynak-masasi`) Görseline Tıklayarak Geçişli İkinci Görsel Eklenmesi
+
+- **Tarih:** 2026-12-29
+- **Çalışan ajan:** Antigravity
+- **Görev:** Kullanıcının paylaştığı yan takım/aparat asma panolu kaynak masası fotoğrafını, sitedeki kaynak masası görseline tıklayarak değiştirilebilecek şekilde eklemek.
+- **Tamamlananlar:**
+  - `public/images/kaynak-masasi/2-yan-takim-panolu-duzen.webp` (`1600×974`, `94.8 KB`, EXIF temizlenmiş WebP) oluşturuldu.
+  - `lib/verified-product-images.ts`: `verifiedProductGalleries['kaynak-masasi']` içine mevcut 3D kaynak masası görseli ve yeni yan takım panolu örnek atölye düzeni (referans açıklamasıyla) tanımlandı.
+  - `components/metal-forming-gallery.tsx`: `/kaynak-masasi` detay sayfasında ok ve küçük önizleme sekmelerine ek olarak doğrudan ana görselin üzerine tıklayarak sonraki görsele geçme (`onClick={next}`) ve `1 / 2` sayaç rozeti eklendi.
+  - `components/product-card-gallery.tsx`, `components/product-card-gallery.module.css` ve `components/product-cards.tsx`: `/urunler` katalog sayfasındaki `kaynak-masasi` kartında da görsele, sağ/sol oklara veya alt noktalara tıklayarak iki görsel arasında doğrudan geçiş yapılabilmesi sağlandı.
+- **Değiştirilen dosyalar:** `lib/verified-product-images.ts`, `components/metal-forming-gallery.tsx`, `components/product-cards.tsx`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `public/images/kaynak-masasi/2-yan-takim-panolu-duzen.webp`, `components/product-card-gallery.tsx`, `components/product-card-gallery.module.css`
+- **Doğrulama / build sonucu:** `tsc --noEmit` (`0` hata), `128/128` birim testi, `vinext build` (`exit code 0`), yerel standalone sunucu (`/kaynak-masasi`, `/urunler` ve WebP `HTTP 200 image/webp`) ve `check-origin-main.mjs` (`OK`) doğrulandı.
+- **Açık kalan işler:** Yok.
+- **Yayınlama durumu:** GitHub `main` push ile otomatik Cloudflare Workers yayını tetiklendi.
+- **Commit / push durumu:** Yapıldı (`origin/main`'e gönderildi)
+- **Diğer ajana notlar:** Yereldeki izlenmeyen `cad_welding_fixture_table/` klasörüne dokunulmamış ve commit kapsamı dışında tutulmuştur.
+
 ### 2026-12-28 — Antigravity: Ev ve İş Yeri Tadilatı Yer Tutucu Kartlardan `"Uygulama fotoğrafları eklenecek"` Yazısının Kaldırılması
 
 - **Tarih:** 2026-12-28
@@ -91,8 +109,8 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
 - **Oluşturulan yeni dosyalar:** Yok
 - **Doğrulama / build sonucu:** `tsc --noEmit` (`0` hata), `vinext build` (`exit code 0`) ve `check-origin-main.mjs` (`OK`).
 - **Açık kalan işler:** Kullanıcı kalan gruplara fotoğraf gönderdiğinde fotoğraflarla birlikte uygun açıklama yazılarının eklenmesi.
-- **Yayınlama durumu:** GitHub `main` push ile otomatik Cloudflare Workers yayını tetiklendi.
-- **Commit / push durumu:** Yapıldı (`origin/main`'e gönderildi)
+- **Yayınlama durumu:** Yayınlandı — `edd8a10` sonrası `https://mekanikya.com.tr/hizmetler/ev-ve-is-yeri-tadilati` canlıda (`HTTP 200`, `"Uygulama fotoğrafları eklenecek"` metni tamamen kaldırılmış) doğrulandı.
+- **Commit / push durumu:** Yapıldı — `edd8a10` (`origin/main`; teslim sonrası yalnızca bu canlı doğrulama notu yerelde güncellendi)
 - **Diğer ajana notlar:** Yereldeki izlenmeyen `cad_welding_fixture_table/` klasörüne dokunulmamış ve commit kapsamı dışında tutulmuştur.
 
 ### 2026-12-26 — Antigravity: Ev ve İş Yeri Tadilatı Sayfası Başlık ve Metin Arası Boşluk Düzenlemesi

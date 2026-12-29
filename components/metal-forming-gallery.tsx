@@ -44,7 +44,29 @@ export default function MetalFormingGallery({
           width={1200}
           height={900}
           loading={activeIndex === 0 ? 'eager' : 'lazy'}
+          onClick={next}
+          title="Görseli değiştirmek için tıklayın"
+          style={{ cursor: 'pointer' }}
         />
+        <span
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            top: '10px',
+            right: '10px',
+            padding: '3px 9px',
+            borderRadius: '999px',
+            background: 'rgba(18, 45, 64, 0.82)',
+            border: '1px solid rgba(255, 255, 255, 0.5)',
+            color: '#ffffff',
+            fontSize: '12px',
+            fontWeight: 700,
+            letterSpacing: '0.03em',
+            pointerEvents: 'none',
+          }}
+        >
+          {activeIndex + 1} / {items.length}
+        </span>
         <button
           type="button"
           onClick={prev}

@@ -213,6 +213,20 @@ export type VerifiedGalleryItem = {
 
 // Ürün detay sayfasında çoklu görsel galerisi olan ürünler için örnek referans setleri
 export const verifiedProductGalleries: Record<string, VerifiedGalleryItem[]> = {
+  'kaynak-masasi': [
+    {
+      src: '/images/kaynak-masasi.png',
+      alt: 'Mekanikya D28 / D16 delikli 3D modüler kaynak ve fikstür masası',
+      label: '1. 3D Kaynak Masası',
+      caption: 'Mekanikya örnek ürün düzeni: 5 yüzeyli delikli 3D kaynak ve fikstür masası.',
+    },
+    {
+      src: '/images/kaynak-masasi/2-yan-takim-panolu-duzen.webp',
+      alt: 'Yan takım asma panosu, el aleti askıları ve üst tabla dayama pimleri bulunan delikli kaynak masası örnek düzeni',
+      label: '2. Yan Takım Panolu Düzen',
+      caption: 'Örnek atölye düzeni (referans): Yan takım/aparat asma panosu, el aleti askıları ve fikstür pimleri uygulaması.',
+    },
+  ],
   'delikli-kaynak-pleyti': [
     {
       src: '/images/delikli-kaynak-pleyti/1-lazer-kesim-buyuk-pleyt-forklift.jpg',

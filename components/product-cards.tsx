@@ -2,7 +2,8 @@ import { ArrowUpRight } from 'lucide-react';
 import { catalogItems } from '@/lib/presentation';
 import type { EditableProduct } from '@/lib/site-content';
 import ProductImage from './product-image';
-import { hasVerifiedProductImage } from '@/lib/verified-product-images';
+import ProductCardGallery from './product-card-gallery';
+import { hasVerifiedProductImage, verifiedProductGalleries } from '@/lib/verified-product-images';
 import { isMetalFormingProduct } from '@/lib/metal-forming-products';
 
 export default function ProductCards({ items = catalogItems }: { items?: EditableProduct[] }) {
@@ -16,14 +17,18 @@ export default function ProductCards({ items = catalogItems }: { items?: Editabl
             key={product.id}
           >
             {hasImage && (
-              <a href={product.href} aria-label={product.title + ' ürününü incele'}>
-                <ProductImage
-                  id={product.id}
-                  title={product.title}
-                  image={product.image}
-                  imageHidden={product.imageHidden}
-                />
-              </a>
+              !product.image && product.id === 'kaynak-masasi' && (verifiedProductGalleries[product.id]?.length ?? 0) > 1 ? (
+                <ProductCardGallery title={product.title} items={verifiedProductGalleries[product.id]} />
+              ) : (
+                <a href={product.href} aria-label={product.title + ' ürününü incele'}>
+                  <ProductImage
+                    id={product.id}
+                    title={product.title}
+                    image={product.image}
+                    imageHidden={product.imageHidden}
+                  />
+                </a>
+              )
             )}
             <div className="photo-product-copy">
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>

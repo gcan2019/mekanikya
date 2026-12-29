@@ -109,7 +109,7 @@ export default async function ProductPage({ params }: Props) {
       '@type': 'Offer',
       url: `${baseUrl}/${product.id}`,
       priceCurrency: pricing.currency,
-      price: pricing.price,
+      price: product.id === 'kaynak-masasi' ? pricing.price.toFixed(2) : pricing.price,
       priceValidUntil: '2027-12-31',
       itemCondition: 'https://schema.org/NewCondition',
       availability: pricing.availabilitySchema,
@@ -166,12 +166,15 @@ export default async function ProductPage({ params }: Props) {
             <div className="product-pricing-card" style={{ margin: '18px 0', padding: '14px 16px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>
                 <span style={{ fontSize: '1.35rem', fontWeight: 700, color: '#0f172a' }}>{pricing.displayPrice}</span>
-                <span style={{ fontSize: '0.85rem', color: '#64748b' }}>
-                  {id === 'kaynak-masasi'
-                    ? '(Tam Donanımlı İş İstasyonu · Nakliye adet ve il/ilçeye göre netleşir)'
-                    : '(KDV hariç / İhtiyaca göre netleşir)'}
-                </span>
+                {id !== 'kaynak-masasi' && (
+                  <span style={{ fontSize: '0.85rem', color: '#64748b' }}>(KDV hariç / İhtiyaca göre netleşir)</span>
+                )}
               </div>
+              {id === 'kaynak-masasi' && (
+                <div style={{ fontSize: '0.88rem', color: '#475569', marginTop: '4px' }}>
+                  ₺68.500 + KDV · Tam Donanımlı İş İstasyonu · Nakliye adet ve il/ilçeye göre netleşir
+                </div>
+              )}
               <div style={{ display: 'flex', gap: '14px', marginTop: '8px', fontSize: '0.85rem', color: '#166534', fontWeight: 500, flexWrap: 'wrap' }}>
                 <span>✓ {pricing.leadTime}</span>
                 <span>✓ Anlaşmalı kargo ile adrese teslim</span>
@@ -205,7 +208,7 @@ export default async function ProductPage({ params }: Props) {
                 transition: 'background 0.2s',
               }}
             >
-              <MessageCircle size={20} /> {id.startsWith('end-') ? 'WhatsApp ile Teklif Al' : 'WhatsApp ile Hemen Sipariş Ver'}
+              <MessageCircle size={20} /> {id.startsWith('end-') || !pricing.hasPrice ? 'WhatsApp ile Teklif Al' : 'WhatsApp ile Hemen Sipariş Ver'}
             </a>
             <a className="cta" href="#teklif" style={{ margin: 0, textAlign: 'center', justifyContent: 'center' }}>
               Teknik Özelleştirme / Teklif Al <ArrowUpRight size={20} />

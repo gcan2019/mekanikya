@@ -11,7 +11,7 @@ const specs: [string, string][] = [
   ],
   [
     'İşleme ve delik hassasiyeti',
-    'Dik işleme merkezinde ±0,1 mm CNC koordinat hassasiyetinde işlenir; tüm delik ağızları alt ve üst yüzeyden pahlıdır, çapak ve kenar ezilmesi yapmaz.',
+    'CNC koordinat hassasiyetinde (±0,1 mm) işlenir; tüm delik ağızları alt ve üst yüzeyden pahlıdır, çapak ve kenar ezilmesi yapmaz.',
   ],
   [
     'Tabla kenar taşması',
@@ -27,7 +27,7 @@ const specs: [string, string][] = [
   ],
   [
     'Tam donanımlı fiyat',
-    '68.500 TL + KDV (Tam donanımlı iş istasyonu paketi; nakliye bedeli adet ve il/ilçeye göre netleştirilir)',
+    '₺82.200 (KDV dahil) — ₺68.500 + KDV (Tam donanımlı iş istasyonu paketi; nakliye bedeli adet ve il/ilçeye göre netleştirilir)',
   ],
 ];
 
@@ -61,7 +61,7 @@ export default function WeldingTableSpecs() {
         <p className="overline">TEKNİK ÖZELLİKLER</p>
         <h2 id="specs-heading">Modüler D16 kaynak masası detayları</h2>
         <p>
-          Sertifikalı ST52 (S355JR) üst tabla ve dik işleme merkezinde işlenen Ø16 mm delik düzeniyle hassas fikstürleme ve tekrarlanabilir kaynak işleri için tasarlanmıştır.
+          Sertifikalı ST52 (S355JR) üst tabla ve CNC koordinat hassasiyetinde (±0,1 mm) işlenmiş Ø16 mm delik düzeniyle hassas fikstürleme ve tekrarlanabilir kaynak işleri için tasarlanmıştır.
         </p>
       </div>
 

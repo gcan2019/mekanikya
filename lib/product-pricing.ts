@@ -12,6 +12,7 @@ export type ProductPriceInfo = {
 // Fiyatı kaldırılan / yalnızca özel teklifle sunulan ürünler (fallback 5000 TL uygulanmaz)
 export const NO_PRICE_PRODUCT_IDS = new Set<string>([
   'manuel-ferforje-spiral-bukme-makinesi',
+  'delikli-kaynak-pleyti',
   'end-001',
   'end-002',
   'end-003',
@@ -42,8 +43,7 @@ export const DEFAULT_PRODUCT_PRICES: Record<string, number> = {
   'forklift-catal-uzatma': 7200,
   'parca-yikama-sepeti': 4800,
   'microtrac-mini-bahce-traktoru': 89000,
-  'kaynak-masasi': 68500,
-  'delikli-kaynak-pleyti': 18500,
+  'kaynak-masasi': 82200,
   'calisma-tezgahi': 25240,
   'tekerlekli-calisma-tezgahi': 39760,
   'endustriyel-servis-arabasi': 9950,
@@ -113,7 +113,7 @@ export function getProductPriceInfo(product: { id: string; price?: number; sku?:
     hasPrice: true,
     price: basePrice,
     currency: 'TRY',
-    displayPrice: product.id === 'kaynak-masasi' ? `${formatted} + KDV` : `${formatted}’den başlayan fiyatlarla`,
+    displayPrice: product.id === 'kaynak-masasi' ? '₺82.200 (KDV dahil)' : `${formatted}’den başlayan fiyatlarla`,
     sku,
     availability: 'in_stock',
     availabilitySchema: 'https://schema.org/InStock',

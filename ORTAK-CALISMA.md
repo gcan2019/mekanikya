@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** Antigravity (beklemede) — `kaynak-masasi` 1. kapak/galeri görseli (`1-d16-kaynak-masasi.webp`) yeni tam donanımlı D16 iş istasyonu görseliyle değiştirildi.
-- **Son ek görev:** Eski *5 yüzeyli delikli 3D kaynak masası* görseli yerine 2 cüruf tepsisi, alt raf, yan takım panosu ve seviye ayarlı tekerlekli yeni D16 görseli bağlandı.
+- **Aktif ajan:** Antigravity (beklemede) — `kaynak-masasi` için Google Merchant feed (`3919`, `82200.00 TRY`, `<g:identifier_exists>no</g:identifier_exists>`, 2 `additional_image_link`), `Product` JSON-LD (`82200.00`), KDV dahil fiyat (`₺82.200 (KDV dahil)` / `₺68.500 + KDV`) ve hassasiyet ifadesi (`CNC koordinat hassasiyetinde (±0,1 mm) işlenmiş`) güncellendi.
+- **Son ek görev:** `app/merchant-feed.xml/route.ts`, `app/[product]/page.tsx`, `lib/product-pricing.ts`, `lib/additional-products.ts` ve `components/welding-table-specs.tsx` senkronize edildi.
 - **Aktif görev:** Yok.
-- **Son devir teslim kaydı:** 2026-12-29 — Antigravity, Kaynak Masası (`kaynak-masasi`) 1. görselinin yeni D16 iş istasyonu görseliyle değiştirilmesi.
+- **Son devir teslim kaydı:** 2026-12-29 — Antigravity, Kaynak Masası Google Merchant feed (`3919`), KDV dahil fiyat (`82.200 ₺`) ve JSON-LD senkronizasyonu.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -80,6 +80,24 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
 
 ## Görev teslim kaydı
 
+### 2026-12-29 — Antigravity: Kaynak Masası Google Merchant Feed (`3919`), KDV Dahil Fiyat ve JSON-LD Senkronizasyonu
+
+- **Tarih:** 2026-12-29
+- **Çalışan ajan:** Antigravity
+- **Görev:** `merchant-feed.xml`, `Product` JSON-LD ve `/kaynak-masasi` sayfasını Google Merchant Center gereksinimlerine göre güncellemek (kategori `3919`, KDV dahil `82.200 ₺` / `82200.00 TRY`, `<g:identifier_exists>no</g:identifier_exists>`, 2 `additional_image_link`, ve `"CNC koordinat hassasiyetinde (±0,1 mm) işlenmiş"` düzeltmesi).
+- **Tamamlananlar:**
+  - `app/merchant-feed.xml/route.ts`: `kaynak-masasi` için `<g:google_product_category>3919</g:google_product_category>`, `<g:identifier_exists>no</g:identifier_exists>` ve 2.–3. galeri görselleri için `<g:additional_image_link>` eklendi.
+  - `lib/product-pricing.ts`: `kaynak-masasi` fiyatı `68500` → `82200` (`₺82.200 (KDV dahil)`) olarak güncellendi.
+  - `app/[product]/page.tsx`: `Product` JSON-LD `offers.price` değeri `"82200.00"` (`TRY`) olarak ayarlandı; sayfa fiyat kartında ana fiyat `₺82.200 (KDV dahil)` ve altında `₺68.500 + KDV` bilgi notu gösterildi.
+  - `lib/additional-products.ts` ve `components/welding-table-specs.tsx`: `"Dik işleme merkezinde ±0,1 mm..."` ifadesi `"CNC koordinat hassasiyetinde (±0,1 mm) işlenmiş"` / `"işlenir"` olarak düzeltildi; tablo ve ürün notu KDV dahil/hariç tutarlı hale getirildi.
+- **Değiştirilen dosyalar:** `app/merchant-feed.xml/route.ts`, `app/[product]/page.tsx`, `lib/product-pricing.ts`, `lib/additional-products.ts`, `components/welding-table-specs.tsx`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:** `tsc --noEmit` (`0` hata), `128/128` birim testi, `vinext build` (`exit code 0`) ve `check-origin-main.mjs` (`OK`).
+- **Açık kalan işler:** Google Merchant Center onayı için sitede sade çevrimiçi Sepet + Ödeme (Havale/EFT veya PayTR/iyzico) + net kargo bedeli akışının kurulması.
+- **Yayınlama durumu:** GitHub `main` push ile otomatik Cloudflare Workers yayını tetiklendi.
+- **Commit / push durumu:** Yapıldı (`origin/main`'e gönderildi)
+- **Diğer ajana notlar:** Yereldeki izlenmeyen `cad_welding_fixture_table/` klasörüne dokunulmamış ve commit kapsamı dışında tutulmuştur.
+
 ### 2026-12-29 — Antigravity: Kaynak Masası (`kaynak-masasi`) 1. Görselinin Yeni D16 İş İstasyonu Görseliyle Değiştirilmesi
 
 - **Tarih:** 2026-12-29
@@ -92,8 +110,8 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
 - **Oluşturulan yeni dosyalar:** `public/images/kaynak-masasi/1-d16-kaynak-masasi.webp`
 - **Doğrulama / build sonucu:** `tsc --noEmit` (`0` hata), `vinext build` (`exit code 0`) ve `check-origin-main.mjs` (`OK`).
 - **Açık kalan işler:** Yok.
-- **Yayınlama durumu:** GitHub `main` push ile otomatik Cloudflare Workers yayını tetiklendi.
-- **Commit / push durumu:** Yapıldı (`origin/main`'e gönderildi)
+- **Yayınlama durumu:** Yayınlandı — `07f5a5b` sonrası `https://mekanikya.com.tr/kaynak-masasi`, `https://mekanikya.com.tr/urunler` ve `1-d16-kaynak-masasi.webp` canlıda (`HTTP 200 image/webp`, `1. D16 Kaynak Masası`, eski 5 yüzeyli 3D açıklaması kaldırılmış) doğrulandı.
+- **Commit / push durumu:** Yapıldı — `07f5a5b` (`origin/main`; teslim sonrası yalnızca bu canlı doğrulama notu yerelde güncellendi)
 - **Diğer ajana notlar:** Yereldeki izlenmeyen `cad_welding_fixture_table/` klasörüne dokunulmamış ve commit kapsamı dışında tutulmuştur.
 
 ### 2026-12-29 — Antigravity: Kaynak Masası (`kaynak-masasi`) Teknik Özellikler Tablosu, Dahil Donanımlar ve Fiyat Güncellemesi

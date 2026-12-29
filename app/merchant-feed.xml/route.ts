@@ -1,7 +1,7 @@
 import { getCatalogItems, getBusinessContent } from '@/lib/site-content';
 import { getProductPriceInfo } from '@/lib/product-pricing';
 import { isMetalFormingProduct, metalFormingExtras, metalFormingImage } from '@/lib/metal-forming-products';
-import { verifiedProductImages, hasVerifiedProductImage } from '@/lib/verified-product-images';
+import { verifiedProductImages, verifiedProductGalleries, hasVerifiedProductImage } from '@/lib/verified-product-images';
 import { computeMisumiTryPrice, getWeeklyMisumiFxRates, MISUMI_PRICE_SCHEDULES } from '@/lib/misumi-fx-pricing';
 import {
   e013PageInfo,
@@ -64,12 +64,18 @@ export async function GET() {
         ? imagePath
         : `${baseUrl}${imagePath.startsWith('/') ? '' : '/'}${imagePath}`;
       const imageUrl = fullSrc.includes('?') ? `${fullSrc}&v=mekanikya-3` : `${fullSrc}?v=mekanikya-3`;
-      const googleCategory = isMetalFormingProduct(product.id)
-        ? 'Business &amp; Industrial &gt; Industrial Machinery'
-        : 'Business &amp; Industrial &gt; Material Handling';
-      const extraGallery = isMetalFormingProduct(product.id)
-        ? (metalFormingExtras[product.id]?.gallery ?? []).slice(1)
-        : [];
+      const googleCategory =
+        product.id === 'kaynak-masasi'
+          ? '3919'
+          : isMetalFormingProduct(product.id)
+          ? 'Business &amp; Industrial &gt; Industrial Machinery'
+          : 'Business &amp; Industrial &gt; Material Handling';
+      const extraGallery =
+        product.id === 'kaynak-masasi'
+          ? (verifiedProductGalleries['kaynak-masasi'] ?? []).slice(1)
+          : isMetalFormingProduct(product.id)
+          ? (metalFormingExtras[product.id]?.gallery ?? []).slice(1)
+          : [];
       const additionalImagesXml = extraGallery
         .map((g) => {
           const gFull = g.src.startsWith('http') ? g.src : `${baseUrl}${g.src.startsWith('/') ? '' : '/'}${g.src}`;
@@ -77,6 +83,8 @@ export async function GET() {
           return `\n      <g:additional_image_link>${escapeXml(gUrl)}</g:additional_image_link>`;
         })
         .join('');
+      const identifierExistsXml =
+        product.id === 'kaynak-masasi' ? '\n      <g:identifier_exists>no</g:identifier_exists>' : '';
 
       return `    <item>
       <g:id>${escapeXml(pricing.sku)}</g:id>
@@ -88,7 +96,7 @@ export async function GET() {
       <g:availability>${pricing.availability}</g:availability>
       <g:price>${pricing.price.toFixed(2)} TRY</g:price>
       <g:brand>Mekanikya</g:brand>
-      <g:mpn>${escapeXml(pricing.sku)}</g:mpn>
+      <g:mpn>${escapeXml(pricing.sku)}</g:mpn>${identifierExistsXml}
       <g:google_product_category>${googleCategory}</g:google_product_category>
     </item>`;
     })

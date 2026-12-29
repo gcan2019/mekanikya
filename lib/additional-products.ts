@@ -937,10 +937,10 @@ export const additionalProducts:InquiryProduct[] = [
   "id": "kaynak-masasi",
   "title": "Modüler D16 kaynak ve fikstür masası (1700×1100×860 mm)",
   "category": "Atölye Tezgahları ve Kaynak Masaları",
-  "description": "12 mm kalınlığında ST52 (S355JR) sertifikalı çelik üst tablaya sahip, ~2.000 kg statik taşıma kapasiteli tam donanımlı modüler D16 kaynak ve fikstür iş istasyonu. Dik işleme merkezinde ±0,1 mm hassasiyetle işlenmiş Ø16 mm delikler ve cıvatalı terazi ayarlı 3×3 (9 bölmeli) ağır hizmet şasiyle teslim edilir.",
+  "description": "12 mm kalınlığında ST52 (S355JR) sertifikalı çelik üst tablaya sahip, ~2.000 kg statik taşıma kapasiteli tam donanımlı modüler D16 kaynak ve fikstür iş istasyonu. CNC koordinat hassasiyetinde (±0,1 mm) işlenmiş Ø16 mm delikler ve cıvatalı terazi ayarlı 3×3 (9 bölmeli) ağır hizmet şasiyle teslim edilir.",
   "details": [
     "12 mm S355JR (ST52) sertifikalı çelik üst tabla · 1700 × 1100 × 860 mm · ~2.000 kg statik kapasite",
-    "Dik işleme merkezinde ±0,1 mm hassasiyetle işlenmiş Ø16 mm (D16) delikler · 100×100 mm ızgara (50×50 mm opsiyonlu)",
+    "CNC koordinat hassasiyetinde (±0,1 mm) işlenmiş Ø16 mm (D16) delikler · 100×100 mm ızgara (50×50 mm opsiyonlu)",
     "4 kenardan 60 mm dışa taşmalı tabla (F-işkence uyumlu) · Alt/üst pahlı, çapaksız delik ağızları",
     "2 cüruf tepsisi, tam boy alt raf, yan takım asma panosu ve 4 seviye ayarlı tekerlek dahil"
   ],
@@ -989,7 +989,7 @@ export const additionalProducts:InquiryProduct[] = [
       "hint": "Kilitli pim, işkence, 90° gönye vb. (opsiyonel)"
     }
   ],
-  "note": "Tam donanımlı iş istasyonu fiyatı 68.500 TL + KDV’dir. Farklı tabla ölçüsü, 50 × 50 mm delik düzeni veya D28 sistemi için özel teklif hazırlayabiliriz.",
+  "note": "Tam donanımlı iş istasyonu fiyatı ₺82.200 (KDV dahil) · ₺68.500 + KDV’dir. Farklı tabla ölçüsü, 50 × 50 mm delik düzeni veya D28 sistemi için özel teklif hazırlayabiliriz.",
   "source": "",
   "href": "/kaynak-masasi",
   "status": "active"

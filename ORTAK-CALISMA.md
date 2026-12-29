@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** Antigravity (beklemede) — `/delikli-kaynak-pleyti` sayfasından `2-atolyede-d28-2d-duz-pleyt.jpg` görseli ve fiyat bilgisi (`18.500 TL`) kaldırıldı.
-- **Son ek görev:** İstenmeyen 2/5 görseli (`public/`, galeri ve düzen kartı eşleştirmeleri) temizlendi; `delikli-kaynak-pleyti` `NO_PRICE_PRODUCT_IDS` kapsamına alındı ve benzer ürünler şeridi `Özel teklif` olarak güncellendi. `app/[product]/page.tsx` ve `lib/product-pricing.ts` değişiklikleri paralel oturumun `2ee488d` commit'ine dahil olmuş durumda.
+- **Aktif ajan:** Antigravity (beklemede) — Eski `https://mekanikya.com.tr/calisma-tezgahi` sayfası pasifleştirilerek kaldırıldı (HTTP `404`).
+- **Son ek görev:** `lib/additional-products.ts` içinde `calisma-tezgahi` kaydı `inactive` yapıldı ve `lib/presentation.ts` içindeki `priorityOrder` listesinden çıkarıldı. Güncel E013 sayfası (`/urunler/calisma-tezgahi`) korundu.
 - **Aktif görev:** Yok.
-- **Son devir teslim kaydı:** 2026-12-29 — Antigravity, Delikli Kaynak Pleyti (`delikli-kaynak-pleyti`) görsel ve fiyat kaldırma.
+- **Son devir teslim kaydı:** 2026-12-29 — Antigravity, eski `/calisma-tezgahi` sayfasının kaldırılması.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -79,6 +79,22 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
 `output/` ve `tsconfig.tsbuildinfo` mevcut yerel dosyalardır; site kaynak teslimine dahil edilmedi. `node_modules`, ortam dosyaları ve derleme çıktıları yedeğe dahil edilmez.
 
 ## Görev teslim kaydı
+
+### 2026-12-29 — Antigravity: Eski `/calisma-tezgahi` Sayfasının Kaldırılması
+
+- **Tarih:** 2026-12-29
+- **Çalışan ajan:** Antigravity
+- **Görev:** `https://mekanikya.com.tr/calisma-tezgahi` (*Ağır hizmet takım ve çalışma tezgahları (Mengeneli)*) sayfasını siteden kaldırmak; güncel E013 sayfası `/urunler/calisma-tezgahi` bağlantısını korumak.
+- **Tamamlananlar:**
+  - `lib/additional-products.ts`: `calisma-tezgahi` kaydının durumu `"status": "inactive"` olarak güncellendi.
+  - `lib/presentation.ts`: `'calisma-tezgahi'` `priorityOrder` listesinden çıkarıldı (bu sayede eski D1 `site_content` kaydı olsa dahi `getProductContent` / `getCatalogItems` / `sitemap.xml` tarafından tekrar aktif edilmez).
+- **Değiştirilen dosyalar:** `lib/additional-products.ts`, `lib/presentation.ts`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:** `tsc.cmd --noEmit` (`0` hata), `128/128` birim testi geçti, `vinext.cmd build` (`exit code 0`). Standalone sunucu (`127.0.0.1:4125`, test sonrası kapatıldı): `/calisma-tezgahi` HTTP `404`, `/urunler/calisma-tezgahi` HTTP `200`, ana sayfa / `/urunler` / `/sitemap.xml` / `/merchant-feed.xml` içinde eski `/calisma-tezgahi` yok ve feed'de güncel `/urunler/calisma-tezgahi` korunuyor.
+- **Açık kalan işler:** Yok (Cloudflare otomatik yayını sonrası canlı doğrulama yapılacak).
+- **Yayınlama durumu:** GitHub `main` push ile otomatik Cloudflare Workers yayını tetiklendi.
+- **Commit / push durumu:** Yapıldı (`origin/main`'e gönderildi)
+- **Diğer ajana notlar:** Önceki `/delikli-kaynak-pleyti` görevi `6c55c5d` ile GitHub `main` dalına gönderildi ve Cloudflare Workers (`Workers Builds: ofirma-site`) yayını canlıda doğrulandı.
 
 ### 2026-12-29 — Antigravity: Delikli Kaynak Pleyti (`delikli-kaynak-pleyti`) 2/5 Görselinin ve Fiyat Bilgilerinin Kaldırılması
 

@@ -69,10 +69,9 @@ export const priorityOrder: string[] = [
   'manuel-profil-ve-boru-kivirma-makinesi',
   'manuel-ferforje-spiral-bukme-makinesi',
 
-  // 2. Atölye Tezgâhları ve Kaynak Ekipmanları (4)
+  // 2. Atölye Tezgâhları ve Kaynak Ekipmanları (3)
   'kaynak-masasi',
   'delikli-kaynak-pleyti',
-  'calisma-tezgahi',
   'rulolu-destek-sehpasi',
 
   // Endüstriyel çalışma tezgâhları (9)

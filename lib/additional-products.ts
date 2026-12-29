@@ -1112,7 +1112,7 @@ export const additionalProducts:InquiryProduct[] = [
   "note": "Elektrostatik toz boyalı, çizilmeye ve kimyasallara dayanıklı gövde ile ömürlük mukavemet sağlanır.",
   "source": "",
   "href": "/calisma-tezgahi",
-  "status": "active"
+  "status": "inactive"
 },
 {
   "id": "hidrolik-atolye-presi",

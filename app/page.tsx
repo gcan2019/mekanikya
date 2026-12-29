@@ -104,14 +104,14 @@ export default async function Home() {
             </article>
             <article className="home-business-card home-business-industrial">
               <div className="home-business-visual">
-                <img src="/images/calisma-sebze-dograma/bicak-seti.jpg" alt="Atölyede gerçekleştirilen sebze doğrama makinesi bıçak yenileme çalışması" width={600} height={240} />
-                <span className="home-business-image-note">Gerçek atölye çalışması</span>
+                <img src="/images/tel-orgu/saha-fotografi.jpeg" alt="Merzifon ve çevresi için panel çit ve yeşil çim çit saha uygulaması hazırlığı" width={1600} height={900} style={{ objectPosition: 'center 20%' }} />
+                <span className="home-business-image-note">Gerçek saha fotoğrafı</span>
               </div>
               <div className="home-business-body">
                 <p className="home-business-region"><MapPin size={16} aria-hidden="true" /> MERZİFON / AMASYA VE ÇEVRESİ</p>
-                <h2>Mekanikya Endüstriyel</h2>
-                <p>Çelik konstrüksiyon, metal doğrama, çit ve sundurma sistemleri, özel imalat, bakım-onarım ve parça üretimi.</p>
-                <a className="cta home-business-link" href="/hizmetler">Hizmetlerimizi inceleyin <ArrowRight size={19} /></a>
+                <h2>Merzifon Tadilat, Demir Doğrama ve Çit Hizmetleri</h2>
+                <p>Tel örgü ve panel çit, demir kapı ve korkuluk, çelik merdiven/platform, hayvancılık ekipmanları, metal doğrama ve ev/iş yeri tadilat işlerinde Merzifon ve çevresinde yerinde keşif ve montaj.</p>
+                <a className="cta home-business-link" href="/hizmetler">Merzifon Hizmetlerimizi İncele <ArrowRight size={19} /></a>
               </div>
             </article>
           </div>

@@ -204,7 +204,7 @@ export default function ManagementEditor({ initialContent, userName }: Props) {
     <main id="main" className="management-app">
       <header className="management-toolbar">
         <div>
-          <span className="management-mark">M</span>
+          <img className="management-mark-logo" src="/brand/mekanikya-rozet-koyu.svg" alt="Mekanikya" width={47} height={36} />
           <div>
             <strong>Mekanikya Yönetim Paneli</strong>
             <small>Giriş Yapan: {userName} {dirty && <span style={{ color: '#ffb396', fontWeight: 700 }}>• Kaydedilmemiş Değişiklikler Var</span>}</small>

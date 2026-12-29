@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** Antigravity (çalışıyor) — Ana sayfa `/hizmetler` kartının Merzifon aramaları için düzenlenmesi (2. Adım).
-- **Son ek görev:** `app/page.tsx` içindeki sağdaki kart yalnızca aktif 6 hizmete göre güncellendi (`sundurma` ve `bakım-onarım` kaldırıldı), görsel `/images/tel-orgu/saha-fotografi.jpeg` (`Gerçek saha fotoğrafı`) yapıldı.
-- **Aktif görev:** Ana sayfa kartı build, yayın ve canlı doğrulaması.
-- **Son devir teslim kaydı:** 2026-12-29 — Antigravity, ana sayfa `/hizmetler` kartı Merzifon düzenlemesi (2. Adım).
+- **Aktif ajan:** Antigravity (çalışıyor -> yayınlama) — Altın oranlı Mekanikya logolarının siteye entegrasyonu.
+- **Son ek görev:** Altın oranlı **Altın M Rozet** ve özel vektör **MEKANİKYA** yatay kilit logoları (`favicon.svg`, `apple-touch-icon.png`, `public/brand/*`, `layout.tsx`, `site-header.tsx`, `site-footer.tsx`, `not-found.tsx`, `management-editor.tsx`, `globals.css`) yerel olarak doğrulandı ve `origin/main` üzerine yayınlanmak üzere hazırlanıyor.
+- **Aktif görev:** Logo entegrasyonu commit/push ve canlı doğrulaması.
+- **Son devir teslim kaydı:** 2026-12-29 — Antigravity, altın oranlı Mekanikya logolarının siteye entegrasyonu.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -80,6 +80,27 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
 
 ## Görev teslim kaydı
 
+### 2026-12-29 — Antigravity: Altın Oranlı Mekanikya Logolarının Siteye Entegrasyonu
+
+- **Tarih:** 2026-12-29
+- **Çalışan ajan:** Antigravity
+- **Görev:** Altın oranlı **Altın M Rozet** ve özel vektör **MEKANİKYA** yatay kilit logolarını web sitesinin ilgili tüm alanlarına (favicon, apple-touch-icon, OpenGraph / Organization JSON-LD, üst menü, mobil menü, koyu altbilgi, 404 sayfası ve yönetim paneli araç çubuğu) yerleştirmek.
+- **Tamamlananlar:**
+  - Sıkı kadrajlı ve şeffaf zeminli web SVG dosyaları ile PNG ikon/OG görselleri `public/` altına eklendi (`public/favicon.svg`, `public/apple-touch-icon.png`, `public/brand/mekanikya-yatay.svg`, `public/brand/mekanikya-yatay-koyu.svg`, `public/brand/mekanikya-rozet.svg`, `public/brand/mekanikya-rozet-koyu.svg`, `public/brand/mekanikya-icon-512.png`, `public/brand/mekanikya-og.png`).
+  - `app/layout.tsx`: `metadataBase`, `icons`, `openGraph` görseli, açık `<link rel="icon">` / `<link rel="apple-touch-icon">` etiketleri ve `Organization` JSON-LD `logo` alanı eklendi.
+  - `components/site-header.tsx`: Masaüstü üst menü markası ve mobil menü çekmece başlığı `mekanikya-yatay.svg` ile değiştirildi.
+  - `components/site-footer.tsx`: Koyu `#102738` altbilgi markası şeffaf zeminli `mekanikya-yatay-koyu.svg` ile değiştirildi.
+  - `app/not-found.tsx`: 404 sayfasına `mekanikya-yatay.svg` eklendi.
+  - `app/yonetim/management-editor.tsx`: Yönetim araç çubuğundaki `M` kutusu şeffaf `mekanikya-rozet-koyu.svg` rozetiyle değiştirildi.
+  - `app/globals.css`: Yeni logo sınıfları ve mobil boyut kırılımları eklendi.
+- **Değiştirilen dosyalar:** `app/layout.tsx`, `components/site-header.tsx`, `components/site-footer.tsx`, `app/not-found.tsx`, `app/yonetim/management-editor.tsx`, `app/globals.css`, `public/favicon.svg`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `public/apple-touch-icon.png`, `public/brand/mekanikya-yatay.svg`, `public/brand/mekanikya-yatay-koyu.svg`, `public/brand/mekanikya-rozet.svg`, `public/brand/mekanikya-rozet-koyu.svg`, `public/brand/mekanikya-icon-512.png`, `public/brand/mekanikya-og.png`
+- **Doğrulama / build sonucu:** `tsc.cmd --noEmit` (`0` hata), `128/128` birim testi geçti, `vinext.cmd build` (`exit code 0`). Standalone sunucu (`127.0.0.1:4135`, test sonrası kapatıldı): tüm yeni SVG/PNG dosyaları ve `/` ile `/iletisim` HTTP `200`, `/olmayan-sayfa-404` HTTP `404` (yeni logo mevcut), JSON-LD `Organization` ve OG/favicon/apple-touch-icon etiketleri HTML'de doğrulandı. Masaüstü header, 390px mobil header, koyu footer ve 404 ekran görüntüleri görsel olarak kontrol edildi.
+- **Açık kalan işler:** Kullanıcı onayından sonra commit, push ve canlı doğrulama.
+- **Yayınlama durumu:** GitHub `main` push ile otomatik Cloudflare Workers yayını tetiklenecek.
+- **Commit / push durumu:** Hazırlanıyor
+- **Diğer ajana notlar:** Eski `ofirma` (`o`) favicon'u altın oranlı M rozet ile değiştirildi. `apple-touch-icon.png` iOS maskesinde siyah köşe oluşmaması için tam kare (`rx=0`, `#23313a`) olarak üretildi; `favicon.svg` ve `mekanikya-icon-512.png` yuvarlak kare şeffaf köşelidir.
+
 ### 2026-12-29 — Antigravity: Ana Sayfa `/hizmetler` Kartı Merzifon Düzenlemesi (2. Adım)
 
 - **Tarih:** 2026-12-29
@@ -92,10 +113,10 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
   - Buton → `Merzifon Hizmetlerimizi İncele` → `/hizmetler`
 - **Değiştirilen dosyalar:** `app/page.tsx`, `ORTAK-CALISMA.md`
 - **Oluşturulan yeni dosyalar:** Yok
-- **Doğrulama / build sonucu:** Hazırlanıyor (build ve canlı doğrulama sonrası güncellenecek).
-- **Açık kalan işler:** Canlı doğrulama.
-- **Yayınlama durumu:** Yayınlama bekleniyor
-- **Commit / push durumu:** Hazırlanıyor
+- **Doğrulama / build sonucu:** `tsc.cmd --noEmit` (`0` hata), `128/128` birim testi geçti, `vinext.cmd build` (`exit code 0`). Standalone sunucu (`127.0.0.1:4129`, test sonrası kapatıldı): `/` HTTP `200`, yeni başlık/açıklama/buton/görsel/rozet doğrulandı; sağ kartta `sundurma`, `bakım-onarım` ve `bicak-seti` yok; bölüm 4'teki vaka çalışması korundu.
+- **Açık kalan işler:** Yok.
+- **Yayınlama durumu:** Yayınlandı — `1f04320` (`Workers Builds: ofirma-site` `success`) sonrası `https://mekanikya.com.tr/` ve `/images/tel-orgu/saha-fotografi.jpeg` canlıda HTTP `200` olarak doğrulandı.
+- **Commit / push durumu:** Yapıldı — `1f04320` (`origin/main`; teslim sonrası yalnızca bu canlı doğrulama notu yerelde güncellendi)
 - **Diğer ajana notlar:** `calisma-sebze-dograma/bicak-seti.jpg` seçimi bölüm 4'teki gerçek uygulama örneği kartında korundu. `/images/demir-kapi/saha-fotografi.webp` dikey kadraj ve üçüncü taraf telefon numarası içeren tabela nedeniyle yerine yatay `1600×900` `/images/tel-orgu/saha-fotografi.jpeg` tercih edildi.
 
 ### 2026-12-29 — Antigravity: `/hizmetler` Merzifon Araması Düzenlemesi (1. Adım)

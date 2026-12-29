@@ -42,9 +42,9 @@ export interface IndustrialServiceItem {
 
 export const industrialServicesOverview = {
   title: 'Merzifon Demir Doğrama, Metal İmalat ve Tadilat Hizmetleri',
-  metaTitle: 'Merzifon Demir Doğrama, Çit, Kapı, Korkuluk ve Tadilat | Mekanikya',
+  metaTitle: 'Merzifon Demir Doğrama, Sundurma, Çit, Tamirat ve Tadilat | Mekanikya',
   metaDescription:
-    'Merzifon, Amasya ve çevresinde demir doğrama, çelik konstrüksiyon, tel örgü ve panel çit, demir kapı ve korkuluk, ahır ve padok ekipmanları, çelik merdiven ve platform ile ev ve iş yeri tadilatı.',
+    'Merzifon, Amasya ve çevresinde demir doğrama, çelik konstrüksiyon, sundurma ve çelik çatı, tel örgü ve panel çit, demir kapı ve korkuluk, bakım-onarım ve yerinde tamirat, ahır ve padok ekipmanları, çelik merdiven ve platform ile ev ve iş yeri tadilatı.',
   introParagraphs: [
     'Mekanikya olarak standart makine ve ekipman satışımızın yanında; konutlar, işletmeler ve hayvancılık tesisleri için ölçüye özel metal çözümleri, ev ve iş yerleri için tadilat organizasyonu sunuyoruz.',
     'Yerinde keşiften teknik çizime, kaynaklı imalattan montaja kadar işin kapsamını birlikte belirliyor, Merzifon merkezli olarak Amasya ve çevresinde tek muhatap üzerinden çalışıyoruz.',
@@ -61,6 +61,8 @@ export const industrialServicesOverview = {
 export const activeIndustrialServiceSlugs: readonly IndustrialServiceSlug[] = [
   'tel-orgu-ve-panel-cit-sistemleri',
   'demir-kapi-ve-korkuluk-sistemleri',
+  'sundurma-ve-celik-cati-garaj-sistemleri',
+  'bakim-onarim',
   'hayvancilik-ekipmanlari',
   'celik-merdiven-ve-platformlar',
   'metal-dograma',
@@ -246,12 +248,12 @@ export const industrialServices: IndustrialServiceItem[] = [
   {
     slug: 'bakim-onarim',
     href: '/hizmetler/bakim-onarim',
-    title: 'Bakım Onarım',
+    title: 'Bakım, Onarım ve Yerinde Tamirat',
     metaTitle: 'Merzifon Makine Bakım ve Onarım | Mekanikya',
     metaDescription:
       'Merzifon ve çevresinde endüstriyel makine bakım, mekanik arıza onarımı ve kaynaklı parça yenileme ihtiyaçlarınız için iletişime geçin.',
     cardSummary:
-      'Makine ve üretim hatlarındaki mekanik arızaların giderilmesi, parça değişimi ve planlı bakım çalışmaları.',
+      'Yerinde kaynak tamiri, çatı oluk tamiri, mekanik bakım, rulman değişimi ve arıza onarımı.',
     image: '/images/ozel-mil-ve-saftlar.png',
     imageAlt: 'Mekanikya makine bakım, mil ve mekanik parça onarım çözümleri',
     galleryImages: [

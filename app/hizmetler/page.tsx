@@ -5,7 +5,7 @@ import { getActiveIndustrialServices, industrialServicesOverview } from '@/lib/i
 
 export const metadata: Metadata = {
   alternates: { canonical: business.siteUrl + '/hizmetler' },
-  title: industrialServicesOverview.metaTitle,
+  title: { absolute: industrialServicesOverview.metaTitle },
   description: industrialServicesOverview.metaDescription,
 };
 
@@ -56,9 +56,23 @@ export default function ServicesPage() {
       />
 
       <style>{`
+        .services-hero-actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 12px;
+          margin-top: 22px;
+        }
+        @media (max-width: 560px) {
+          .services-hero-actions {
+            flex-direction: column;
+          }
+          .services-hero-actions a {
+            width: 100%;
+          }
+        }
         .services-photo-grid {
           display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
+          grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: 38px 28px;
         }
         @media (max-width: 1024px) {
@@ -80,6 +94,7 @@ export default function ServicesPage() {
           text-align: center;
           text-decoration: none;
           color: inherit;
+          height: 100%;
           cursor: pointer;
           transition: transform 0.2s ease;
         }
@@ -105,11 +120,19 @@ export default function ServicesPage() {
           transition: transform 0.3s ease;
         }
         .service-photo-title {
-          margin: 0 0 10px;
+          margin: 0 0 8px;
           font-size: 18px;
           font-weight: 700;
           line-height: 1.3;
           color: #214e73;
+        }
+        .service-photo-summary {
+          margin: 0 0 12px;
+          font-size: 14px;
+          line-height: 1.55;
+          color: #475569;
+          max-width: 360px;
+          flex-grow: 1;
         }
         .service-photo-link {
           display: inline-block;
@@ -135,6 +158,16 @@ export default function ServicesPage() {
               </p>
             ))}
           </div>
+          <div className="services-hero-actions">
+            <a className="cta-whatsapp" href={waHref} target="_blank" rel="noopener noreferrer">
+              <MessageCircle size={18} />
+              WhatsApp&apos;tan Fotoğraf Gönder
+            </a>
+            <a className="cta-secondary" href={'tel:' + business.phone}>
+              <Phone size={18} />
+              {business.phoneDisplay} Ara
+            </a>
+          </div>
         </div>
       </section>
 
@@ -157,7 +190,7 @@ export default function ServicesPage() {
                   />}
                 </div>
                 <h2 className="service-photo-title">{service.title}</h2>
-                {service.slug === 'ev-ve-is-yeri-tadilati' && <p style={{ fontSize: 14, margin: '0 0 10px' }}>{service.cardSummary}</p>}
+                <p className="service-photo-summary">{service.cardSummary}</p>
                 <span className="service-photo-link">{industrialServicesOverview.cardLinkLabel}</span>
               </a>
             ))}

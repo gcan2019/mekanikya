@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** Antigravity (beklemede) — Eski `https://mekanikya.com.tr/calisma-tezgahi` sayfası pasifleştirilerek kaldırıldı (HTTP `404`).
-- **Son ek görev:** `lib/additional-products.ts` içinde `calisma-tezgahi` kaydı `inactive` yapıldı ve `lib/presentation.ts` içindeki `priorityOrder` listesinden çıkarıldı. Güncel E013 sayfası (`/urunler/calisma-tezgahi`) korundu.
-- **Aktif görev:** Yok.
-- **Son devir teslim kaydı:** 2026-12-29 — Antigravity, eski `/calisma-tezgahi` sayfasının kaldırılması.
+- **Aktif ajan:** Antigravity (çalışıyor -> doğrulama/yayınlama tamamlanmak üzere) — `/hizmetler` sayfasının Merzifon aramaları için 1. Adım düzenlemesi.
+- **Son ek görev:** `lib/industrial-services-data.ts` (`industrialServicesOverview`) ve `app/hizmetler/page.tsx` üzerinde yalnızca `activeIndustrialServiceSlugs` içindeki 6 aktif hizmet için `<title>`, `<h1>`, boşluksuz 3×2 kart dizilimi, tüm kartlarda `cardSummary` ve üst CTA butonları (`WhatsApp'tan Fotoğraf Gönder` + `0530 206 87 14 Ara`) güncellendi. Kapsam dışı hizmetler (çelik ev, prefabrik ev, konteyner ev, ağır paslanmaz mutfak/kasap tezgâhı ve kompleks tarım/yem karma/gübre helezonları) `/hizmetler`, SEO metinleri ve plan dışında tutuldu (`lib/additional-products.ts` içindeki toprak burgusu ve fabrika içi paslanmaz sepet/tezgâha dokunulmadı).
+- **Aktif görev:** `/hizmetler` 1. Adım yayını ve canlı doğrulaması.
+- **Son devir teslim kaydı:** 2026-12-29 — Antigravity, `/hizmetler` Merzifon SEO düzenlemesi (1. Adım).
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -79,6 +79,24 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
 `output/` ve `tsconfig.tsbuildinfo` mevcut yerel dosyalardır; site kaynak teslimine dahil edilmedi. `node_modules`, ortam dosyaları ve derleme çıktıları yedeğe dahil edilmez.
 
 ## Görev teslim kaydı
+
+### 2026-12-29 — Antigravity: `/hizmetler` Merzifon Araması Düzenlemesi (1. Adım)
+
+- **Tarih:** 2026-12-29
+- **Çalışan ajan:** Antigravity
+- **Görev:** `/hizmetler` sayfasını Merzifon aramaları için düzenlemek (yalnızca `activeIndustrialServiceSlugs` içindeki 6 aktif hizmet; kapalı sayfalar açılmadan).
+- **Kapsam dışı notu (plan):** Çelik ev, prefabrik ev, konteyner ev, ağır paslanmaz mutfak/kasap tezgâhı ve kompleks tarım/yem karma/gübre helezonları `/hizmetler`, SEO metinleri ve bu plandan uzak tutulur. `lib/additional-products.ts` içindeki toprak burgusu ve fabrika içi paslanmaz sepet/tezgâh kayıtlarına dokunulmadı.
+- **Tamamlananlar:**
+  - `lib/industrial-services-data.ts`: `industrialServicesOverview.metaTitle` (`Merzifon Demir Doğrama, Çit, Kapı, Korkuluk ve Tadilat | Mekanikya`), `title` (`Merzifon Demir Doğrama, Metal İmalat ve Tadilat Hizmetleri`), `metaDescription` ve `whatsappMessage` güncellendi; `activeIndustrialServiceSlugs` (6 hizmet) aynen korundu.
+  - `app/hizmetler/page.tsx`: `metadata.title` için `{ absolute: ... }` kullanıldı; `.services-photo-grid` masaüstünde `repeat(3, minmax(0, 1fr))` (boşluksuz 3 sütun × 2 satır) yapıldı; 6 kartın tamamında `.service-photo-summary` ile `cardSummary` gösterildi ve `İNCELE` bağlantıları alta hizalandı; üst banner'a `WhatsApp'tan Fotoğraf Gönder` (`.cta-whatsapp`) ve `0530 206 87 14 Ara` (`.cta-secondary`) butonları eklendi.
+  - Kapsam dışı terim taraması: `/hizmetler`, `lib/industrial-services-data.ts` ve `ORTAK-CALISMA.md` içinde temizlenecek kapsam dışı terim bulunmadı.
+- **Değiştirilen dosyalar:** `lib/industrial-services-data.ts`, `app/hizmetler/page.tsx`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:** `tsc.cmd --noEmit` (`0` hata), `128/128` birim testi geçti, `vinext.cmd build` (`exit code 0`). Standalone sunucu (`127.0.0.1:4128`, test sonrası kapatıldı): HTTP `200`, yeni `<title>` ve `<h1>`, `6` kart, `6` `cardSummary`, `3` sütunluk grid, `WhatsApp'tan Fotoğraf Gönder` + `0530 206 87 14 Ara` butonları doğrulandı (`0` kapsam dışı terim).
+- **Açık kalan işler:** Canlı doğrulama ve sonraki adımlar (2. Adım planı).
+- **Yayınlama durumu:** Yayınlama bekleniyor (GitHub `main` push sonrası Cloudflare otomatik yayını doğrulanacak).
+- **Commit / push durumu:** Hazırlanıyor
+- **Diğer ajana notlar:** İzlenmeyen `cad_welding_fixture_table/` klasörüne ve `lib/additional-products.ts` içindeki toprak burgusu / fabrika içi paslanmaz sepet ve tezgâh kayıtlarına dokunulmamıştır.
 
 ### 2026-12-29 — Antigravity: Eski `/calisma-tezgahi` Sayfasının Kaldırılması
 

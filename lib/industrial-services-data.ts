@@ -41,10 +41,10 @@ export interface IndustrialServiceItem {
 }
 
 export const industrialServicesOverview = {
-  title: 'Hizmetlerimiz',
-  metaTitle: 'Hizmetlerimiz | Metal İmalat ve Tadilat | Mekanikya',
+  title: 'Merzifon Demir Doğrama, Metal İmalat ve Tadilat Hizmetleri',
+  metaTitle: 'Merzifon Demir Doğrama, Çit, Kapı, Korkuluk ve Tadilat | Mekanikya',
   metaDescription:
-    'Merzifon, Amasya ve çevresinde tel örgü ve panel çit, demir kapı ve korkuluk, ahır, çiftlik ve hayvan barınak sistemleri, çelik merdiven ve platform çözümleri ile ev ve iş yeri tadilat organizasyonu.',
+    'Merzifon, Amasya ve çevresinde demir doğrama, çelik konstrüksiyon, tel örgü ve panel çit, demir kapı ve korkuluk, ahır ve padok ekipmanları, çelik merdiven ve platform ile ev ve iş yeri tadilatı.',
   introParagraphs: [
     'Mekanikya olarak standart makine ve ekipman satışımızın yanında; konutlar, işletmeler ve hayvancılık tesisleri için ölçüye özel metal çözümleri, ev ve iş yerleri için tadilat organizasyonu sunuyoruz.',
     'Yerinde keşiften teknik çizime, kaynaklı imalattan montaja kadar işin kapsamını birlikte belirliyor, Merzifon merkezli olarak Amasya ve çevresinde tek muhatap üzerinden çalışıyoruz.',
@@ -55,7 +55,7 @@ export const industrialServicesOverview = {
     'İhtiyacınızı, iş yerinizin konumunu ve varsa fotoğraf veya ölçü bilgilerini bizimle paylaşın. İşin kapsamını değerlendirerek uygun keşif ve teklif sürecini belirleyelim.',
   ctaButton: "WhatsApp'tan İletişime Geç",
   whatsappMessage:
-    'Merhaba, Mekanikya hizmetleriniz hakkında bilgi ve teklif almak istiyorum. İhtiyacımız: … / İş yeri konumu: … / Uygun görüşme zamanı: … . Varsa ilgili fotoğraf ve ölçüleri paylaşabilirim.',
+    'Merhaba, Merzifon hizmetleriniz hakkında fiyat teklifi almak istiyorum. İşin türü ve konumu: … Fotoğraf ve yaklaşık ölçüleri buradan paylaşabilirim.',
 };
 
 export const activeIndustrialServiceSlugs: readonly IndustrialServiceSlug[] = [

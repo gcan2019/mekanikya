@@ -166,7 +166,9 @@ export default function SimilarProductsStrip({ currentId, items }: Props) {
                       color: '#0f172a',
                     }}
                   >
-                    <span style={{ color: '#64748b', display: 'block', fontSize: '0.72rem' }}>Başlangıç Fiyatı</span>
+                    <span style={{ color: '#64748b', display: 'block', fontSize: '0.72rem' }}>
+                      {item.priceFrom === 'Özel teklif' ? 'Fiyatlandırma' : 'Başlangıç Fiyatı'}
+                    </span>
                     <strong style={{ fontSize: '0.94rem' }}>{item.priceFrom}</strong>
                   </td>
                 );

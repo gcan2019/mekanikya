@@ -532,7 +532,7 @@ export const workbenchSimilarProducts: SimilarProductCard[] = [
     image: '/images/delikli-kaynak-pleyti/1-lazer-kesim-buyuk-pleyt-forklift.jpg',
     imageAlt: 'Mekanikya D28 / D16 Delikli Kaynak Pleyti',
     brand: 'MEKANİKYA · D28/D16',
-    priceFrom: '18.500 TL',
+    priceFrom: 'Özel teklif',
     leadTime: '5–8 İş Günü',
   },
 ];

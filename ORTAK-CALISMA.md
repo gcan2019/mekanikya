@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** Antigravity (beklemede) — `kaynak-masasi` için Google Merchant feed (`3919`, `82200.00 TRY`, `<g:identifier_exists>no</g:identifier_exists>`, 2 `additional_image_link`), `Product` JSON-LD (`82200.00`), KDV dahil fiyat (`₺82.200 (KDV dahil)` / `₺68.500 + KDV`) ve hassasiyet ifadesi (`CNC koordinat hassasiyetinde (±0,1 mm) işlenmiş`) güncellendi.
-- **Son ek görev:** `app/merchant-feed.xml/route.ts`, `app/[product]/page.tsx`, `lib/product-pricing.ts`, `lib/additional-products.ts` ve `components/welding-table-specs.tsx` senkronize edildi.
+- **Aktif ajan:** Antigravity (beklemede) — `/delikli-kaynak-pleyti` sayfasından `2-atolyede-d28-2d-duz-pleyt.jpg` görseli ve fiyat bilgisi (`18.500 TL`) kaldırıldı.
+- **Son ek görev:** İstenmeyen 2/5 görseli (`public/`, galeri ve düzen kartı eşleştirmeleri) temizlendi; `delikli-kaynak-pleyti` `NO_PRICE_PRODUCT_IDS` kapsamına alındı ve benzer ürünler şeridi `Özel teklif` olarak güncellendi. `app/[product]/page.tsx` ve `lib/product-pricing.ts` değişiklikleri paralel oturumun `2ee488d` commit'ine dahil olmuş durumda.
 - **Aktif görev:** Yok.
-- **Son devir teslim kaydı:** 2026-12-29 — Antigravity, Kaynak Masası Google Merchant feed (`3919`), KDV dahil fiyat (`82.200 ₺`) ve JSON-LD senkronizasyonu.
+- **Son devir teslim kaydı:** 2026-12-29 — Antigravity, Delikli Kaynak Pleyti (`delikli-kaynak-pleyti`) görsel ve fiyat kaldırma.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -80,6 +80,28 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
 
 ## Görev teslim kaydı
 
+### 2026-12-29 — Antigravity: Delikli Kaynak Pleyti (`delikli-kaynak-pleyti`) 2/5 Görselinin ve Fiyat Bilgilerinin Kaldırılması
+
+- **Tarih:** 2026-12-29
+- **Çalışan ajan:** Antigravity
+- **Görev:** Kullanıcının paylaştığı `2 / 5` görselini (`2-atolyede-d28-2d-duz-pleyt.jpg`) siteden tamamen kaldırmak ve `/delikli-kaynak-pleyti` sayfasındaki fiyatı (Google Merchant öncelikli olmadığı için teklif usulüne dönerek) kaldırmak.
+- **Tamamlananlar:**
+  - `public/images/delikli-kaynak-pleyti/2-atolyede-d28-2d-duz-pleyt.jpg` dosyası `public/` klasöründen silindi.
+  - `lib/verified-product-images.ts`: `delikli-kaynak-pleyti` galerisinden 2. görsel (`2-atolyede-d28-2d-duz-pleyt.jpg`) çıkarıldı ve kalan 4 görselin etiketleri `1.`–`4.` şeklinde yeniden numaralandırıldı.
+  - `lib/factory-option-images.ts`: Aynı görselin `D16 Kompakt Atölye Pleyt (12–15 mm)` kartındaki eşleştirmesi kaldırıldı.
+  - `lib/product-pricing.ts`: `delikli-kaynak-pleyti` `NO_PRICE_PRODUCT_IDS` kümesine eklendi ve `DEFAULT_PRODUCT_PRICES` içindeki `18500` kaydı silindi (`offers` JSON-LD ve fiyat kartı otomatik kalkar).
+  - `lib/e013-workbench-data.ts` ve `components/similar-products-strip.tsx`: Benzer ürünler şeridindeki `'18.500 TL'` değeri `'Özel teklif'` yapıldı ve başlık etiketi buna göre `'Fiyatlandırma'` olarak uyarlandı.
+  - `app/[product]/page.tsx`: Fiyatı olmayan ürünlerde WhatsApp buton metninin `'WhatsApp ile Teklif Al'` olarak görünmesi sağlandı.
+  - `app/merchant-feed.xml/route.ts`: Ürün zaten feed dışında tutuluyor (`product.id !== 'delikli-kaynak-pleyti'`) ve `hasPrice === false` nedeniyle ek güvence sağlandı.
+- **Değiştirilen dosyalar:** `lib/verified-product-images.ts`, `lib/factory-option-images.ts`, `lib/e013-workbench-data.ts`, `components/similar-products-strip.tsx`, `ORTAK-CALISMA.md` (`lib/product-pricing.ts` ve `app/[product]/page.tsx` değişiklikleri paralel oturumun `2ee488d` commit'ine dahil edildi)
+- **Silinen dosyalar:** `public/images/delikli-kaynak-pleyti/2-atolyede-d28-2d-duz-pleyt.jpg`
+- **Oluşturulan yeni dosyalar:** Yok
+- **Doğrulama / build sonucu:** `tsc.cmd --noEmit` (`0` hata), `128/128` birim testi geçti, `vinext.cmd build` (`exit code 0`). Standalone sunucu (`127.0.0.1:4123`, test sonrası kapatıldı): `/delikli-kaynak-pleyti` HTTP `200`, eski görsel/açıklama yok, `18.500` / `product-pricing-card` / `"offers"` şeması yok, `WhatsApp ile Teklif Al` aktif, `/merchant-feed.xml` içinde ürün yok, `/urunler/calisma-tezgahi` benzer ürünlerde `Özel teklif` var ve silinen görsel URL'si HTTP `404`.
+- **Açık kalan işler:** Yok (Cloudflare otomatik yayını sonrası canlı doğrulama yapılacak).
+- **Yayınlama durumu:** GitHub `main` push ile otomatik Cloudflare Workers yayını tetiklendi.
+- **Commit / push durumu:** Yapıldı (`origin/main`'e gönderildi)
+- **Diğer ajana notlar:** İzlenmeyen `cad_welding_fixture_table/` klasörüne dokunulmamıştır.
+
 ### 2026-12-29 — Antigravity: Kaynak Masası Google Merchant Feed (`3919`), KDV Dahil Fiyat ve JSON-LD Senkronizasyonu
 
 - **Tarih:** 2026-12-29
@@ -94,8 +116,8 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
 - **Oluşturulan yeni dosyalar:** Yok
 - **Doğrulama / build sonucu:** `tsc --noEmit` (`0` hata), `128/128` birim testi, `vinext build` (`exit code 0`) ve `check-origin-main.mjs` (`OK`).
 - **Açık kalan işler:** Google Merchant Center onayı için sitede sade çevrimiçi Sepet + Ödeme (Havale/EFT veya PayTR/iyzico) + net kargo bedeli akışının kurulması.
-- **Yayınlama durumu:** GitHub `main` push ile otomatik Cloudflare Workers yayını tetiklendi.
-- **Commit / push durumu:** Yapıldı (`origin/main`'e gönderildi)
+- **Yayınlama durumu:** Yayınlandı — `2ee488d` sonrası `https://mekanikya.com.tr/merchant-feed.xml` (ElementTree ile XML geçerli, `3919`, `82200.00 TRY`, `identifier_exists=no`, 3 WebP görsel `HTTP 200`) ve `https://mekanikya.com.tr/kaynak-masasi` (`₺82.200 (KDV dahil)`, `₺68.500 + KDV`, JSON-LD `82200.00`, `CNC koordinat hassasiyetinde (±0,1 mm) işlenmiş`) canlıda doğrulandı.
+- **Commit / push durumu:** Yapıldı — `2ee488d` (`origin/main`; teslim sonrası yalnızca bu canlı doğrulama notu yerelde güncellendi)
 - **Diğer ajana notlar:** Yereldeki izlenmeyen `cad_welding_fixture_table/` klasörüne dokunulmamış ve commit kapsamı dışında tutulmuştur.
 
 ### 2026-12-29 — Antigravity: Kaynak Masası (`kaynak-masasi`) 1. Görselinin Yeni D16 İş İstasyonu Görseliyle Değiştirilmesi

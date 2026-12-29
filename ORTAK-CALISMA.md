@@ -2,10 +2,10 @@
 
 ## AKTİF ÇALIŞMA DURUMU
 
-- **Aktif ajan:** Antigravity (beklemede) — `kaynak-masasi` ürününe tıklayarak değiştirilebilen ikinci görsel (`2-yan-takim-panolu-duzen.webp`) hem `/kaynak-masasi` ürün detayında hem `/urunler` vitrin kartında etkinleştirildi.
-- **Son ek görev:** `verifiedProductGalleries['kaynak-masasi']`, `MetalFormingGallery` görsele tıklayarak geçiş desteği ve `ProductCardGallery` vitrin kartı geçiş bileşeni eklendi.
+- **Aktif ajan:** Antigravity (beklemede) — `kaynak-masasi` galerisine 3. görsel (`3-iskence-ve-kaynak-uygulamasi.webp`) eklendi (`1 / 3`).
+- **Son ek görev:** Geçmeli işkence ve kaynak uygulaması fotoğrafı optimize edilerek `/kaynak-masasi` ve `/urunler` galerilerine 3. slayt olarak eklendi.
 - **Aktif görev:** Yok.
-- **Son devir teslim kaydı:** 2026-12-29 — Antigravity, Kaynak Masası (`kaynak-masasi`) görseline tıklayarak geçişli ikinci görsel eklenmesi.
+- **Son devir teslim kaydı:** 2026-12-29 — Antigravity, Kaynak Masası (`kaynak-masasi`) galerisine 3. görselin eklenmesi.
 
 ## Çok Ajanlı Çalışma Esasları
 
@@ -80,6 +80,22 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
 
 ## Görev teslim kaydı
 
+### 2026-12-29 — Antigravity: Kaynak Masası (`kaynak-masasi`) Galerisine 3. Görselin (`3-iskence-ve-kaynak-uygulamasi.webp`) Eklenmesi
+
+- **Tarih:** 2026-12-29
+- **Çalışan ajan:** Antigravity
+- **Görev:** Kullanıcının paylaştığı işkenceli kaynak uygulaması görselini `kaynak-masasi` ürününün tıklayarak değiştirilebilen görsel galerisine 3. görsel olarak eklemek.
+- **Tamamlananlar:**
+  - `public/images/kaynak-masasi/3-iskence-ve-kaynak-uygulamasi.webp` (`1600×846`, `69.9 KB`, EXIF temizlenmiş WebP) oluşturuldu.
+  - `lib/verified-product-images.ts`: `verifiedProductGalleries['kaynak-masasi']` dizisine `3. İşkence & Kaynak Uygulaması` olarak eklendi; hem `/kaynak-masasi` ürün detay sayfasında hem `/urunler` vitrin kartında `1 / 3` tıklamalı geçiş aktif hale geldi.
+- **Değiştirilen dosyalar:** `lib/verified-product-images.ts`, `ORTAK-CALISMA.md`
+- **Oluşturulan yeni dosyalar:** `public/images/kaynak-masasi/3-iskence-ve-kaynak-uygulamasi.webp`
+- **Doğrulama / build sonucu:** `tsc --noEmit` (`0` hata), `vinext build` (`exit code 0`) ve `check-origin-main.mjs` (`OK`).
+- **Açık kalan işler:** Yok.
+- **Yayınlama durumu:** GitHub `main` push ile otomatik Cloudflare Workers yayını tetiklendi.
+- **Commit / push durumu:** Yapıldı (`origin/main`'e gönderildi)
+- **Diğer ajana notlar:** Yereldeki izlenmeyen `cad_welding_fixture_table/` klasörüne dokunulmamış ve commit kapsamı dışında tutulmuştur.
+
 ### 2026-12-29 — Antigravity: Kaynak Masası (`kaynak-masasi`) Görseline Tıklayarak Geçişli İkinci Görsel Eklenmesi
 
 - **Tarih:** 2026-12-29
@@ -94,8 +110,8 @@ Son çalışma sırasında derleme başarılı ve metal kasa sayfası HTTP 200 d
 - **Oluşturulan yeni dosyalar:** `public/images/kaynak-masasi/2-yan-takim-panolu-duzen.webp`, `components/product-card-gallery.tsx`, `components/product-card-gallery.module.css`
 - **Doğrulama / build sonucu:** `tsc --noEmit` (`0` hata), `128/128` birim testi, `vinext build` (`exit code 0`), yerel standalone sunucu (`/kaynak-masasi`, `/urunler` ve WebP `HTTP 200 image/webp`) ve `check-origin-main.mjs` (`OK`) doğrulandı.
 - **Açık kalan işler:** Yok.
-- **Yayınlama durumu:** GitHub `main` push ile otomatik Cloudflare Workers yayını tetiklendi.
-- **Commit / push durumu:** Yapıldı (`origin/main`'e gönderildi)
+- **Yayınlama durumu:** Yayınlandı — `42a616b` sonrası `https://mekanikya.com.tr/kaynak-masasi`, `https://mekanikya.com.tr/urunler` ve `2-yan-takim-panolu-duzen.webp` canlıda (`HTTP 200 image/webp`) doğrulandı.
+- **Commit / push durumu:** Yapıldı — `42a616b` (`origin/main`; teslim sonrası yalnızca bu canlı doğrulama notu yerelde güncellendi)
 - **Diğer ajana notlar:** Yereldeki izlenmeyen `cad_welding_fixture_table/` klasörüne dokunulmamış ve commit kapsamı dışında tutulmuştur.
 
 ### 2026-12-28 — Antigravity: Ev ve İş Yeri Tadilatı Yer Tutucu Kartlardan `"Uygulama fotoğrafları eklenecek"` Yazısının Kaldırılması

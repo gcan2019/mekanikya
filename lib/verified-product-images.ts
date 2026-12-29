@@ -226,6 +226,12 @@ export const verifiedProductGalleries: Record<string, VerifiedGalleryItem[]> = {
       label: '2. Yan Takım Panolu Düzen',
       caption: 'Örnek atölye düzeni (referans): Yan takım/aparat asma panosu, el aleti askıları ve fikstür pimleri uygulaması.',
     },
+    {
+      src: '/images/kaynak-masasi/3-iskence-ve-kaynak-uygulamasi.webp',
+      alt: 'Delikli kaynak masası üzerinde geçmeli hızlı sıkma işkenceleriyle parça sabitleme ve kaynak uygulaması örneği',
+      label: '3. İşkence & Kaynak Uygulaması',
+      caption: 'Örnek uygulama görünümü (referans): Delikli tabla üzerinde geçmeli hızlı sıkma işkenceleriyle sabitleme ve kaynak çalışması.',
+    },
   ],
   'delikli-kaynak-pleyti': [
     {

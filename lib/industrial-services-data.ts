@@ -259,22 +259,17 @@ export const industrialServices: IndustrialServiceItem[] = [
     title: 'Bakım, Onarım ve Yerinde Tamirat',
     metaTitle: 'Merzifon Bakım, Onarım ve Yerinde Kaynak Tamiratı | Mekanikya',
     metaDescription:
-      'Merzifon ve çevresinde mekanik bakım, yerinde kaynak tamiri, çatı oluk tamiri, kapı/menteşe onarımı, rulman değişimi ve arıza onarımı için Mekanikya ile iletişime geçin.',
+      'Merzifon ve çevresinde makine mühendisi kontrolünde usta organizasyonu ve yerinde iş takibi: mekanik bakım, yerinde kaynak tamiri, çatı oluk tamiri, kapı/menteşe onarımı ve rulman değişimi.',
     cardSummary:
-      'Yerinde kaynak tamiri, çatı oluk tamiri, mekanik bakım, rulman değişimi ve arıza onarımı.',
-    image: '/images/ozel-mil-ve-saftlar.png',
-    imageAlt: 'Mekanikya makine bakım, mil ve mekanik parça onarım çözümleri',
-    galleryImages: [
-      '/images/bronz-ve-celik-burclar.png',
-      '/images/sanayi-bicaklari.png',
-      '/images/fason-talasli-imalat.png',
-      '/images/rulolu-destek-sehpasi.png',
-    ],
+      'Makine mühendisi kontrolünde usta organizasyonu ve yerinde iş takibi: yerinde kaynak tamiri, çatı oluk tamiri, kapı/menteşe onarımı, mekanik bakım ve rulman değişimi.',
+    image: '',
+    imageAlt: '',
+    galleryImages: [],
     paragraphs: [
-      'Üretim hatlarında ve makinelerde meydana gelen mekanik arızaların giderilmesi, ekipmanların yeniden çalışır duruma getirilmesi ve planlı mekanik bakım ihtiyaçları için çözüm sunuyoruz. Gerektiğinde yerinde inceleme yaparak arızanın kaynağını ve müdahale kapsamını belirliyoruz.',
-      'Üretim tesislerinin yanında iş yerleri, depolar ve müstakil yapılar için yerinde kaynak tamiri, çatı oluk tamiri, kapı/menteşe onarımı ve rulman değişimi işlerinde hızlı ön değerlendirme ve planlı saha müdahalesi sağlıyoruz.',
-      'Onarım, parça değişimi, ölçülendirme ve gerekli imalat çalışmalarını işin ihtiyacına göre planlıyoruz. Bakım çalışmalarını tesisinizin üretim ve duruş programını dikkate alarak yürütmeyi hedefliyoruz.',
-      'Merzifon, Amasya ve çevresinde bakım ve tamirat sürecinin keşif, parça temini ve uygulama aşamalarını tek muhatap üzerinden koordine ediyoruz.',
+      'Mekanikya olarak Merzifon, Amasya ve çevresinde bakım, onarım ve yerinde tamirat işlerini makine mühendisi kontrolünde usta organizasyonu ve yerinde iş takibi modeliyle yürütüyoruz.',
+      'İşin kapsamına göre uzman ustayı sahaya yönlendiriyor; ölçülendirme, malzeme seçimi, uygulama kontrolü ve teslimatı tek muhatap olarak takip ediyoruz. Üretim hatları ve makinelerin yanında iş yerleri, depolar ve müstakil yapılar için yerinde kaynak tamiri, çatı oluk tamiri, kapı/menteşe onarımı, mekanik bakım ve rulman değişimi işlerinde planlı saha müdahalesi sağlıyoruz.',
+      'Onarım, parça değişimi ve gerekli imalat çalışmalarını işin ihtiyacına göre planlıyor, süreci tesisinizin çalışma ve duruş programına uyumlu şekilde yürütmeyi hedefliyoruz.',
+      'Fotoğrafını ve konumunu WhatsApp\'tan gönderin; keşif ve usta planlamasını birlikte yapalım.',
     ],
     listTitle: 'Sunduğumuz Bakım, Onarım ve Yerinde Tamirat Hizmetlerinden Bazıları',
     items: [
@@ -292,12 +287,12 @@ export const industrialServices: IndustrialServiceItem[] = [
       'Planlı üretim duruşlarında mekanik bakım çalışmaları',
       'Ölçüye özel yedek parça ihtiyaçlarının belirlenmesi ve imalat koordinasyonu',
     ],
-    ctaTitle: 'Makinenizdeki arızayı birlikte değerlendirelim.',
+    ctaTitle: 'Fotoğrafını ve konumunu WhatsApp\'tan gönder → Keşif ve usta planlamasını yapalım.',
     ctaText:
-      'Makine türünü, arıza belirtilerini ve tesisinizin konumunu paylaşın. Varsa fotoğraf ve videolar üzerinden ön değerlendirme yaparak gerekli keşif ve bakım kapsamını belirleyelim.',
-    ctaButton: "WhatsApp'tan Bakım Teklifi Al",
+      'Yapılacak işin (yerinde kaynak tamiri, çatı oluk tamiri, kapı/menteşe onarımı, mekanik bakım veya rulman değişimi) fotoğrafını ve konumunu paylaşın; makine mühendisi kontrolünde keşif ve usta planlamasını yapalım.',
+    ctaButton: "WhatsApp'tan Fotoğraf Gönder",
     whatsappMessage:
-      'Merhaba, Mekanikya internet sitenizdeki Bakım Onarım hizmeti hakkında teklif almak istiyorum. Makine/ekipman: … / Arıza veya bakım ihtiyacı: … / Tesis konumu: …',
+      'Merhaba, Mekanikya bakım, onarım ve yerinde tamirat hizmeti için fotoğraf ve konum paylaşmak istiyorum.\nİşin türü (kaynak / oluk / kapı-menteşe / mekanik bakım / rulman):\nKonum (il/ilçe):\nKısa açıklama:',
   },
   {
     slug: 'imalat-montaj',

@@ -10,6 +10,7 @@ export type IndustrialServiceSlug =
   | 'celik-merdiven-ve-platformlar'
   | 'proje-taahhut'
   | 'tersine-muhendislik-ve-talasli-imalat'
+  | 'tersine-muhendislik-ve-teknik-cizim'
   | 'ozel-raf-ve-depo-sistemleri'
   | 'tesis-ici-tadilat-ve-sase'
   | 'makine-sase-ve-govdeleri'
@@ -44,7 +45,7 @@ export const industrialServicesOverview = {
   title: 'Merzifon Demir Doğrama, Metal İmalat ve Tadilat Hizmetleri',
   metaTitle: 'Merzifon Demir Doğrama, Sundurma, Çit, Tamirat ve Tadilat | Mekanikya',
   metaDescription:
-    'Merzifon, Amasya ve çevresinde demir doğrama, çelik konstrüksiyon, sundurma ve çelik çatı, tel örgü ve panel çit, demir kapı ve korkuluk, bakım-onarım ve yerinde tamirat, ahır ve padok ekipmanları, çelik merdiven ve platform ile ev ve iş yeri tadilatı.',
+    'Merzifon, Amasya ve çevresinde demir doğrama, çelik konstrüksiyon, sundurma ve çelik çatı, tel örgü ve panel çit, demir kapı ve korkuluk, bakım-onarım ve yerinde tamirat, ahır ve padok ekipmanları, SolidWorks 3D çizim ve tersine mühendislik ile ev ve iş yeri tadilatı.',
   introParagraphs: [
     'Mekanikya olarak standart makine ve ekipman satışımızın yanında; konutlar, işletmeler ve hayvancılık tesisleri için ölçüye özel metal çözümleri, ev ve iş yerleri için tadilat organizasyonu sunuyoruz.',
     'Yerinde keşiften teknik çizime, kaynaklı imalattan montaja kadar işin kapsamını birlikte belirliyor, Merzifon merkezli olarak Amasya ve çevresinde tek muhatap üzerinden çalışıyoruz.',
@@ -64,7 +65,7 @@ export const activeIndustrialServiceSlugs: readonly IndustrialServiceSlug[] = [
   'sundurma-ve-celik-cati-garaj-sistemleri',
   'bakim-onarim',
   'hayvancilik-ekipmanlari',
-  'celik-merdiven-ve-platformlar',
+  'tersine-muhendislik-ve-teknik-cizim',
   'metal-dograma',
   'ev-ve-is-yeri-tadilati',
 ] as const;
@@ -380,6 +381,35 @@ export const industrialServices: IndustrialServiceItem[] = [
     ctaButton: "WhatsApp'tan Proje Teklifi Al",
     whatsappMessage:
       'Merhaba, Mekanikya internet sitenizdeki Özel Mekanik Tasarım ve İmalat hizmeti hakkında teklif almak istiyorum. Proje konusu: … / Tesis konumu: … / Beklenen çalışma kapsamı: …',
+  },
+  {
+    slug: 'tersine-muhendislik-ve-teknik-cizim',
+    href: '/hizmetler/tersine-muhendislik-ve-teknik-cizim',
+    title: 'SolidWorks 3D Çizim ve Tersine Mühendislik',
+    metaTitle: 'Tersine Mühendislik, CAD Modelleme ve Teknik Çizim | Mekanikya',
+    metaDescription:
+      'Numuneden SolidWorks 3D modelleme, 2D imalat teknik resmi, tersine mühendislik ve montaj şablonu çizimi (Merzifon ve Türkiye geneli).',
+    cardSummary:
+      'SolidWorks 3D modelleme, 2D teknik resim, numuneden tersine mühendislik ve montaj şablonu çizimi (Merzifon ve Türkiye geneli).',
+    image: '/images/fason-talasli-imalat.png',
+    imageAlt: 'Kumpas ve mikrometre ile hassas parça ölçümü ve tersine mühendislik',
+    paragraphs: [
+      'Elinizde teknik çizim olmasa da kırık, deforme veya üreticisi bulunamayan parçaların numunesinden ya da fotoğrafından yola çıkarak imalata hazır 3D CAD modelleri ve 2D teknik resimler üretiyoruz.',
+      'Merzifon ve Türkiye geneli için SolidWorks 3D modelleme, montaj şablonu çizimi, toleranslandırma ve tersine mühendislik desteği sunuyoruz.',
+    ],
+    listTitle: 'Tersine Mühendislik ve CAD Hizmetlerimiz',
+    items: [
+      'Fiziksel numuneden 3D CAD katı modelleme (STEP, IGES, DXF)',
+      'İmalata hazır toleranslandırılmış 2D teknik resim hazırlama',
+      'Kırık, deforme veya aşınmış parçanın orijinal geometrisini çıkarma',
+      'Montaj şablonu, geçme toleransları ve mekanik dayanım optimizasyonu',
+    ],
+    ctaTitle: 'Numune veya çizim ihtiyacınızı birlikte değerlendirelim.',
+    ctaText:
+      'Parçanın fotoğrafını veya yaklaşık ölçülerini paylaşın; ilk teknik değerlendirmeyi hemen yapalım.',
+    ctaButton: "WhatsApp'tan Fotoğraf Gönder",
+    whatsappMessage:
+      'Merhaba, SolidWorks 3D çizim ve tersine mühendislik hizmetiniz hakkında bilgi ve teklif almak istiyorum.',
   },
   {
     slug: 'tersine-muhendislik-ve-talasli-imalat',

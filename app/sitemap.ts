@@ -22,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       '/hizmetler',
       ...activeServicePaths,
       '/hizmetler/makine-restorasyonu',
+      '/hizmetler/celik-merdiven-ve-platformlar',
       '/hizmetler/tersine-muhendislik-ve-teknik-cizim',
       '/ornek-calismalar',
       '/ornek-calismalar/sebze-dograma-bicaklari',

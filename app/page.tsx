@@ -110,7 +110,7 @@ export default async function Home() {
               <div className="home-business-body">
                 <p className="home-business-region"><MapPin size={16} aria-hidden="true" /> MERZİFON / AMASYA VE ÇEVRESİ</p>
                 <h2>Merzifon Tadilat, Demir Doğrama ve Çit Hizmetleri</h2>
-                <p>Tel örgü ve panel çit, demir kapı ve korkuluk, çelik merdiven/platform, hayvancılık ekipmanları, metal doğrama ve ev/iş yeri tadilat işlerinde Merzifon ve çevresinde yerinde keşif ve montaj.</p>
+                <p>Tel örgü ve panel çit, demir kapı ve korkuluk, SolidWorks 3D çizim ve tersine mühendislik, hayvancılık ekipmanları, metal doğrama ve ev/iş yeri tadilat işlerinde Merzifon ve çevresinde yerinde keşif ve montaj.</p>
                 <a className="cta home-business-link" href="/hizmetler">Merzifon Hizmetlerimizi İncele <ArrowRight size={19} /></a>
               </div>
             </article>

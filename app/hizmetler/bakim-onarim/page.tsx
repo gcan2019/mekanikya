@@ -54,6 +54,33 @@ const coreServices = [
   },
 ];
 
+const realWorkshopPhotos = [
+  {
+    src: '/images/bakim-onarim/01-tornada-ic-cap-olcumu.webp',
+    step: '01 · İç Çap Ölçümü',
+    alt: 'Konveyör rulosunun lunet üzerinde tornada iç çapının büyütülüp kumpasla kontrolü',
+    caption: 'Konveyör rulosunun lunet üzerinde tornada iç çapının büyütülüp kumpasla kontrolü',
+    width: 1200,
+    height: 1970,
+  },
+  {
+    src: '/images/bakim-onarim/02-asinmis-rulo-yatagi.webp',
+    step: '02 · Onarım Öncesi',
+    alt: 'Rulman arızası nedeniyle aşınan konveyör rulo yatağı (onarım öncesi)',
+    caption: 'Rulman arızası nedeniyle aşınan konveyör rulo yatağı (onarım öncesi)',
+    width: 1200,
+    height: 1600,
+  },
+  {
+    src: '/images/bakim-onarim/03-komple-konveyor-rulosu.webp',
+    step: '03 · Komple Rulo',
+    alt: 'Bakıma alınan konveyör rulosu (büyük rulman uygulamasına hazırlık)',
+    caption: 'Bakıma alınan konveyör rulosu (büyük rulman uygulamasına hazırlık)',
+    width: 1200,
+    height: 1600,
+  },
+];
+
 const processSteps = [
   {
     num: '01',
@@ -215,6 +242,63 @@ export default function BakimOnarimPage() {
           flex-wrap: wrap;
           gap: 12px;
         }
+        .repair-workshop-intro {
+          margin: 0 0 18px;
+          font-size: 15px;
+          line-height: 1.6;
+          color: #475569;
+          max-width: 780px;
+        }
+        .repair-workshop-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 20px;
+        }
+        @media (max-width: 760px) {
+          .repair-workshop-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+        .repair-workshop-card {
+          margin: 0;
+          background: #ffffff;
+          border: 1px solid #dce5ec;
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+        }
+        .repair-workshop-media {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 3 / 4;
+          background: #f1f5f9;
+          overflow: hidden;
+        }
+        .repair-workshop-media img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+        .repair-workshop-badge {
+          position: absolute;
+          top: 10px;
+          left: 10px;
+          background: rgba(18, 45, 64, 0.92);
+          color: #ffffff;
+          font-family: var(--font-mono);
+          font-size: 11px;
+          font-weight: 700;
+          padding: 4px 8px;
+          letter-spacing: 0.03em;
+        }
+        .repair-workshop-card figcaption {
+          padding: 14px 16px;
+          font-size: 14px;
+          line-height: 1.5;
+          color: #1e293b;
+          font-weight: 500;
+        }
         @media (max-width: 560px) {
           .repair-cta-actions {
             width: 100%;
@@ -243,6 +327,32 @@ export default function BakimOnarimPage() {
       <div className="service-detail-copy">
         {service.paragraphs.map((p, idx) => <p key={idx}>{p}</p>)}
       </div>
+
+      <section aria-labelledby="repair-workshop-heading">
+        <h2 id="repair-workshop-heading" className="repair-section-title">
+          Gerçek Atölye Çalışması — Konveyör Rulo Yatağı ve Rulman Onarımı
+        </h2>
+        <p className="repair-workshop-intro">
+          Rulman değişimi ve mekanik bakım kapsamında atölyemizde gerçekleştirilen konveyör rulo yatağı onarımından gerçek fotoğraflar:
+        </p>
+        <div className="repair-workshop-grid">
+          {realWorkshopPhotos.map((photo, idx) => (
+            <figure key={photo.src} className="repair-workshop-card">
+              <div className="repair-workshop-media">
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                />
+                <span className="repair-workshop-badge">{photo.step}</span>
+              </div>
+              <figcaption>{photo.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
 
       <section aria-labelledby="repair-core-heading">
         <h2 id="repair-core-heading" className="repair-section-title">Öne çıkan bakım ve yerinde tamirat alanlarımız</h2>

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { MessageCircle, Phone, ShieldCheck, Wrench } from 'lucide-react';
+import { MessageCircle, Phone, Wrench } from 'lucide-react';
 import { business } from '@/lib/catalog';
 import { getActiveIndustrialServices, industrialServicesOverview } from '@/lib/industrial-services-data';
 
@@ -145,56 +145,6 @@ export default function ServicesPage() {
           text-underline-offset: 4px;
           text-decoration-thickness: 1.5px;
         }
-        .services-trust-strip {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 24px;
-          flex-wrap: wrap;
-          background: #f4f7f9;
-          border: 1px solid #d7e1e8;
-          border-left: 4px solid #122d40;
-          padding: 20px 24px;
-          margin-bottom: 40px;
-        }
-        .services-trust-copy {
-          display: flex;
-          align-items: flex-start;
-          gap: 14px;
-          max-width: 720px;
-        }
-        .services-trust-icon {
-          width: 40px;
-          height: 40px;
-          flex-shrink: 0;
-          display: grid;
-          place-items: center;
-          background: #122d40;
-          color: #ffffff;
-          border-radius: 4px;
-          margin-top: 2px;
-        }
-        .services-trust-title {
-          margin: 0 0 4px;
-          font-size: 17px;
-          font-weight: 700;
-          line-height: 1.35;
-          color: #122d40;
-        }
-        .services-trust-text {
-          margin: 0;
-          font-size: 14px;
-          line-height: 1.55;
-          color: #475569;
-        }
-        .services-trust-cta {
-          font-size: 14px;
-          font-weight: 700;
-          color: #166c38;
-          text-decoration: underline;
-          text-underline-offset: 4px;
-          white-space: nowrap;
-        }
         .service-typographic-card {
           width: 100%;
           height: 100%;
@@ -247,23 +197,6 @@ export default function ServicesPage() {
 
       <section className="section" style={{ background: '#ffffff', paddingTop: '44px', paddingBottom: '64px' }}>
         <div className="wrap">
-          <div className="services-trust-strip" role="region" aria-label="Çalışma modelimiz">
-            <div className="services-trust-copy">
-              <div className="services-trust-icon" aria-hidden="true">
-                <ShieldCheck size={22} />
-              </div>
-              <div>
-                <p className="services-trust-title">Makine mühendisi kontrolünde usta organizasyonu ve yerinde iş takibi.</p>
-                <p className="services-trust-text">
-                  İşin kapsamına göre uzman ustayı sahaya yönlendiriyor; ölçülendirme, uygulama kontrolü ve teslimatı tek muhatap olarak Mekanikya takip ediyor.
-                </p>
-              </div>
-            </div>
-            <a className="services-trust-cta" href={waHref} target="_blank" rel="noopener noreferrer">
-              Fotoğraf ve konum gönder →
-            </a>
-          </div>
-
           <div className="services-photo-grid">
             {orderedServices.map((service) => (
               <a key={service.slug} href={service.href} className="service-photo-card">

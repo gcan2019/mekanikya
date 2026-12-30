@@ -72,7 +72,7 @@ export default async function IadePolitikasiPage() {
             </p>
             <ul style={{ listStyleType: 'disc', paddingLeft: '24px', marginTop: '12px' }}>
               <li><strong>Telefon &amp; WhatsApp:</strong> {business.phoneDisplay}</li>
-              <li><strong>E-posta:</strong> {business.email || 'info@mekanikya.com'}</li>
+              <li><strong>E-posta:</strong> {business.email || 'info@mekanikya.com.tr'}</li>
               <li><strong>İade / İmalat Adresi:</strong> {business.address}</li>
             </ul>
           </div>

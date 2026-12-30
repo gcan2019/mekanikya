@@ -28,6 +28,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       '/ornek-calismalar/sebze-dograma-bicaklari',
       '/iletisim',
       '/iade-politikasi',
+      '/mesafeli-satis-sozlesmesi',
+      '/on-bilgilendirme-formu',
+      '/kvkk',
     ]),
   );
 

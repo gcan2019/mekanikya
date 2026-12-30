@@ -83,8 +83,7 @@ export async function GET() {
           return `\n      <g:additional_image_link>${escapeXml(gUrl)}</g:additional_image_link>`;
         })
         .join('');
-      const identifierExistsXml =
-        product.id === 'kaynak-masasi' ? '\n      <g:identifier_exists>no</g:identifier_exists>' : '';
+      const identifierExistsXml = '\n      <g:identifier_exists>no</g:identifier_exists>';
 
       return `    <item>
       <g:id>${escapeXml(pricing.sku)}</g:id>
@@ -109,7 +108,7 @@ export async function GET() {
       const imgUrl = `${baseUrl}${p.heroImage}?v=mekanikya-3`;
       const googleCategory =
         p.id === 'calisma-tezgahi' || p.id === 'tekerlekli-calisma-tezgahi'
-          ? 'Business &amp; Industrial &gt; Workbenches'
+          ? '3919'
           : 'Business &amp; Industrial &gt; Material Handling';
       return `    <item>
       <g:id>${escapeXml(p.sku)}</g:id>
@@ -122,6 +121,7 @@ export async function GET() {
       <g:price>${livePrice.toFixed(2)} TRY</g:price>
       <g:brand>Mekanikya</g:brand>
       <g:mpn>${escapeXml(p.mpn)}</g:mpn>
+      <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>${googleCategory}</g:google_product_category>
     </item>`;
     })

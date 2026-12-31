@@ -215,7 +215,13 @@ export default function ServicesPage() {
                     src={service.slug === 'demir-kapi-ve-korkuluk-sistemleri' ? '/images/demir-kapi/saha-fotografi.webp' : service.image}
                     alt={service.slug === 'demir-kapi-ve-korkuluk-sistemleri' ? 'Yeşil çim çit kaplamalı metal bahçe kapısı, saha fotoğrafı' : service.imageAlt}
                     className="service-photo-img"
-                    style={service.slug === 'demir-kapi-ve-korkuluk-sistemleri' ? { objectPosition: '50% 75%' } : undefined}
+                    style={
+                      service.slug === 'demir-kapi-ve-korkuluk-sistemleri'
+                        ? { objectPosition: '50% 75%' }
+                        : service.slug === 'tersine-muhendislik-ve-teknik-cizim'
+                        ? { objectFit: 'contain', background: '#ffffff', padding: '6px' }
+                        : undefined
+                    }
                     loading="lazy"
                   />}
                 </div>

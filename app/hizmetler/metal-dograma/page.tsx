@@ -54,6 +54,26 @@ export default function MetalDogramaPage() {
       </div>
       <p className="service-detail-notice">Görseller uygulama referansı niteliğindedir; Mekanikya’nın tamamladığı müşteri projeleri olarak sunulmaz. CK-01A-TR çelik konstrüksiyon modeli ön tasarım niteliğindedir; nihai kesitler, çatı sistemi, bağlantılar ve ankrajlar uygulama koşullarına ve mühendislik hesaplarına göre belirlenir.</p>
       <ServiceSolutions title={service.listTitle} items={service.items} />
+      <section aria-labelledby="metal-real-workshop" style={{ margin: '34px 0 18px' }}>
+        <h2 id="metal-real-workshop" style={{ fontSize: 22, fontWeight: 700, color: '#122d40', marginBottom: 14 }}>
+          Gerçek atölye ölçüm ve hizalama çalışması
+        </h2>
+        <figure className={styles.photoFigure} style={{ maxWidth: 460 }}>
+          <div className="service-detail-photo" style={{ aspectRatio: '3 / 4', background: '#f8fafc' }}>
+            <img
+              src="/images/metal-dograma/metal_01_paslanmaz_boru_olcum.webp"
+              alt="Hassas silindir / boru parça hizalama ve ölçüm kontrolü"
+              width={1200}
+              height={2005}
+              loading="lazy"
+              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            />
+          </div>
+          <figcaption className={styles.photoCaption}>
+            Hassas silindir / boru parça hizalama ve ölçüm kontrolü
+          </figcaption>
+        </figure>
+      </section>
       <ServiceDetailActions service={service} />
       <section className={styles.documents} aria-labelledby="technical-documents">
         <h2 id="technical-documents">Teknik kataloglar ({technicalDocuments.length})</h2>

@@ -386,8 +386,8 @@ export const industrialServices: IndustrialServiceItem[] = [
       'Numuneden SolidWorks 3D modelleme, 2D imalat teknik resmi, tersine mühendislik ve montaj şablonu çizimi (Merzifon ve Türkiye geneli).',
     cardSummary:
       'SolidWorks 3D modelleme, 2D teknik resim, numuneden tersine mühendislik ve montaj şablonu çizimi (Merzifon ve Türkiye geneli).',
-    image: '/images/fason-talasli-imalat.png',
-    imageAlt: 'Kumpas ve mikrometre ile hassas parça ölçümü ve tersine mühendislik',
+    image: '/images/tersine-muhendislik/cad_02_kazan_montaj_2d_bom.webp',
+    imageAlt: '3 görünümlü 2D montaj teknik resmi ve BOM tablosu',
     paragraphs: [
       'Elinizde teknik çizim olmasa da kırık, deforme veya üreticisi bulunamayan parçaların numunesinden ya da fotoğrafından yola çıkarak imalata hazır 3D CAD modelleri ve 2D teknik resimler üretiyoruz.',
       'Merzifon ve Türkiye geneli için SolidWorks 3D modelleme, montaj şablonu çizimi, toleranslandırma ve tersine mühendislik desteği sunuyoruz.',

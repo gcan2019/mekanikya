@@ -57,6 +57,26 @@ export default function About() {
         <ProductImage id={imageId} title="Profil taşıma arabası" />
       </section>
 
+      <section className="wrap" style={{ paddingBottom: '48px' }} aria-labelledby="field-experience-heading">
+        <p className="overline">SAHA VE MÜHENDİSLİK TECRÜBESİ</p>
+        <h2 id="field-experience-heading" style={{ fontSize: '28px', color: '#122d40', margin: '0 0 18px' }}>
+          Atölye ve saha mühendisliği tecrübesi
+        </h2>
+        <figure style={{ margin: 0, background: '#ffffff', border: '1px solid #dce5ec', overflow: 'hidden' }}>
+          <img
+            src="/images/kurumsal/kurumsal_01_atolye_muhendis.webp"
+            alt="Mekanikya atölye ve saha mühendisliği tecrübesi"
+            width={1200}
+            height={596}
+            loading="lazy"
+            style={{ width: '100%', height: 'auto', display: 'block' }}
+          />
+          <figcaption style={{ padding: '14px 18px', fontSize: '14px', color: '#334155', borderTop: '1px solid #e2e8f0' }}>
+            Atölye ve saha mühendisliği tecrübesi — Merzifon merkezli mühendislik ve uygulama takibi.
+          </figcaption>
+        </figure>
+      </section>
+
       <section className="wrap corporate-steps">
         <h2>Nasıl ilerliyoruz?</h2>
         <div>

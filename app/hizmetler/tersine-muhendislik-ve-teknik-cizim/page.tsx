@@ -28,6 +28,54 @@ const servicePoints = [
   'Montaj, geçme toleransları ve mekanik dayanım optimizasyonu',
 ];
 
+const realSamples = [
+  {
+    src: '/images/tersine-muhendislik/tersine_01_kumpas_parca_olcumu.webp',
+    label: 'Saha Ölçümü',
+    alt: 'Dijital kumpasla numune pompa parçası ölçümü (tersine mühendislik saha çalışması)',
+    caption: 'Dijital kumpasla numune pompa parçası ölçümü (tersine mühendislik saha çalışması)',
+    width: 1200,
+    height: 2005,
+    isPhoto: true,
+  },
+  {
+    src: '/images/tersine-muhendislik/cad_01_kazan_montaj_3d.webp',
+    label: '3D Montaj',
+    alt: 'Endüstriyel kazan, pompa ve şase — 3D SolidWorks montaj modeli',
+    caption: 'Endüstriyel kazan, pompa ve şase — 3D SolidWorks montaj modeli',
+    width: 782,
+    height: 1247,
+    isPhoto: false,
+  },
+  {
+    src: '/images/tersine-muhendislik/cad_02_kazan_montaj_2d_bom.webp',
+    label: '2D Montaj & BOM',
+    alt: '3 görünümlü 2D montaj teknik resmi ve BOM tablosu',
+    caption: '3 görünümlü 2D montaj teknik resmi ve BOM tablosu',
+    width: 1650,
+    height: 1183,
+    isPhoto: false,
+  },
+  {
+    src: '/images/tersine-muhendislik/cad_03_celik_sase_kesim_resmi.webp',
+    label: 'Kesit & Kesim Listesi',
+    alt: 'Çelik profil şase (50×50×4 mm) — KESİT A-A ve kesim listesi',
+    caption: 'Çelik profil şase (50×50×4 mm) — KESİT A-A ve kesim listesi',
+    width: 1168,
+    height: 1634,
+    isPhoto: false,
+  },
+  {
+    src: '/images/tersine-muhendislik/kamuya_acik_KM16_Pim_Teknik_Resim.webp',
+    label: 'İmalata Hazır 2D',
+    alt: 'Ø16 mm hassas çelik dayama pimi — imalata hazır 2D teknik resim',
+    caption: 'Ø16 mm hassas çelik dayama pimi — imalata hazır 2D teknik resim',
+    width: 1800,
+    height: 1273,
+    isPhoto: false,
+  },
+];
+
 const steps = [
   [
     '01',
@@ -158,6 +206,100 @@ export default function ReverseEngineeringPage() {
               <CheckCircle2 size={19} />
               <span>{point}</span>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Real Field Measurement & SolidWorks CAD Showcase */}
+      <section className="wrap" style={{ padding: '10px 0 46px' }} aria-labelledby="cad-samples-heading">
+        <style>{`
+          .cad-samples-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 26px;
+          }
+          @media (max-width: 960px) {
+            .cad-samples-grid {
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+          }
+          @media (max-width: 580px) {
+            .cad-samples-grid {
+              grid-template-columns: 1fr;
+            }
+          }
+          .cad-sample-card {
+            margin: 0;
+            background: #ffffff;
+            border: 1px solid #dce5ec;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+          }
+          .cad-sample-frame {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 10px;
+          }
+          .cad-sample-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+          }
+          .cad-sample-card figcaption {
+            padding: 12px 14px;
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: #1e293b;
+          }
+          .cad-sample-tag {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            color: #214e73;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+          }
+        `}</style>
+        <div className="company-section-heading">
+          <div>
+            <p className="overline">GERÇEK SAHA VE ÇİZİM ÖRNEKLERİ</p>
+            <h2 id="cad-samples-heading">Ölçüm ve SolidWorks çalışma örneklerimiz</h2>
+          </div>
+          <p style={{ maxWidth: '520px', color: '#526977', fontSize: '15px', lineHeight: 1.7 }}>
+            Gerçek saha ölçümü, 3D SolidWorks montaj modelleri ve imalata hazır 2D teknik resimler (ölçüleri incelemek için çizime tıklayabilirsiniz).
+          </p>
+        </div>
+        <div className="cad-samples-grid">
+          {realSamples.map((sample, idx) => (
+            <figure key={sample.src} className="cad-sample-card">
+              <a
+                href={sample.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cad-sample-frame"
+                aria-label={`${sample.caption} (büyük görüntü, yeni sekme)`}
+              >
+                <img
+                  src={sample.src}
+                  alt={sample.alt}
+                  width={sample.width}
+                  height={sample.height}
+                  loading={idx < 2 ? 'eager' : 'lazy'}
+                />
+              </a>
+              <figcaption>
+                <span className="cad-sample-tag">{sample.label}</span>
+                <div>{sample.caption}</div>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </section>
